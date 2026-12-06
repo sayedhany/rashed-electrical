@@ -1,5 +1,9 @@
+import { About } from "@/components/about";
 import { Brands } from "@/components/brands";
+import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
+import { Industries } from "@/components/industries";
+import { Process } from "@/components/process";
 import { Products } from "@/components/products";
 import { Quality } from "@/components/quality";
 import { QuoteForm } from "@/components/quote-form";
@@ -25,10 +29,14 @@ export default async function HomePage({
       <SiteHeader locale={locale} t={t} />
       <main>
         <Hero locale={locale} t={t} />
+        <About t={t} />
         <Solutions t={t} />
         <Products locale={locale} t={t} />
+        <Industries t={t} />
+        <Process t={t} />
         <Quality t={t} />
         <Brands t={t} />
+        <Faq t={t} />
         <QuoteForm locale={locale} t={t} />
       </main>
       <SiteFooter locale={locale} t={t} />

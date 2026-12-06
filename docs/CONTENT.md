@@ -1,17 +1,21 @@
 # Content map — landing page
 
-Source of truth for section purpose and approved messaging angles. Copy drafts live in skills / locale files — do not invent claims beyond `PROJECT_BRIEF.md`.
+Source of truth for section purpose and approved messaging angles. Copy drafts live in `src/lib/messages.ts` — do not invent claims beyond `PROJECT_BRIEF.md`.
 
 ## Section order
 
 | # | Section | Purpose | Primary CTA |
 |---|---------|---------|-------------|
-| 1 | Hero | Brand + one promise + action | Quote + WhatsApp |
-| 2 | Core solutions | Show what we build | Deep-link to quote with panel type |
-| 3 | Common products | Catalog cards with images + indicative EGP price ranges | Prefill quote |
-| 4 | Quality & standards | Prove engineering discipline | Soft → quote |
-| 5 | Partner brands | Component credibility by tier | None (trust strip) |
-| 6 | Quick quote / contact | Capture lead | Submit + WhatsApp |
+| — | Hero | Brand + one promise + action | Quote + WhatsApp |
+| 01 | About | Workshop positioning + deliverables | Soft → quote |
+| 02 | Core solutions | Show what we build | Deep-link to quote with panel type |
+| 03 | Common products | Catalog cards with images + indicative EGP price ranges | Prefill quote |
+| 04 | Industries | Who buys (wells, gensets, HVAC, factories, OEMs, farms) | Soft → quote |
+| 05 | Process | Brief → design → assembly → test → handover | Soft → quote |
+| 06 | Quality & standards | Prove engineering discipline | Soft → quote |
+| 07 | Partner brands | Component credibility by tier | None (trust strip) |
+| 08 | FAQ | Dual-tier, quote inputs, warranty, coverage | Soft → quote |
+| 09 | Quick quote / contact | Capture lead | Submit + WhatsApp |
 
 Price ranges live in `src/lib/products.ts` — edit there when shop rates change. Always show the disclaimer (indicative, not a fixed offer).
 
@@ -27,14 +31,27 @@ First viewport may contain **only**:
 
 No stats, address blocks, brand logos, or secondary promos in the hero.
 
+## About
+
+Coverage areas and deliverables only from the brief (as-built, numbering, ferrules, testing, 1-year assembly warranty). No invented ISO or client logos.
+
+## Industries (inspired by regional panel shops)
+
+Water wells & pumps, generators / ATS, HVAC & firefighting, factories & maintenance, machine builders, farms & irrigation — outcome language, not slogans.
+
+## Process
+
+Five steps: Brief → Design → Assembly → Testing → Handover. Matches how serious Egyptian / regional shops describe delivery without inventing certifications.
+
 ## Solutions (grid)
 
-Present these four as primary (match brief):
+Present these as primary (match brief):
 
 1. Motor & pump control (DOL, Star/Delta, soft starter, VFD)
 2. ATS panels
-3. PLC / HMI automation
-4. Power factor correction (or fold under “panels” if space is tight — prefer visible)
+3. VFD panels
+4. PLC / HMI automation
+5. Power factor correction
 
 Each item: short title + one-line outcome for the buyer (uptime, safe transfer, control, lower penalties).
 
@@ -53,6 +70,10 @@ Use only claims grounded in the brief:
 **Tier 2:** LS Electric, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy  
 
 Do not add logos without files/approval. Text names are fine until assets exist.
+
+## FAQ
+
+Answer Economic vs Premium, quote inputs, warranty scope, commissioning, and coverage areas — conservative language only.
 
 ## Locales
 

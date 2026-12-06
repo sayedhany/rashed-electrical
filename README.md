@@ -14,9 +14,10 @@ pnpm install
 pnpm dev
 pnpm build
 pnpm start
+pnpm catalog   # regenerate public/catalog/rashed-product-catalog.pdf
 ```
 
-Locales: `/ar` (default) and `/en`.
+Locales: `/ar` (default) and `/en`. Product catalog PDF downloads from the Products section.
 
 ## GitHub Pages
 

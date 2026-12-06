@@ -23,11 +23,15 @@ Build and maintain a bilingual (EN/AR) B2B marketing site that converts contract
 ## Landing page order
 
 1. Hero (brand-forward, one headline, one support line, CTA + WhatsApp)
-2. Core solutions grid
-3. Common products (images + indicative EGP price ranges)
-4. Quality & engineering standards
-5. Partner brands strip
-6. Quick-quote / contact form
+2. About (workshop + deliverables)
+3. Core solutions grid
+4. Common products (images + indicative EGP price ranges)
+5. Industries
+6. Process (brief → handover)
+7. Quality & engineering standards
+8. Partner brands strip
+9. FAQ
+10. Quick-quote / contact form
 
 ## Design constraints
 

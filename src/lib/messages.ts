@@ -5,9 +5,10 @@ const en = {
   brandShort: "Rashed",
   tagline: "Control Panels · ATS · VFD · PLC",
   nav: {
+    about: "About",
     solutions: "Solutions",
     products: "Products",
-    quality: "Standards",
+    process: "Process",
     quote: "Quote",
     whatsapp: "WhatsApp",
   },
@@ -15,9 +16,24 @@ const en = {
     headline:
       "Control panels built for contractors who need clean work and clear drawings.",
     support:
-      "ATS, VFD, motor, and PLC panels — genuine components, dual-tier quotes, Greater Cairo coverage.",
+      "Design, assembly, testing, and commissioning for ATS, VFD, motor, and PLC panels — genuine components, dual-tier quotes, Greater Cairo coverage.",
     cta: "Request a Quote",
     whatsapp: "WhatsApp",
+  },
+  about: {
+    eyebrow: "Workshop practice",
+    title: "Panel building with clear drawings and accountable wiring",
+    body: "Rashed Electrical & Control Systems designs, assembles, tests, and commissions industrial control panels for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road.",
+    body2:
+      "We quote Economic and Premium component tiers so you can match site duty and budget without guessing what is inside the enclosure.",
+    deliverablesLabel: "What ships with every panel",
+    deliverables: [
+      "As-built CAD schematic in the door pocket",
+      "Numbered wiring with cable markers",
+      "Insulated ferrules / lugs on terminations",
+      "Pre-delivery insulation & continuity checks",
+      "1-year assembly warranty",
+    ],
   },
   solutions: {
     eyebrow: "What we build",
@@ -59,8 +75,69 @@ const en = {
     priceLabel: "Price range",
     from: "Approx.",
     cta: "Request this panel",
+    downloadCatalog: "Download product catalog (PDF)",
     disclaimer:
       "Ranges are indicative starting bands (often Tier 2 / common ratings). Enclosure size, amperage, brand tier, and site options change the final price. Dual-tier quotes on request.",
+  },
+  industries: {
+    eyebrow: "Who we build for",
+    title: "Industries & partners",
+    support:
+      "The same shop standards — whether the panel feeds a deep well, a generator ATS, or a packaging line.",
+    items: [
+      {
+        title: "Water wells & pumps",
+        body: "Drilling contractors and submersible pump suppliers — DOL, Star/Delta, soft starter, and VFD panels for wells and booster duty.",
+      },
+      {
+        title: "Generators & critical power",
+        body: "Dealer and site ATS panels for safe grid-to-generator transfer with interlocks and phase protection.",
+      },
+      {
+        title: "HVAC & firefighting",
+        body: "Motor and control panels for fans, pumps, and contractor packages that need clean terminations and clear drawings.",
+      },
+      {
+        title: "Factories & maintenance",
+        body: "Plant teams who need maintainable panels — numbered wires, as-builts, and dual-tier component options.",
+      },
+      {
+        title: "Machine builders",
+        body: "OEM and small-line builders needing PLC/HMI cabinets aligned to the machine sequence.",
+      },
+      {
+        title: "Farms & irrigation",
+        body: "Modern farms — pump control, fertigation automation, and outdoor-ready enclosures when specified.",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "How we deliver",
+    title: "From brief to commissioning",
+    support:
+      "A straightforward path used across serious panel shops — adapted to your motor size, SLD, and brand tier.",
+    steps: [
+      {
+        title: "Brief",
+        body: "Panel type, kW/HP or amperage, supply, and Economic vs Premium tier.",
+      },
+      {
+        title: "Design",
+        body: "Schematic and bill of materials sized to site duty — not a generic template dump.",
+      },
+      {
+        title: "Assembly",
+        body: "Ducted wiring, ferrules, markers, and color-coding inside a tidy enclosure.",
+      },
+      {
+        title: "Testing",
+        body: "Insulation/continuity and functional checks before the panel leaves the shop.",
+      },
+      {
+        title: "Handover",
+        body: "As-built in the door pocket, dual-tier quote trail, and commissioning support when agreed.",
+      },
+    ],
   },
   quality: {
     eyebrow: "Shop discipline",
@@ -102,6 +179,33 @@ const en = {
       "Elsewedy",
     ],
   },
+  faq: {
+    eyebrow: "Practical answers",
+    title: "Frequently asked questions",
+    support: "Straight answers before you send motor data or a single-line sketch.",
+    items: [
+      {
+        q: "What is Economic vs Premium?",
+        a: "Both use genuine industrial brands. Premium (Tier 1) typically Schneider, ABB, Siemens, or Omron. Economic (Tier 2) uses cost-effective industrial lines such as LS, CHINT, Delta, Lovato, Tense, Mean Well, and Elsewedy cables — chosen for the same duty at a tighter budget.",
+      },
+      {
+        q: "What do you need for a quote?",
+        a: "Panel type, motor power (kW or HP) or ATS/PFC load notes, supply voltage, preferred brand tier, and project location. A single-line diagram or pump datasheet speeds things up.",
+      },
+      {
+        q: "What does the 1-year warranty cover?",
+        a: "Assembly workmanship from our shop. It is not a blanket OEM warranty for every third-party component — those follow each manufacturer’s terms.",
+      },
+      {
+        q: "Do you install and commission on site?",
+        a: "Yes when scoped in the order. Many contractors collect tested panels and handle site installation; we support commissioning when agreed.",
+      },
+      {
+        q: "Which areas do you cover?",
+        a: "Greater Cairo and industrial zones including El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road. Other governorates by arrangement.",
+      },
+    ],
+  },
   quote: {
     eyebrow: "Quick quote",
     title: "Request a dual-tier quote",
@@ -131,7 +235,7 @@ const en = {
     title:
       "Rashed Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo",
     description:
-      "Industrial control panels — ATS, VFD, motor, PLC, and power factor correction. Genuine components, dual-tier quotes. Gesr El Suez, Greater Cairo.",
+      "Industrial control panels for contractors — ATS, VFD, motor, PLC, and PFC. Design, assembly, testing, dual-tier quotes. Gesr El Suez, Greater Cairo.",
   },
 } as const;
 
@@ -140,18 +244,34 @@ const ar = {
   brandShort: "راشد",
   tagline: "لوحات التحكم · التحويل التلقائي · محولات التردد · PLC",
   nav: {
+    about: "من نحن",
     solutions: "الحلول",
     products: "المنتجات",
-    quality: "المعايير",
+    process: "آلية العمل",
     quote: "مقايسة",
     whatsapp: "واتساب",
   },
   hero: {
     headline: "لوحات تحكم لمقاولين يحتاجون تنفيذًا مرتبًا ومخططات واضحة.",
     support:
-      "لوحات ATS وVFD ومحركات وPLC — مكونات أصلية، مقايسة بفئتين، وتغطية القاهرة الكبرى.",
+      "تصميم وتجميع واختبار وتشغيل للوحات ATS وVFD والمحركات وPLC — مكونات أصلية، مقايسة بفئتين، وتغطية القاهرة الكبرى.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "واتساب",
+  },
+  about: {
+    eyebrow: "ممارسة الورشة",
+    title: "بناء لوحات بمخططات واضحة وأسلاك قابلة للمساءلة",
+    body: "راشد للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل لوحات التحكم الصناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
+    body2:
+      "نقدّم مقايسة اقتصادية وممتازة حتى تختار ما يناسب واجب الموقع والميزانية دون تخمين محتوى الكابينة.",
+    deliverablesLabel: "ما يُسلَّم مع كل لوحة",
+    deliverables: [
+      "مخطط CAD كما بُني في جيب الباب",
+      "أسلاك مرقّمة مع علامات كابلات",
+      "فيرولات / عراوي معزولة على النهايات",
+      "فحوص عزل واستمرارية قبل التسليم",
+      "ضمان تجميع لمدة سنة",
+    ],
   },
   solutions: {
     eyebrow: "ما نقدمه",
@@ -193,8 +313,69 @@ const ar = {
     priceLabel: "نطاق السعر",
     from: "تقريبًا",
     cta: "اطلب هذه اللوحة",
+    downloadCatalog: "تحميل كتالوج المنتجات (PDF)",
     disclaimer:
       "الأسعار استرشادية لبدايات شائعة (غالبًا الفئة الثانية / قدرات معتادة). حجم الحاوية والأمبير وفئة الماركات وخيارات الموقع تغيّر السعر النهائي. نوفر مقايسة بالفئتين عند الطلب.",
+  },
+  industries: {
+    eyebrow: "لمن نبني",
+    title: "القطاعات والشركاء",
+    support:
+      "نفس معايير الورشة — سواء اللوحة تغذي بئراً عميقاً أو ATS مولد أو خط تغليف.",
+    items: [
+      {
+        title: "آبار المياه والطلمبات",
+        body: "مقاولو الحفر ومورّدو الطلمبات الغاطسة — لوحات DOL وستار/دلتا وسوفت ستارتر وVFD للآبار ومحطات الرفع.",
+      },
+      {
+        title: "المولدات والطاقة الحرجة",
+        body: "لوحات ATS للوكلاء والمواقع لنقل آمن بين الشبكة والمولد مع إنترلوك وحماية أطوار.",
+      },
+      {
+        title: "التكييف ومكافحة الحريق",
+        body: "لوحات محركات وتحكم للمراوح والطلمبات وحزم المقاولين التي تحتاج نهايات نظيفة ومخططات واضحة.",
+      },
+      {
+        title: "المصانع والصيانة",
+        body: "فرق المصانع التي تحتاج لوحات قابلة للصيانة — أسلاك مرقّمة وas-built وخيارات مكونات بفئتين.",
+      },
+      {
+        title: "صانعو الماكينات",
+        body: "مصنّعو المعدات والخطوط الصغيرة الذين يحتاجون كابينات PLC/HMI متوافقة مع تسلسل الماكينة.",
+      },
+      {
+        title: "المزارع والري",
+        body: "المزارع الحديثة — تحكم طلمبات وأتمتة التسميد وكابينات مناسبة للخارج عند الطلب.",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "كيف نسلّم",
+    title: "من الملخص إلى التشغيل",
+    support:
+      "مسار واضح تستخدمه ورش اللوحات الجادة — مُكيَّف على قدرة المحرك والمخطط الأحادي وفئة الماركات.",
+    steps: [
+      {
+        title: "الملخص",
+        body: "نوع اللوحة والقدرة أو التيار والتغذية والفئة الاقتصادية أو الممتازة.",
+      },
+      {
+        title: "التصميم",
+        body: "مخطط وقائمة مواد بحجم واجب الموقع — ليس قالباً عاماً.",
+      },
+      {
+        title: "التجميع",
+        body: "أسلاك في مجاري وفيرولات وعلامات وترميز ألوان داخل كابينة مرتبة.",
+      },
+      {
+        title: "الاختبار",
+        body: "فحوص عزل واستمرارية ووظيفة قبل خروج اللوحة من الورشة.",
+      },
+      {
+        title: "التسليم",
+        body: "as-built في جيب الباب ومسار مقايسة بفئتين ودعم تشغيل عند الاتفاق.",
+      },
+    ],
   },
   quality: {
     eyebrow: "انضباط الورشة",
@@ -236,6 +417,33 @@ const ar = {
       "Elsewedy",
     ],
   },
+  faq: {
+    eyebrow: "إجابات عملية",
+    title: "أسئلة متكررة",
+    support: "إجابات مباشرة قبل إرسال بيانات المحرك أو مخطط أحادي.",
+    items: [
+      {
+        q: "ما الفرق بين الاقتصادي والممتاز؟",
+        a: "الاثنان يستخدمان ماركات صناعية أصلية. الممتاز (الفئة الأولى) عادة شنايدر أو ABB أو سيمنز أو أومرون. الاقتصادي (الفئة الثانية) يستخدم خطوطاً صناعية أوفر تكلفة مثل LS وCHINT ودلتا ولوفاتو وتنس وMean Well وكابلات السويدي — لنفس الواجب بميزانية أضيق.",
+      },
+      {
+        q: "ماذا تحتاجون للمقايسة؟",
+        a: "نوع اللوحة وقدرة المحرك (kW أو HP) أو ملاحظات حمل ATS/PFC والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت الطلمبة يسرّع العمل.",
+      },
+      {
+        q: "ماذا يغطي ضمان السنة؟",
+        a: "صنعة التجميع من ورشتنا. ليس ضماناً شاملاً لكل مكوّن من طرف ثالث — تلك تتبع شروط كل مصنع.",
+      },
+      {
+        q: "هل تركّبون وتشغّلون في الموقع؟",
+        a: "نعم عند إدراج ذلك في الطلب. كثير من المقاولين يستلمون لوحات مختبرة ويتولون التركيب؛ ندعم التشغيل عند الاتفاق.",
+      },
+      {
+        q: "ما نطاق التغطية؟",
+        a: "القاهرة الكبرى والمناطق الصناعية بما فيها العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي. محافظات أخرى بالتنسيق.",
+      },
+    ],
+  },
   quote: {
     eyebrow: "مقايسة سريعة",
     title: "اطلب مقايسة بالفئتين",
@@ -263,7 +471,7 @@ const ar = {
     title:
       "راشد للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة",
     description:
-      "لوحات تحكم صناعية — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. مكونات أصلية ومقايسة بفئتين. جسر السويس، القاهرة الكبرى.",
+      "لوحات تحكم صناعية للمقاولين — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. تصميم وتجميع واختبار ومقايسة بفئتين. جسر السويس، القاهرة الكبرى.",
   },
 } as const;
 

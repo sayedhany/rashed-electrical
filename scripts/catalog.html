@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rashed Electrical &amp; Control Systems — Product Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0f233c;
+        --orange: #f26522;
+        --slate: #f4f6f9;
+        --muted: #5a6b7d;
+        --line: #d8dee6;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        color: var(--navy);
+        background: var(--white);
+        font-family: Outfit, "Segoe UI", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .ar {
+        font-family: Cairo, "Segoe UI", sans-serif;
+        direction: rtl;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 16mm 16mm 18mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .accent-bar {
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0;
+        bottom: 0;
+        width: 6mm;
+        background: var(--orange);
+      }
+
+      /* —— Cover —— */
+      .cover {
+        background: var(--navy);
+        color: var(--white);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cover-top {
+        flex: 1;
+        padding: 22mm 18mm 12mm 22mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .cover-mark {
+        width: 18mm;
+        height: 18mm;
+        border: 1.5px solid var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28pt;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .cover-eyebrow {
+        margin-top: 18mm;
+        font-size: 9pt;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .cover h1 {
+        margin: 6mm 0 0;
+        font-size: 28pt;
+        line-height: 1.15;
+        font-weight: 700;
+        max-width: 150mm;
+      }
+
+      .cover .ar-title {
+        margin-top: 4mm;
+        font-size: 16pt;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .cover-tag {
+        margin-top: 8mm;
+        font-size: 11pt;
+        color: var(--orange);
+        font-weight: 600;
+      }
+
+      .cover-photo {
+        height: 95mm;
+        background: #091526
+          url("../public/products/wiring.jpg") center / cover no-repeat;
+        position: relative;
+      }
+
+      .cover-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 35, 60, 0.85),
+          rgba(15, 35, 60, 0.15)
+        );
+      }
+
+      .cover-bottom {
+        padding: 8mm 18mm 12mm 22mm;
+        display: flex;
+        justify-content: space-between;
+        gap: 8mm;
+        font-size: 8.5pt;
+        color: rgba(255, 255, 255, 0.82);
+        border-top: 1px solid rgba(242, 101, 34, 0.45);
+      }
+
+      .cover-bottom strong {
+        display: block;
+        color: var(--white);
+        font-size: 9pt;
+        margin-bottom: 1.5mm;
+      }
+
+      /* —— Interior pages —— */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 4mm;
+        border-bottom: 1.5px solid var(--navy);
+        margin-bottom: 8mm;
+      }
+
+      .header-brand {
+        font-size: 9pt;
+        font-weight: 700;
+      }
+
+      .header-brand span {
+        color: var(--orange);
+      }
+
+      .header-meta {
+        text-align: end;
+        font-size: 8pt;
+        color: var(--muted);
+      }
+
+      .section-index {
+        font-size: 8pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 600;
+        margin: 0;
+      }
+
+      h2 {
+        margin: 2mm 0 0;
+        font-size: 18pt;
+        font-weight: 700;
+      }
+
+      .support {
+        margin: 2.5mm 0 0;
+        color: var(--muted);
+        font-size: 9.5pt;
+        max-width: 150mm;
+        line-height: 1.45;
+      }
+
+      .bilingual-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm;
+        margin-top: 2mm;
+      }
+
+      .bilingual-pair .ar {
+        text-align: right;
+      }
+
+      /* Solutions grid */
+      .solutions {
+        margin-top: 8mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--line);
+      }
+
+      .solution {
+        padding: 5mm;
+        border-bottom: 1px solid var(--line);
+        border-inline-end: 1px solid var(--line);
+        min-height: 28mm;
+      }
+
+      .solution:nth-child(2n) {
+        border-inline-end: none;
+      }
+
+      .solution:nth-last-child(-n + 2) {
+        border-bottom: none;
+      }
+
+      .solution h3 {
+        margin: 0;
+        font-size: 11pt;
+      }
+
+      .solution .ar-name {
+        margin: 1mm 0 0;
+        font-size: 9.5pt;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .solution p {
+        margin: 2.5mm 0 0;
+        font-size: 8.5pt;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .pillars {
+        margin-top: 8mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+      }
+
+      .pillar {
+        background: var(--slate);
+        padding: 4.5mm;
+      }
+
+      .pillar h4 {
+        margin: 0;
+        font-size: 9.5pt;
+      }
+
+      .pillar p {
+        margin: 1.5mm 0 0;
+        font-size: 8pt;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .brands-row {
+        margin-top: 7mm;
+        padding-top: 5mm;
+        border-top: 1px solid var(--line);
+        font-size: 8pt;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .brands-row strong {
+        color: var(--navy);
+      }
+
+      /* Products */
+      .products {
+        display: flex;
+        flex-direction: column;
+        gap: 6mm;
+      }
+
+      .product {
+        display: grid;
+        grid-template-columns: 62mm 1fr;
+        gap: 5mm;
+        border: 1px solid var(--line);
+        min-height: 72mm;
+        background: var(--white);
+      }
+
+      .product-image {
+        background: var(--navy) center / cover no-repeat;
+        min-height: 72mm;
+        position: relative;
+      }
+
+      .product-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 35, 60, 0.35),
+          transparent 45%
+        );
+      }
+
+      .product-body {
+        padding: 5mm 5mm 5mm 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-body h3 {
+        margin: 0;
+        font-size: 13pt;
+      }
+
+      .product-body .ar-name {
+        margin: 1.5mm 0 0;
+        font-size: 11pt;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .specs {
+        margin-top: 3.5mm;
+        display: grid;
+        gap: 1.5mm;
+      }
+
+      .specs p {
+        margin: 0;
+        font-size: 8.5pt;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .price-box {
+        margin-top: auto;
+        padding-top: 3.5mm;
+        border-top: 1px solid var(--line);
+      }
+
+      .price-label {
+        font-size: 7pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .price {
+        margin-top: 1mm;
+        font-size: 12pt;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        text-align: start;
+      }
+
+      .price .approx {
+        color: var(--orange);
+        font-size: 9pt;
+        font-weight: 600;
+        margin-inline-end: 1.5mm;
+      }
+
+      .footer-note {
+        position: absolute;
+        left: 16mm;
+        right: 16mm;
+        bottom: 8mm;
+        font-size: 7pt;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 2.5mm;
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      /* CTA page */
+      .cta-panel {
+        margin-top: 10mm;
+        background: var(--navy);
+        color: var(--white);
+        padding: 10mm;
+      }
+
+      .cta-panel h2 {
+        margin: 0;
+        color: var(--white);
+        font-size: 18pt;
+      }
+
+      .cta-panel .ar-title {
+        margin-top: 2mm;
+        font-size: 13pt;
+        font-weight: 700;
+      }
+
+      .cta-panel .lead {
+        margin-top: 4mm;
+        font-size: 9.5pt;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 140mm;
+        line-height: 1.45;
+      }
+
+      .contact-grid {
+        margin-top: 8mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+      }
+
+      .contact-item strong {
+        display: block;
+        font-size: 7.5pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 1.5mm;
+      }
+
+      .contact-item span {
+        font-size: 10pt;
+        font-weight: 600;
+      }
+
+      .disclaimer {
+        margin-top: 10mm;
+        padding: 5mm;
+        background: var(--slate);
+        font-size: 8pt;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .disclaimer .ar {
+        margin-top: 2.5mm;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cover -->
+    <section class="page cover">
+      <div class="accent-bar"></div>
+      <div class="cover-top">
+        <div>
+          <div class="cover-mark">R</div>
+          <p class="cover-eyebrow">Product catalog · كتالوج المنتجات</p>
+          <h1>Rashed Electrical &amp; Control Systems</h1>
+          <p class="ar ar-title">راشد للأنظمة الكهربائية والتحكم</p>
+          <p class="cover-tag">Control Panels · ATS · VFD · PLC</p>
+        </div>
+        <div>
+          <p style="font-size: 10pt; max-width: 140mm; line-height: 1.45; color: rgba(255,255,255,0.85)">
+            Industrial control panels for contractors and plant operators across
+            Greater Cairo — neat wiring, genuine components, dual-tier quotes.
+          </p>
+          <p class="ar" style="margin-top: 3mm; font-size: 9.5pt; max-width: 140mm; line-height: 1.5; color: rgba(255,255,255,0.8)">
+            لوحات تحكم صناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى —
+            توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.
+          </p>
+        </div>
+      </div>
+      <div class="cover-photo"></div>
+      <div class="cover-bottom">
+        <div>
+          <strong>Contact</strong>
+          0115 580 4733 · sayedhany975@gmail.com
+        </div>
+        <div>
+          <strong>Workshop</strong>
+          Gesr El Suez, Cairo · جسر السويس
+        </div>
+        <div>
+          <strong>WhatsApp</strong>
+          +20 115 580 4733
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions & standards -->
+    <section class="page">
+      <div class="accent-bar"></div>
+      <header class="header">
+        <div class="header-brand">
+          Rashed <span>Electrical</span> &amp; Control Systems
+        </div>
+        <div class="header-meta">Catalog · كتالوج</div>
+      </header>
+
+      <p class="section-index">01 — What we build</p>
+      <div class="bilingual-pair">
+        <div>
+          <h2>Core solutions</h2>
+          <p class="support">
+            Motor, ATS, VFD, PLC, and power-factor panels — built, tested, and
+            documented for site commissioning.
+          </p>
+        </div>
+        <div class="ar">
+          <h2>الحلول الأساسية</h2>
+          <p class="support">
+            لوحات محركات وتحويل تلقائي وVFD وPLC ومعامل القدرة — تجميع واختبار
+            وتوثيق جاهز للتشغيل في الموقع.
+          </p>
+        </div>
+      </div>
+
+      <div class="solutions">
+        <article class="solution">
+          <h3>Motor &amp; pump control</h3>
+          <p class="ar ar-name">لوحات محركات ومضخات</p>
+          <p>DOL, Star/Delta, soft starter, and VFD for factories, water stations, and deep wells.</p>
+        </article>
+        <article class="solution">
+          <h3>ATS panels</h3>
+          <p class="ar ar-name">لوحات تحويل تلقائي (ATS)</p>
+          <p>Grid ↔ generator transfer with mechanical &amp; electrical interlocks and phase protection.</p>
+        </article>
+        <article class="solution">
+          <h3>VFD panels</h3>
+          <p class="ar ar-name">لوحات محول التردد (VFD)</p>
+          <p>Inverter panels for speed control, soft starting, and energy-minded pump duty.</p>
+        </article>
+        <article class="solution">
+          <h3>PLC &amp; HMI</h3>
+          <p class="ar ar-name">PLC و HMI</p>
+          <p>Custom automation for production lines, packaging, and irrigation / fertigation.</p>
+        </article>
+        <article class="solution">
+          <h3>Power factor correction</h3>
+          <p class="ar ar-name">تحسين معامل القدرة</p>
+          <p>Capacitor bank panels to cut utility penalties and stabilize industrial loads.</p>
+        </article>
+        <article class="solution">
+          <h3>Documentation &amp; support</h3>
+          <p class="ar ar-name">توثيق ودعم فني</p>
+          <p>As-built schematics, numbered wiring, pre-delivery testing, 1-year assembly warranty.</p>
+        </article>
+      </div>
+
+      <p class="section-index" style="margin-top: 8mm">Shop discipline</p>
+      <div class="pillars">
+        <div class="pillar">
+          <h4>Zero-clutter wiring · توصيل بلا فوضى</h4>
+          <p>Cable ducts, full wire numbering, insulated ferrules/lugs, strict color-coding.</p>
+        </div>
+        <div class="pillar">
+          <h4>Genuine components · مكونات أصلية</h4>
+          <p>Tier 1 or Tier 2 industrial brands chosen to site duty and client budget.</p>
+        </div>
+        <div class="pillar">
+          <h4>As-built drawings · مخططات As-Built</h4>
+          <p>Printed schematic in the door pocket with every panel.</p>
+        </div>
+        <div class="pillar">
+          <h4>Tested &amp; warranted · اختبار وضمان</h4>
+          <p>Pre-delivery testing and 1-year assembly warranty.</p>
+        </div>
+      </div>
+
+      <div class="brands-row">
+        <strong>Tier 1 — Premium:</strong> Schneider Electric · ABB · Siemens · Omron<br />
+        <strong>Tier 2 — Economic:</strong> LS Electric · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy
+      </div>
+
+      <footer class="footer-note">
+        <span>Rashed Electrical &amp; Control Systems</span>
+        <span>Greater Cairo &amp; industrial zones</span>
+      </footer>
+    </section>
+
+    <!-- Products 1–2 -->
+    <section class="page">
+      <div class="accent-bar"></div>
+      <header class="header">
+        <div class="header-brand">
+          Rashed <span>Electrical</span> &amp; Control Systems
+        </div>
+        <div class="header-meta">02 — Common products · منتجات شائعة</div>
+      </header>
+
+      <div class="bilingual-pair" style="margin-bottom: 6mm">
+        <div>
+          <h2>Common products</h2>
+          <p class="support">Indicative EGP ranges for typical builds — final quote after motor size and brand tier.</p>
+        </div>
+        <div class="ar">
+          <h2>منتجات شائعة</h2>
+          <p class="support">نطاقات سعر استرشادية بالجنيه المصري — المقايسة النهائية بعد قدرة المحرك وفئة الماركات.</p>
+        </div>
+      </div>
+
+      <div class="products">
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/dol.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>DOL motor panel</h3>
+            <p class="ar ar-name">لوحة تشغيل مباشر (DOL)</p>
+            <div class="specs">
+              <p>Typical 5.5–15 kW · contactor + protection</p>
+              <p class="ar">عادة 5.5–15 كيلووات · كونتاكتور وحمايات</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 8,000 – 18,000 EGP</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/star-delta.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>Star/Delta starter panel</h3>
+            <p class="ar ar-name">لوحة ستار/دلتا</p>
+            <div class="specs">
+              <p>Typical 15–37 kW · reduced-voltage start</p>
+              <p class="ar">عادة 15–37 كيلووات · تشغيل بجهد مخفّض</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 15,000 – 35,000 EGP</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="footer-note">
+        <span>Indicative starting bands — enclosure, amperage, and tier change final price</span>
+        <span>2 / 5</span>
+      </footer>
+    </section>
+
+    <!-- Products 3–4 -->
+    <section class="page">
+      <div class="accent-bar"></div>
+      <header class="header">
+        <div class="header-brand">
+          Rashed <span>Electrical</span> &amp; Control Systems
+        </div>
+        <div class="header-meta">02 — Common products · منتجات شائعة</div>
+      </header>
+
+      <div class="products" style="margin-top: 2mm">
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/soft-starter.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>Soft starter panel</h3>
+            <p class="ar ar-name">لوحة سوفت ستارتر</p>
+            <div class="specs">
+              <p>Electronic soft start · pumps &amp; conveyors</p>
+              <p class="ar">تشغيل ناعم إلكتروني · مضخات وسيور</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 25,000 – 55,000 EGP</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/vfd.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>VFD / inverter panel</h3>
+            <p class="ar ar-name">لوحة محول تردد (VFD)</p>
+            <div class="specs">
+              <p>Speed control · deep-well &amp; process pumps</p>
+              <p class="ar">تحكم في السرعة · آبار ومضخات عمليات</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 30,000 – 85,000 EGP</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="footer-note">
+        <span>Dual-tier quotations (Economic vs Premium) on request</span>
+        <span>3 / 5</span>
+      </footer>
+    </section>
+
+    <!-- Products 5–6 -->
+    <section class="page">
+      <div class="accent-bar"></div>
+      <header class="header">
+        <div class="header-brand">
+          Rashed <span>Electrical</span> &amp; Control Systems
+        </div>
+        <div class="header-meta">02 — Common products · منتجات شائعة</div>
+      </header>
+
+      <div class="products" style="margin-top: 2mm">
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/ats.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>ATS transfer panel</h3>
+            <p class="ar ar-name">لوحة تحويل تلقائي (ATS)</p>
+            <div class="specs">
+              <p>Typical 100–400 A · grid ↔ generator</p>
+              <p class="ar">عادة 100–400 أمبير · شبكة ↔ مولد</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 28,000 – 75,000 EGP</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <div
+            class="product-image"
+            style="background-image: url('../public/products/plc.jpg')"
+          ></div>
+          <div class="product-body">
+            <h3>PLC / HMI panel</h3>
+            <p class="ar ar-name">لوحة PLC / HMI</p>
+            <div class="specs">
+              <p>Machine &amp; irrigation automation — scope-based</p>
+              <p class="ar">أتمتة ماكينات وري — حسب نطاق العمل</p>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Price range · نطاق السعر</div>
+              <div class="price"><span class="approx">Approx.</span> 45,000 – 140,000 EGP</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="footer-note">
+        <span>Power factor correction panels quoted to load profile</span>
+        <span>4 / 5</span>
+      </footer>
+    </section>
+
+    <!-- CTA / contact -->
+    <section class="page">
+      <div class="accent-bar"></div>
+      <header class="header">
+        <div class="header-brand">
+          Rashed <span>Electrical</span> &amp; Control Systems
+        </div>
+        <div class="header-meta">03 — Request a quote · اطلب مقايسة</div>
+      </header>
+
+      <div class="cta-panel">
+        <h2>Request a dual-tier quote</h2>
+        <p class="ar ar-title">اطلب مقايسة بالفئتين</p>
+        <p class="lead">
+          Share the panel type and motor size — we return Economic and Premium
+          options with genuine components matched to your budget.
+        </p>
+        <p class="ar lead" style="margin-top: 3mm">
+          أرسل نوع اللوحة وقدرة المحرك — نرد بمقايسة اقتصادي وممتاز بمكونات أصلية
+          حسب الميزانية.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>Phone · الهاتف</strong>
+            <span>0115 580 4733</span>
+          </div>
+          <div class="contact-item">
+            <strong>WhatsApp</strong>
+            <span>+20 115 580 4733</span>
+          </div>
+          <div class="contact-item">
+            <strong>Email · البريد</strong>
+            <span>sayedhany975@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>Workshop · الورشة</strong>
+            <span>Gesr El Suez, Cairo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong style="color: var(--navy)">Price disclaimer · تنويه الأسعار</strong><br />
+        Ranges are indicative starting bands (often Tier 2 / common ratings).
+        Enclosure size, amperage, brand tier, and site options change the final
+        price. Dual-tier quotes on request.
+        <p class="ar">
+          الأسعار استرشادية لبدايات شائعة (غالبًا الفئة الثانية / قدرات معتادة).
+          حجم الحاوية والأمبير وفئة الماركات وخيارات الموقع تغيّر السعر النهائي.
+          نوفر مقايسة بالفئتين عند الطلب.
+        </p>
+      </div>
+
+      <p style="margin-top: 10mm; font-size: 9pt; color: var(--muted); line-height: 1.5">
+        Serving Greater Cairo &amp; industrial zones — El Obour, 10th of Ramadan,
+        Gesr El Suez, El Salam, Ismailia Desert Road.
+      </p>
+      <p class="ar" style="margin-top: 2mm; font-size: 9pt; color: var(--muted)">
+        خدمة القاهرة الكبرى والمناطق الصناعية — العبور، العاشر من رمضان، جسر
+        السويس، السلام، طريق الإسماعيلية الصحراوي.
+      </p>
+
+      <footer class="footer-note">
+        <span>© Rashed Electrical &amp; Control Systems · All rights reserved</span>
+        <span>5 / 5</span>
+      </footer>
+    </section>
+  </body>
+</html>

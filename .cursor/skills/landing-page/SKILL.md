@@ -22,11 +22,15 @@ Homepage / landing structure, section order, hero composition, or section scaffo
 ## Fixed section order
 
 1. **Hero** — brand, one headline, one support line, Quote + WhatsApp, full-bleed image
-2. **Core solutions** — pump/motor, ATS, VFD, PLC (± PFC)
-3. **Common products** — images + indicative EGP ranges (`src/lib/products.ts`)
-4. **Quality & engineering standards** — wiring discipline, genuine parts, as-builts, warranty
-5. **Partner brands strip** — Tier 1 / Tier 2 names (or logos when assets exist)
-6. **Quick-quote / contact** — use `quote-form` skill for behavior
+2. **About** — workshop positioning + deliverables list
+3. **Core solutions** — pump/motor, ATS, VFD, PLC (± PFC)
+4. **Common products** — images + indicative EGP ranges (`src/lib/products.ts`)
+5. **Industries** — wells, gensets, HVAC, factories, OEMs, farms
+6. **Process** — brief → design → assembly → test → handover
+7. **Quality & engineering standards** — wiring discipline, genuine parts, as-builts, warranty
+8. **Partner brands strip** — Tier 1 / Tier 2 names (or logos when assets exist)
+9. **FAQ** — dual-tier, quote inputs, warranty, coverage
+10. **Quick-quote / contact** — use `quote-form` skill for behavior
 
 Do not reorder without an explicit product decision.
 

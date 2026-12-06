@@ -21,6 +21,12 @@ export function SiteHeader({
 
         <nav className="flex items-center gap-2 sm:gap-3">
           <a
+            href="#about"
+            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+          >
+            {t.nav.about}
+          </a>
+          <a
             href="#solutions"
             className="hidden text-sm text-white/85 hover:text-white md:inline"
           >
@@ -28,9 +34,15 @@ export function SiteHeader({
           </a>
           <a
             href="#products"
-            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+            className="hidden text-sm text-white/85 hover:text-white xl:inline"
           >
             {t.nav.products}
+          </a>
+          <a
+            href="#process"
+            className="hidden text-sm text-white/85 hover:text-white xl:inline"
+          >
+            {t.nav.process}
           </a>
           <a
             href="#quote"
