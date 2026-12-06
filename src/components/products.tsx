@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import { assetPath } from "@/lib/paths";
 import { commonProducts, formatPriceRange } from "@/lib/products";
 
 export function Products({ locale, t }: { locale: Locale; t: Messages }) {
@@ -34,7 +35,7 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-navy">
                   <Image
-                    src={product.image}
+                    src={assetPath(product.image)}
                     alt={copy.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
