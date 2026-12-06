@@ -1,7 +1,7 @@
 ---
 name: panel-engineering-copy
 description: >-
-  Keeps panel, ATS, VFD, PLC, and shop-practice terminology accurate for Rashed
+  Keeps panel, ATS, VFD, PLC, and shop-practice terminology accurate for SH Electrical
   marketing and forms. Use when naming solutions, writing technical blurbs,
   labels for DOL/Star-Delta/soft starter, or clarifying Tier 1 vs Tier 2 brands.
 ---

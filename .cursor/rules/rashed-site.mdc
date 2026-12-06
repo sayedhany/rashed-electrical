@@ -1,10 +1,10 @@
 ---
-description: Rashed Electrical bilingual RTL marketing site constraints
+description: SH Electrical bilingual RTL marketing site constraints
 globs:
 alwaysApply: true
 ---
 
-# Rashed site rules
+# SH Electrical site rules
 
 - Read `AGENTS.md`, `PROJECT_BRIEF.md`, and `docs/BRAND.md` before UI/copy work.
 - Every user-facing string: English + Arabic; Arabic uses RTL (`dir="rtl"`).

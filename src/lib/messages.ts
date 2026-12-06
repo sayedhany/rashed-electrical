@@ -1,8 +1,8 @@
 import type { Locale } from "./i18n";
 
 const en = {
-  brand: "Rashed Electrical & Control Systems",
-  brandShort: "Rashed",
+  brand: "SH Electrical & Control Systems",
+  brandShort: "SH",
   tagline: "Control Panels · ATS · VFD · PLC",
   nav: {
     about: "About",
@@ -23,7 +23,7 @@ const en = {
   about: {
     eyebrow: "Workshop practice",
     title: "Panel building with clear drawings and accountable wiring",
-    body: "Rashed Electrical & Control Systems designs, assembles, tests, and commissions industrial control panels for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road.",
+    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions industrial control panels for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road.",
     body2:
       "We quote Economic and Premium component tiers so you can match site duty and budget without guessing what is inside the enclosure.",
     deliverablesLabel: "What ships with every panel",
@@ -233,15 +233,15 @@ const en = {
   },
   meta: {
     title:
-      "Rashed Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo",
+      "SH Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo",
     description:
       "Industrial control panels for contractors — ATS, VFD, motor, PLC, and PFC. Design, assembly, testing, dual-tier quotes. Gesr El Suez, Greater Cairo.",
   },
 } as const;
 
 const ar = {
-  brand: "راشد للأنظمة الكهربائية والتحكم",
-  brandShort: "راشد",
+  brand: "SH للأنظمة الكهربائية والتحكم",
+  brandShort: "SH",
   tagline: "لوحات التحكم · التحويل التلقائي · محولات التردد · PLC",
   nav: {
     about: "من نحن",
@@ -261,7 +261,7 @@ const ar = {
   about: {
     eyebrow: "ممارسة الورشة",
     title: "بناء لوحات بمخططات واضحة وأسلاك قابلة للمساءلة",
-    body: "راشد للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل لوحات التحكم الصناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
+    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل لوحات التحكم الصناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
     body2:
       "نقدّم مقايسة اقتصادية وممتازة حتى تختار ما يناسب واجب الموقع والميزانية دون تخمين محتوى الكابينة.",
     deliverablesLabel: "ما يُسلَّم مع كل لوحة",
@@ -469,7 +469,7 @@ const ar = {
   },
   meta: {
     title:
-      "راشد للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة",
+      "SH للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة",
     description:
       "لوحات تحكم صناعية للمقاولين — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. تصميم وتجميع واختبار ومقايسة بفئتين. جسر السويس، القاهرة الكبرى.",
   },

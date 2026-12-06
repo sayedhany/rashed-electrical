@@ -1,7 +1,7 @@
 ---
 name: landing-page
 description: >-
-  Builds and edits the Rashed marketing landing page sections and layout order.
+  Builds and edits the SH Electrical marketing landing page sections and layout order.
   Use when creating the homepage, hero, solutions grid, quality section, brands
   strip, or page structure — not for form field logic alone.
 ---

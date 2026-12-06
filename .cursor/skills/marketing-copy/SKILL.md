@@ -1,7 +1,7 @@
 ---
 name: marketing-copy
 description: >-
-  Writes EN/AR headlines, CTAs, and section microcopy for Rashed B2B marketing.
+  Writes EN/AR headlines, CTAs, and section microcopy for SH Electrical B2B marketing.
   Use when drafting hero text, solution blurbs, quality lines, buttons, or
   WhatsApp prefill — never hypey consumer tone.
 ---

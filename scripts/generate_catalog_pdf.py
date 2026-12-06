@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate bilingual product catalog PDF for Rashed Electrical."""
+"""Generate bilingual product catalog PDF for SH Electrical."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = Path(__file__).resolve().parent / "fonts"
-OUT = ROOT / "public" / "catalog" / "rashed-product-catalog.pdf"
+OUT = ROOT / "public" / "catalog" / "sh-product-catalog.pdf"
 PRODUCTS_DIR = ROOT / "public" / "products"
-CACHE = Path(tempfile.gettempdir()) / "rashed-catalog-images"
+CACHE = Path(tempfile.gettempdir()) / "sh-catalog-images"
 
 NAVY = (15, 35, 60)
 ORANGE = (242, 101, 34)
@@ -163,7 +163,7 @@ class CatalogPDF(FPDF):
         self.set_xy(14, 12)
         self.set_font("Noto", "B", 9)
         self.set_text_color(*NAVY)
-        self.cell(100, 5, "Rashed Electrical & Control Systems")
+        self.cell(100, 5, "SH Electrical & Control Systems")
         self.set_xy(110, 12)
         self.set_font("Noto", "", 8)
         self.set_text_color(*MUTED)
@@ -208,11 +208,11 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.set_xy(18, 58)
     pdf.set_font("Noto", "B", 26)
     pdf.set_text_color(*WHITE)
-    pdf.multi_cell(170, 11, "Rashed Electrical &\nControl Systems")
+    pdf.multi_cell(170, 11, "SH Electrical &\nControl Systems")
 
     pdf.set_xy(18, 84)
     pdf.set_font("NotoAr", "B", 14)
-    pdf.cell(170, 8, "راشد للأنظمة الكهربائية والتحكم", align=Align.R)
+    pdf.cell(170, 8, "SH للأنظمة الكهربائية والتحكم", align=Align.R)
 
     pdf.set_xy(18, 98)
     pdf.set_font("Noto", "B", 11)
@@ -369,7 +369,7 @@ def draw_solutions(pdf: CatalogPDF) -> None:
         "Tier 2 — Economic:  LS Electric · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy",
     )
 
-    pdf.page_footer("Rashed Electrical & Control Systems", "Greater Cairo & industrial zones")
+    pdf.page_footer("SH Electrical & Control Systems", "Greater Cairo & industrial zones")
 
 
 def draw_product_card(
@@ -565,7 +565,7 @@ def draw_cta(pdf: CatalogPDF) -> None:
     )
 
     pdf.page_footer(
-        "© Rashed Electrical & Control Systems · All rights reserved",
+        "© SH Electrical & Control Systems · All rights reserved",
         "5 / 5",
     )
 

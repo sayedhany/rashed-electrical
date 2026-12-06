@@ -8,8 +8,8 @@ Fill from `docs/CONTACT.md`. Do not invent geo coordinates unless measured. Vali
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Rashed Electrical & Control Systems",
-  "alternateName": "راشد للأنظمة الكهربائية والتحكم",
+  "name": "SH Electrical & Control Systems",
+  "alternateName": "SH للأنظمة الكهربائية والتحكم",
   "url": "https://EXAMPLE.com/ar",
   "telephone": "+201155804733",
   "email": "sayedhany975@gmail.com",
@@ -44,7 +44,7 @@ Only add `SearchAction` if a real on-site search exists. Otherwise omit.
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Rashed Electrical & Control Systems",
+  "name": "SH Electrical & Control Systems",
   "url": "https://EXAMPLE.com",
   "inLanguage": ["ar", "en"]
 }

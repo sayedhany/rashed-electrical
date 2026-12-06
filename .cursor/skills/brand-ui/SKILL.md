@@ -1,7 +1,7 @@
 ---
 name: brand-ui
 description: >-
-  Applies Rashed brand colors, typography, motion, and imagery. Use when styling
+  Applies SH Electrical brand colors, typography, motion, and imagery. Use when styling
   components, choosing fonts, hero overlays, CSS variables, hover states, or
   avoiding generic AI visual defaults.
 ---

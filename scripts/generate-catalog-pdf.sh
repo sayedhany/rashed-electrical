@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates public/catalog/rashed-product-catalog.pdf
+# Regenerates public/catalog/sh-product-catalog.pdf
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

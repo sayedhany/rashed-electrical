@@ -1,4 +1,4 @@
-# Rashed Electrical & Control Systems
+# SH Electrical & Control Systems
 
 Bilingual (EN/AR, LTR/RTL) B2B marketing site for industrial control panels — quote form + WhatsApp.
 
@@ -14,7 +14,7 @@ pnpm install
 pnpm dev
 pnpm build
 pnpm start
-pnpm catalog   # regenerate public/catalog/rashed-product-catalog.pdf
+pnpm catalog   # regenerate public/catalog/sh-product-catalog.pdf
 ```
 
 Locales: `/ar` (default) and `/en`. Product catalog PDF downloads from the Products section.

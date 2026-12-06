@@ -59,8 +59,8 @@ export default async function LocaleLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Rashed Electrical & Control Systems",
-    alternateName: "راشد للأنظمة الكهربائية والتحكم",
+    name: "SH Electrical & Control Systems",
+    alternateName: "SH للأنظمة الكهربائية والتحكم",
     url: `${site}/${locale}/`,
     telephone: contact.phoneTel,
     email: contact.email,

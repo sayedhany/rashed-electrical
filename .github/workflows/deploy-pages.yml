@@ -52,7 +52,7 @@ jobs:
             <meta charset="utf-8" />
             <meta http-equiv="refresh" content="0;url=/${REPO}/ar/" />
             <script>location.replace("/${REPO}/ar/")</script>
-            <title>Rashed</title>
+            <title>SH Electrical</title>
           </head>
           <body></body>
           </html>

@@ -1,7 +1,8 @@
-# Project Context: Rashed Electrical & Control Systems
+# Project Context: SH Electrical & Control Systems
 
 ## 1. Brand Identity & Overview
-- **Company Name:** Rashed Electrical & Control Systems
+- **Company Name:** SH Electrical & Control Systems
+- **Arabic Name:** SH للأنظمة الكهربائية والتحكم
 - **Tagline:** Control Panels • ATS • VFD • PLC
 - **Founder:** El-Sayed Hany Mohamed El-Sayed Rashed
 - **Location / Market:** Greater Cairo & Industrial Zones, Egypt (El Obour, 10th of Ramadan, Gesr El Suez, El Salam, Ismailia Desert Road).
@@ -23,7 +24,7 @@
 - **Primary (B2B Partners):** Water-well drilling contractors, submersible pump suppliers, diesel generator dealers, HVAC & firefighting contractors, and small-to-medium machine builders.
 - **Secondary (Direct End-Users):** Factory maintenance managers, commercial building operators, and modern farm owners.
 
-## 4. Unique Value Propositions (Why Choose Rashed?)
+## 4. Unique Value Propositions (Why Choose SH?)
 - **Zero-Clutter Engineering Standards:** Neat cable ducts, full wire numbering (cable markers), insulated ferrules/lugs on every termination, and strict color-coding.
 - **100% Genuine Components:** Built using certified brands tailored to client budget:
   - *Tier 1 (Heavy Duty):* Schneider Electric, ABB, Siemens, Omron.

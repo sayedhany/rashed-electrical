@@ -1,10 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rashed">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SH Electrical">
   <rect x="0" y="0" width="64" height="64" rx="4" fill="#0F233C"/>
   <rect x="5.5" y="5.5" width="53" height="53" rx="2" fill="none" stroke="#F26522" stroke-width="1.75"/>
-  <path
-    d="M17 49 V15 h15.2 c7.6 0 12.6 3.8 12.6 9.7 0 4.6-2.7 7.8-7.4 9.1 L51 49 h-8.6 L31.2 35.5 H25.5 V49 H17 Z M25.5 28.8 h6.1 c3.4 0 5.3-1.5 5.3-3.8s-1.9-3.8-5.3-3.8 h-6.1 v7.6 Z"
-    fill="#FFFFFF"
-  />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Outfit, 'Segoe UI', Arial, sans-serif"
+    font-size="24"
+    font-weight="700"
+    fill="#F26522"
+    letter-spacing="-0.5"
+  >SH</text>
   <path d="M11 55 H53" stroke="#F26522" stroke-width="2.75" stroke-linecap="square"/>
   <circle cx="53" cy="55" r="3.5" fill="#F26522"/>
 </svg>

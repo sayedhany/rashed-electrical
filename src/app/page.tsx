@@ -18,7 +18,7 @@ export default function RootPage() {
     <main className="grid min-h-svh place-items-center bg-navy text-white">
       <p>
         <Link className="underline" href={href}>
-          Rashed Electrical &amp; Control Systems
+          SH Electrical &amp; Control Systems
         </Link>
       </p>
     </main>

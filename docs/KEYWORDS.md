@@ -25,8 +25,8 @@ Do not stuff. One primary + 2–3 secondary themes per page.
 
 | AR | EN |
 |----|-----|
-| راشد للأنظمة الكهربائية والتحكم | Rashed Electrical & Control Systems |
-| راشد لوحات تحكم | Rashed control panels |
+| SH للأنظمة الكهربائية والتحكم | SH Electrical & Control Systems |
+| SH لوحات تحكم | SH control panels |
 
 ## Local modifiers
 

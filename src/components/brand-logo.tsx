@@ -1,22 +1,35 @@
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
-import { assetPath } from "@/lib/paths";
 
 type Size = "sm" | "md" | "lg";
 
-const sizes: Record<Size, { width: number; height: number; className: string }> = {
-  sm: { width: 140, height: 56, className: "h-10 w-auto sm:h-11" },
-  md: { width: 200, height: 80, className: "h-14 w-auto sm:h-16" },
-  lg: { width: 280, height: 112, className: "h-20 w-auto sm:h-24" },
+const sizes: Record<
+  Size,
+  { mark: string; word: string; stack: string }
+> = {
+  sm: {
+    mark: "text-base sm:text-lg",
+    word: "text-[0.65rem] sm:text-xs",
+    stack: "gap-1.5",
+  },
+  md: {
+    mark: "text-xl sm:text-2xl",
+    word: "text-xs sm:text-sm",
+    stack: "gap-2",
+  },
+  lg: {
+    mark: "text-3xl sm:text-4xl",
+    word: "text-sm sm:text-base",
+    stack: "gap-2.5",
+  },
 };
 
 export function BrandLogo({
   locale,
   size = "sm",
   className = "",
+  variant = "on-dark",
 }: {
   locale: Locale;
-  /** kept for call-site compat; logo image is the same on light/dark */
   variant?: "on-dark" | "on-light";
   showWordmark?: boolean;
   size?: Size;
@@ -24,21 +37,31 @@ export function BrandLogo({
 }) {
   const title =
     locale === "ar"
-      ? "راشد للأنظمة الكهربائية والتحكم"
-      : "Rashed Electrical & Control Systems";
-
+      ? "SH للأنظمة الكهربائية والتحكم"
+      : "SH Electrical & Control Systems";
+  const line2 =
+    locale === "ar" ? "للأنظمة الكهربائية والتحكم" : "Electrical & Control Systems";
   const dim = sizes[size];
+  const onDark = variant === "on-dark";
 
   return (
-    <span className={`inline-flex items-center ${className}`} aria-label={title}>
-      <Image
-        src={assetPath("/logo.jpeg")}
-        alt={title}
-        width={dim.width}
-        height={dim.height}
-        priority
-        className={`${dim.className} rounded-sm bg-white object-contain shadow-sm`}
-      />
+    <span
+      dir="ltr"
+      className={`inline-flex items-center ${dim.stack} ${className}`}
+      aria-label={title}
+    >
+      <span
+        className={`font-display font-bold tracking-tight text-orange ${dim.mark}`}
+      >
+        SH
+      </span>
+      <span
+        className={`font-display max-w-[11rem] leading-tight font-semibold sm:max-w-none ${dim.word} ${
+          onDark ? "text-white" : "text-navy"
+        }`}
+      >
+        {line2}
+      </span>
     </span>
   );
 }

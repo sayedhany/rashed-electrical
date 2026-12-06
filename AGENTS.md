@@ -1,8 +1,8 @@
-# Agent instructions — Rashed Electrical & Control Systems
+# Agent instructions — SH Electrical & Control Systems
 
 ## Mission
 
-Build and maintain a bilingual (EN/AR) B2B marketing site that converts contractors and plant operators into quote requests (form + WhatsApp).
+Build and maintain a bilingual (EN/AR) B2B marketing site for **SH Electrical & Control Systems** that converts contractors and plant operators into quote requests (form + WhatsApp).
 
 ## Always read first
 

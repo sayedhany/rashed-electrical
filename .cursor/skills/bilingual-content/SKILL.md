@@ -2,7 +2,7 @@
 name: bilingual-content
 description: >-
   Implements EN/AR copy, locale files, language toggle, and RTL layout for the
-  Rashed site. Use when adding translations, Arabic strings, dir=rtl, i18n
+  SH Electrical site. Use when adding translations, Arabic strings, dir=rtl, i18n
   dictionaries, WhatsApp prefill locale, or fixing mirrored layouts.
 ---
 

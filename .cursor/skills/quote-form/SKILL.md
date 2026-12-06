@@ -1,7 +1,7 @@
 ---
 name: quote-form
 description: >-
-  Designs and implements the Rashed quick-quote / contact form and WhatsApp
+  Designs and implements the SH Electrical quick-quote / contact form and WhatsApp
   handoff. Use when building form fields, validation, panel-type selectors,
   brand-tier choices, dual-language labels, or lead submission wiring.
 ---

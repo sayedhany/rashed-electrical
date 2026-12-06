@@ -1,7 +1,7 @@
 ---
 name: seo
 description: >-
-  Implements technical, on-page, local, and bilingual SEO for the Rashed
+  Implements technical, on-page, local, and bilingual SEO for the SH Electrical
   Electrical site. Use when adding meta tags, sitemap, robots, hreflang,
   JSON-LD, Search Console setup, keyword targeting, or ranking/SEO tooling.
 ---

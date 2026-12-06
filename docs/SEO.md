@@ -1,4 +1,4 @@
-# SEO strategy — Rashed Electrical & Control Systems
+# SEO strategy — SH Electrical & Control Systems
 
 Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when contractors look for control panels, ATS, VFD, PLC, and pump panels — then convert via quote / WhatsApp.
 
@@ -10,7 +10,7 @@ Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when c
 |--------|----------------------------|
 | Local service | لوحة تحكم صناعية القاهرة، ATS مصر، محول تردد للآبار |
 | Product | لوحة ستار دلتا، لوحة تحويل تلقائي، لوحة PLC |
-| Brand + area | راشد لوحات تحكم، Rashed control panels Cairo |
+| Brand + area | SH لوحات تحكم، SH control panels Cairo |
 | English B2B | ATS panel Egypt, VFD panel Cairo, motor control panel manufacturer |
 
 Full list: `docs/KEYWORDS.md`.
@@ -37,8 +37,8 @@ Keep ≤ ~60 chars title / ≤ ~155 chars description. Include city or Egypt whe
 
 | Locale | Title pattern |
 |--------|----------------|
-| AR | `راشد للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة` |
-| EN | `Rashed Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo` |
+| AR | `SH للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة` |
+| EN | `SH Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo` |
 
 Descriptions must mention quote CTA + service area; no keyword stuffing.
 

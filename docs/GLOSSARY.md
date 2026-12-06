@@ -6,7 +6,7 @@ Use these preferred pairs for UI and marketing. Prefer Modern Standard Arabic wi
 
 | EN | AR |
 |----|-----|
-| Rashed Electrical & Control Systems | راشد للأنظمة الكهربائية والتحكم |
+| SH Electrical & Control Systems | SH للأنظمة الكهربائية والتحكم |
 | Request a Quote | اطلب مقايسة الآن |
 | WhatsApp | واتساب |
 | Contact us | تواصل معنا |

@@ -1,11 +1,12 @@
-# Brand — Rashed Electrical & Control Systems
+# Brand — SH Electrical & Control Systems
 
 ## Identity
 
 | Item | Value |
 |------|--------|
-| Legal / display name | Rashed Electrical & Control Systems |
-| Arabic name | راشد للأنظمة الكهربائية والتحكم |
+| Legal / display name | SH Electrical & Control Systems |
+| Arabic name | SH للأنظمة الكهربائية والتحكم |
+| Short mark | SH |
 | Tagline EN | Control Panels • ATS • VFD • PLC |
 | Tagline AR | لوحات التحكم • التحويل التلقائي • محولات التردد • PLC |
 | Founder | El-Sayed Hany Mohamed El-Sayed Rashed |
@@ -30,7 +31,7 @@
 | `--color-text-muted` | `#5A6B7D` | Secondary copy |
 | `--color-on-navy` | `#FFFFFF` | Text on navy |
 
-Orange is for action only — not large backgrounds. Navy owns brand presence.
+Orange is for action only — not large backgrounds. Navy owns brand presence. **SH** mark uses orange.
 
 ## Typography
 
@@ -52,8 +53,8 @@ Pair Latin + Arabic stacks so both scripts look intentional and equally weighted
 
 ## Logo usage
 
-- Official lockup: `assets/Gemini_Generated_Image_thitikthitikthit.jpeg` → served as `public/logo.jpeg`.
-- Component: `BrandLogo` (image only — lockup already includes name).
+- Primary mark: typographic **SH** (orange) + “Electrical & Control Systems” / Arabic descriptor via `BrandLogo`.
+- Do not use the retired Rashed lockup image as the live brand.
 - Brand must read as a **hero-level** signal in the first viewport — not only nav text.
 - Do not invent alternate lockups or claim unapproved partner co-branding.
 

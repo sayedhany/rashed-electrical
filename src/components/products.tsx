@@ -17,8 +17,8 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
             <p className="mt-3 text-muted">{t.products.support}</p>
           </div>
           <a
-            href={assetPath("/catalog/rashed-product-catalog.pdf")}
-            download="rashed-product-catalog.pdf"
+            href={assetPath("/catalog/sh-product-catalog.pdf")}
+            download="sh-product-catalog.pdf"
             className="btn btn-primary shrink-0 self-start sm:self-end"
           >
             <svg
