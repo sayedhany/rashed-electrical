@@ -1,0 +1,97 @@
+# SEO strategy — Rashed Electrical & Control Systems
+
+Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when contractors look for control panels, ATS, VFD, PLC, and pump panels — then convert via quote / WhatsApp.
+
+**Honest constraint:** no site “guarantees #1.” Ranking is earned with technical SEO, bilingual pages, Google Business Profile, reviews, and consistent NAP. This doc is the playbook agents must implement.
+
+## Positioning (search intent)
+
+| Intent | Example queries (direction) |
+|--------|----------------------------|
+| Local service | لوحة تحكم صناعية القاهرة، ATS مصر، محول تردد للآبار |
+| Product | لوحة ستار دلتا، لوحة تحويل تلقائي، لوحة PLC |
+| Brand + area | راشد لوحات تحكم، Rashed control panels Cairo |
+| English B2B | ATS panel Egypt, VFD panel Cairo, motor control panel manufacturer |
+
+Full list: `docs/KEYWORDS.md`.
+
+## Priority stack
+
+1. **Technical foundation** — crawlable, fast, mobile, HTTPS, sitemap, `hreflang`, correct `lang`/`dir`
+2. **On-page** — unique title/description per locale; H1 = brand + primary service; solutions as clear H2s with glossary terms
+3. **Local SEO** — Google Business Profile + NAP match (`docs/CONTACT.md`)
+4. **Structured data** — `LocalBusiness` / `ProfessionalService` + `WebSite` (+ `OfferCatalog` when pages exist)
+5. **Content depth** — landing first; then service pages (`/ar/ats`, `/en/vfd-panels`, etc.) for head terms
+6. **Measurement** — Google Search Console + Bing Webmaster; fix coverage/CWV issues
+
+## Locale & URL rules
+
+- Prefer prefix routes: `/ar/...` and `/en/...` (see `docs/I18N.md`).
+- Every indexable page: matching EN ↔ AR pair with `hreflang` + `x-default` (default `ar` for Egypt-first).
+- Canonical = self URL per locale (no cross-locale canonical that kills the other language).
+- `robots.txt` allows crawling; block only preview/API/private routes.
+
+## Title & meta patterns
+
+Keep ≤ ~60 chars title / ≤ ~155 chars description. Include city or Egypt when natural.
+
+| Locale | Title pattern |
+|--------|----------------|
+| AR | `راشد للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة` |
+| EN | `Rashed Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo` |
+
+Descriptions must mention quote CTA + service area; no keyword stuffing.
+
+## On-page structure (landing)
+
+- One `H1` (brand + category)
+- Solutions as `H2` with glossary terms (crawlable text — not image-only)
+- Visible NAP: phone, WhatsApp, email, Gesr El Suez / Greater Cairo
+- Internal links from solutions → quote form (`#quote` or `/quote`)
+- Image `alt` in active locale (panel / wiring — descriptive, not spam)
+
+## Local SEO (non-negotiable for “near me” / Maps)
+
+| Asset | Action |
+|-------|--------|
+| Google Business Profile | Create/claim; category e.g. Industrial equipment supplier / Electrician (industrial); services list matching solutions |
+| NAP consistency | Same phone, address line, name as site footer |
+| Reviews | Ask contractors after delivery — never fake |
+| Photos | Real workshop / panels from `assets/` |
+| WhatsApp | Listed as chat channel where GBP allows |
+
+## Tools agents should wire or document
+
+| Tool | Purpose |
+|------|---------|
+| Google Search Console | Indexing, queries, `hreflang` issues |
+| Bing Webmaster Tools | Secondary index |
+| Lighthouse / PageSpeed Insights | CWV, a11y, SEO audit |
+| `sitemap.xml` + `robots.txt` | Discovery |
+| Open Graph / Twitter cards | Share previews (WhatsApp/Facebook) |
+| JSON-LD | Rich results eligibility |
+| Optional later | Ahrefs/Semrush for gap analysis — not required for v1 ship |
+
+Env-friendly: measurement IDs in env (`NEXT_PUBLIC_GA_ID`, GTM) — never invent analytics claims.
+
+## Off-limits
+
+- Cloaking, doorway pages, fake reviews, purchased links
+- Keyword stuffing / hidden text
+- Invented certifications in meta for ranking
+- Duplicate EN/AR content with only machine translate and no `hreflang`
+
+## Launch checklist
+
+```
+- [ ] HTTPS production domain set
+- [ ] /ar and /en (or documented default) live with hreflang
+- [ ] Unique title + description per locale
+- [ ] sitemap.xml submitted to GSC + Bing
+- [ ] JSON-LD validates (Rich Results Test)
+- [ ] Core Web Vitals acceptable on mobile
+- [ ] GBP claimed; NAP matches CONTACT.md
+- [ ] Search Console property verified
+```
+
+Implementation detail: skill `seo` under `.cursor/skills/seo/`.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Rashed Electrical &amp; Control Systems</title>
+  <!-- Mark -->
+  <g transform="translate(2,2)">
+    <rect x="0" y="0" width="60" height="60" rx="4" fill="#0F233C"/>
+    <!-- panel frame -->
+    <rect x="5" y="5" width="50" height="50" rx="2" fill="none" stroke="#F26522" stroke-width="1.5" opacity="0.9"/>
+    <!-- stylized R -->
+    <path
+      d="M16 46 V14 h14.5 c7.2 0 12 3.6 12 9.2 0 4.4-2.6 7.4-7 8.6 L48 46 h-8.2 L28.5 33.2 H24 V46 H16 Z M24 26.8 h5.8 c3.2 0 5-1.4 5-3.6 0-2.2-1.8-3.6-5-3.6 H24 v7.2 Z"
+      fill="#FFFFFF"
+    />
+    <!-- power rail / switch accent -->
+    <path d="M10 52 H50" stroke="#F26522" stroke-width="2.5" stroke-linecap="square"/>
+    <circle cx="50" cy="52" r="3.2" fill="#F26522"/>
+  </g>
+  <!-- Wordmark -->
+  <g fill="#0F233C" font-family="Outfit, 'Segoe UI', Arial, sans-serif">
+    <text x="76" y="30" font-size="22" font-weight="700" letter-spacing="-0.4">RASHED</text>
+    <text x="76" y="48" font-size="9" font-weight="600" letter-spacing="2.2" fill="#5A6B7D">ELECTRICAL &amp; CONTROL</text>
+  </g>
+</svg>
