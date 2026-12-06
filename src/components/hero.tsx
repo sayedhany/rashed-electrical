@@ -9,7 +9,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-navy text-white">
       <Image
-        src={assetPath("/hero.jpg")}
+        src={assetPath("/products/dol.jpg")}
         alt=""
         fill
         priority
@@ -30,7 +30,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
         <div className="animate-rise">
-          <BrandLogo locale={locale} variant="on-dark" className="scale-110 origin-bottom-left sm:scale-125" />
+          <BrandLogo locale={locale} size="lg" />
         </div>
         <h1 className="font-display animate-rise animate-rise-delay-1 mt-6 max-w-3xl text-3xl font-bold leading-[1.15] text-balance sm:text-5xl lg:text-[3.35rem]">
           {t.hero.headline}

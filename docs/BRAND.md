@@ -52,11 +52,10 @@ Pair Latin + Arabic stacks so both scripts look intentional and equally weighted
 
 ## Logo usage
 
-- SVG mark + wordmark: `public/logo.svg`, `public/logo-mark.svg`, component `BrandLogo`.
-- Mark: navy tile, white **R**, orange panel frame + power rail/dot.
+- Official lockup: `assets/Gemini_Generated_Image_thitikthitikthit.jpeg` → served as `public/logo.jpeg`.
+- Component: `BrandLogo` (image only — lockup already includes name).
 - Brand must read as a **hero-level** signal in the first viewport — not only nav text.
-- Use `variant="on-dark"` over hero/navy; `variant="on-light"` on slate/white.
-- Do not invent lockups or claim unapproved partner co-branding.
+- Do not invent alternate lockups or claim unapproved partner co-branding.
 
 ## Motion
 
