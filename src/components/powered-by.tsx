@@ -1,18 +1,7 @@
+import Image from "next/image";
+import { brandLogos } from "@/lib/brands";
 import type { Messages } from "@/lib/messages";
-
-const marks = [
-  { name: "Schneider Electric", short: "SE" },
-  { name: "ABB", short: "ABB" },
-  { name: "Siemens", short: "SIE" },
-  { name: "Omron", short: "OMR" },
-  { name: "LS Electric", short: "LS" },
-  { name: "CHINT", short: "CHT" },
-  { name: "Delta", short: "Δ" },
-  { name: "Lovato", short: "LOV" },
-  { name: "Tense", short: "TNS" },
-  { name: "Mean Well", short: "MW" },
-  { name: "Elsewedy", short: "ELW" },
-] as const;
+import { assetPath } from "@/lib/paths";
 
 export function PoweredBy({ t }: { t: Messages }) {
   return (
@@ -27,19 +16,22 @@ export function PoweredBy({ t }: { t: Messages }) {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 border border-[color:var(--color-line)] bg-white sm:grid-cols-3 lg:grid-cols-4">
-          {marks.map((mark) => (
+          {brandLogos.map((brand) => (
             <li
-              key={mark.name}
-              className="flex flex-col items-start gap-3 border-b border-e border-[color:var(--color-line)] p-5 last:border-e-0 sm:[&:nth-child(3n)]:border-e-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(4n)]:border-e-0"
+              key={brand.name}
+              className="flex flex-col items-center justify-center gap-3 border-b border-e border-[color:var(--color-line)] p-5 sm:[&:nth-child(3n)]:border-e-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(4n)]:border-e-0"
             >
-              <span
-                className="flex h-11 w-11 items-center justify-center bg-navy font-display text-xs font-bold tracking-wide text-orange"
-                aria-hidden
-              >
-                {mark.short}
+              <span className="relative flex h-14 w-full max-w-[9.5rem] items-center justify-center">
+                <Image
+                  src={assetPath(brand.src)}
+                  alt={brand.name}
+                  width={152}
+                  height={56}
+                  className="max-h-12 w-auto object-contain"
+                />
               </span>
-              <span className="text-sm font-semibold text-navy" dir="ltr">
-                {mark.name}
+              <span className="text-center text-xs font-semibold text-navy" dir="ltr">
+                {brand.name}
               </span>
             </li>
           ))}

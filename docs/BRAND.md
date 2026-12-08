@@ -56,7 +56,8 @@ Pair Latin + Arabic stacks so both scripts look intentional and equally weighted
 - Primary mark: typographic **SH** (orange) + “Electrical & Control Systems” / Arabic descriptor via `BrandLogo`.
 - Do not use the retired Rashed lockup image as the live brand.
 - Brand must read as a **hero-level** signal in the first viewport — not only nav text.
-- Do not invent alternate lockups or claim unapproved partner co-branding.
+- Component brand artwork lives in `public/brands/` (Powered by). Logos identify parts we commonly install — not official distributor status unless confirmed.
+- Do not invent client logos or unapproved co-branding.
 
 ## Motion
 
