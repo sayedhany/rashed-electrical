@@ -74,7 +74,7 @@ export default async function ProductsPage({
             </Link>
           </div>
         </div>
-        <Products locale={locale} t={t} />
+        <Products locale={locale} t={t} linkMode="page" />
       </main>
       <SiteFooter locale={locale} t={t} />
       <StickyWhatsapp locale={locale} t={t} />

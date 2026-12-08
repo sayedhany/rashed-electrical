@@ -8,9 +8,11 @@ import type { Messages } from "@/lib/messages";
 type Props = {
   locale: Locale;
   t: Messages;
+  /** Hide section title when the page already has an H1 (e.g. /quote). */
+  compact?: boolean;
 };
 
-export function QuoteForm({ locale, t }: Props) {
+export function QuoteForm({ locale, t, compact = false }: Props) {
   const [panelType, setPanelType] = useState<string>(t.solutions.items[0].id);
   const [power, setPower] = useState("");
   const [unit, setUnit] = useState<"hp" | "kw">("kw");
@@ -76,19 +78,27 @@ export function QuoteForm({ locale, t }: Props) {
   }
 
   return (
-    <section id="quote" className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="max-w-2xl">
-          <p className="sheet-index">13 — {t.quote.eyebrow}</p>
-          <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
-            {t.quote.title}
-          </h2>
-          <p className="mt-3 text-muted">{t.quote.support}</p>
-        </div>
+    <section id="quote" className={compact ? "bg-transparent" : "bg-white"}>
+      <div
+        className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+          compact ? "pb-16 pt-6 sm:pb-20" : "py-16 sm:py-20"
+        }`}
+      >
+        {!compact && (
+          <div className="max-w-2xl">
+            <p className="sheet-index">13 — {t.quote.eyebrow}</p>
+            <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+              {t.quote.title}
+            </h2>
+            <p className="mt-3 text-muted">{t.quote.support}</p>
+          </div>
+        )}
 
         <form
           onSubmit={onSubmit}
-          className="mt-10 border border-[color:var(--color-line)] bg-slate p-5 sm:p-8"
+          className={`border border-[color:var(--color-line)] bg-slate p-5 sm:p-8 ${
+            compact ? "mt-0" : "mt-10"
+          }`}
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block sm:col-span-2">

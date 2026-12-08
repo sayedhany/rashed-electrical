@@ -63,7 +63,7 @@ export default async function QuotePage({
           </h1>
           <p className="mt-3 max-w-2xl text-muted">{t.pages.quotePageSupport}</p>
         </div>
-        <QuoteForm locale={locale} t={t} />
+        <QuoteForm locale={locale} t={t} compact />
       </main>
       <SiteFooter locale={locale} t={t} />
       <StickyWhatsapp locale={locale} t={t} />

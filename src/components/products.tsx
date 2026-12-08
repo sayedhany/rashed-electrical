@@ -5,7 +5,16 @@ import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
 import { commonProducts, formatPriceRange } from "@/lib/products";
 
-export function Products({ locale, t }: { locale: Locale; t: Messages }) {
+export function Products({
+  locale,
+  t,
+  /** On the homepage, scroll to #quote. On /products, open the quote page. */
+  linkMode = "scroll",
+}: {
+  locale: Locale;
+  t: Messages;
+  linkMode?: "scroll" | "page";
+}) {
   return (
     <section id="products" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
@@ -44,13 +53,11 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
               locale,
             );
 
-            return (
-              <Link
-                key={product.id}
-                href={`/${locale}/quote/?panel=${product.panelId}`}
-                data-panel={product.panelId}
-                className="group flex flex-col border-[color:var(--color-line)] border-b sm:odd:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-e"
-              >
+            const className =
+              "group flex flex-col border-[color:var(--color-line)] border-b sm:odd:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-e";
+
+            const body = (
+              <>
                 <div className="relative aspect-[4/3] overflow-hidden bg-navy">
                   <Image
                     src={assetPath(product.image)}
@@ -82,7 +89,31 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
                     {t.products.cta}
                   </span>
                 </div>
-              </Link>
+              </>
+            );
+
+            if (linkMode === "page") {
+              return (
+                <Link
+                  key={product.id}
+                  href={`/${locale}/quote/?panel=${product.panelId}`}
+                  data-panel={product.panelId}
+                  className={className}
+                >
+                  {body}
+                </Link>
+              );
+            }
+
+            return (
+              <a
+                key={product.id}
+                href="#quote"
+                data-panel={product.panelId}
+                className={className}
+              >
+                {body}
+              </a>
             );
           })}
         </div>
