@@ -11,5 +11,15 @@ Downloaded for the common-products section after Arabic search terms:
 | لوحة تحويل تلقائي (ATS) | `public/products/ats.jpg` | Wikimedia — Neat industrial panel wiring |
 | لوحة PLC / HMI | `public/products/plc.jpg` | Wikimedia — PLC Control Panel |
 
-Licenses: Wikimedia Commons (free reuse; credit photographers when practical).  
+## Workshop gallery (`public/workshop/`)
+
+| File | Use |
+|------|-----|
+| `wiring-detail.jpg` | About + gallery |
+| `assembly.jpg` | About + gallery |
+| `ats-panel.jpg` / `vfd-panel.jpg` / `plc-panel.jpg` / `star-delta.jpg` | Gallery |
+| `drive.jpg` | About + gallery (ABB/VFD hardware) |
+| `switchgear.jpg` | Quality + gallery |
+
+Licenses: Wikimedia Commons / reuse of existing product set (free reuse; credit photographers when practical).  
 Replace with your own workshop photos when available — better for trust and SEO.

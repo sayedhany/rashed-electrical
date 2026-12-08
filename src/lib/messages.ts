@@ -256,6 +256,30 @@ const en = {
       "Elsewedy",
     ],
   },
+  gallery: {
+    eyebrow: "Workshop gallery",
+    title: "How the panels look when they leave the shop",
+    support:
+      "Real industrial enclosure and wiring context — replace with your own site photos when ready.",
+  },
+  poweredBy: {
+    eyebrow: "Powered by",
+    title: "Genuine industrial brands — Tier 1 or Economic",
+    support:
+      "We specify components to site duty and budget. Dual-tier quotes show both paths clearly.",
+    note: "Brand names identify component lines we commonly install — not a claim of official distributor status unless separately confirmed.",
+  },
+  map: {
+    eyebrow: "Find us",
+    title: "Workshop area — Gesr El Suez, Cairo",
+    support:
+      "Serving Greater Cairo and nearby industrial zones. Open the map for directions, then send a WhatsApp quote brief.",
+    addressLabel: "Area",
+    phoneLabel: "Phone",
+    areaLabel: "Coverage",
+    openMaps: "Open in Google Maps",
+    mapTitle: "SH Electrical location map — Gesr El Suez, Cairo",
+  },
   faq: {
     eyebrow: "Practical answers",
     title: "Frequently asked questions",
@@ -610,6 +634,30 @@ const ar = {
       "Mean Well",
       "Elsewedy",
     ],
+  },
+  gallery: {
+    eyebrow: "معرض الورشة",
+    title: "شكل اللوحات عند خروجها من الورشة",
+    support:
+      "سياق صناعي حقيقي للكابينات والأسلاك — استبدل بصور ورشتك عند التوفر.",
+  },
+  poweredBy: {
+    eyebrow: "مدعوم بـ",
+    title: "ماركات صناعية أصلية — ممتاز أو اقتصادي",
+    support:
+      "نحدد المكونات حسب واجب الموقع والميزانية. مقايسة الفئتين توضح المسارين بوضوح.",
+    note: "أسماء الماركات تعرّف خطوط المكونات التي نركّبها عادة — وليست ادعاءً بأننا وكلاء رسميون ما لم يُؤكَّد ذلك بشكل منفصل.",
+  },
+  map: {
+    eyebrow: "موقعنا",
+    title: "منطقة الورشة — جسر السويس، القاهرة",
+    support:
+      "نخدم القاهرة الكبرى والمناطق الصناعية القريبة. افتح الخريطة للاتجاهات ثم أرسل ملخص مقايسة على واتساب.",
+    addressLabel: "المنطقة",
+    phoneLabel: "الهاتف",
+    areaLabel: "التغطية",
+    openMaps: "افتح في خرائط جوجل",
+    mapTitle: "خريطة موقع SH — جسر السويس، القاهرة",
   },
   faq: {
     eyebrow: "إجابات عملية",

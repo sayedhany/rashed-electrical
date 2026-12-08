@@ -36,6 +36,12 @@ export function SiteFooter({
             {contact.email}
           </a>
           <p className="text-muted">{contact.address}</p>
+          <a
+            href="#map"
+            className="block font-medium text-orange hover:underline"
+          >
+            {t.map.openMaps}
+          </a>
           <div className="pt-2">
             <LanguageSwitch locale={locale} className="border-navy/25 text-navy" />
           </div>

@@ -1,10 +1,12 @@
 import { About } from "@/components/about";
-import { Brands } from "@/components/brands";
 import { Coverage } from "@/components/coverage";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
+import { Gallery } from "@/components/gallery";
 import { Hero } from "@/components/hero";
 import { Industries } from "@/components/industries";
+import { MapSection } from "@/components/map-section";
+import { PoweredBy } from "@/components/powered-by";
 import { Process } from "@/components/process";
 import { Products } from "@/components/products";
 import { Quality } from "@/components/quality";
@@ -33,7 +35,7 @@ export default async function HomePage({
       <SiteHeader locale={locale} t={t} />
       <main>
         <Hero locale={locale} t={t} />
-        <About t={t} />
+        <About locale={locale} t={t} />
         <Why t={t} />
         <Solutions locale={locale} t={t} />
         <Products locale={locale} t={t} />
@@ -41,8 +43,10 @@ export default async function HomePage({
         <Industries t={t} />
         <Process t={t} />
         <Coverage t={t} />
-        <Quality t={t} />
-        <Brands t={t} />
+        <Quality locale={locale} t={t} />
+        <Gallery locale={locale} t={t} />
+        <PoweredBy t={t} />
+        <MapSection t={t} />
         <Faq t={t} />
         <QuoteForm locale={locale} t={t} />
       </main>

@@ -79,7 +79,7 @@ export function QuoteForm({ locale, t }: Props) {
     <section id="quote" className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">11 — {t.quote.eyebrow}</p>
+          <p className="sheet-index">13 — {t.quote.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {t.quote.title}
           </h2>
