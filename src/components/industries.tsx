@@ -5,7 +5,7 @@ export function Industries({ t }: { t: Messages }) {
     <section id="industries" className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">04 — {t.industries.eyebrow}</p>
+          <p className="sheet-index">05 — {t.industries.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {t.industries.title}
           </h2>

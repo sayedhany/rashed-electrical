@@ -6,18 +6,29 @@ Source of truth for section purpose and approved messaging angles. Copy drafts l
 
 | # | Section | Purpose | Primary CTA |
 |---|---------|---------|-------------|
-| — | Hero | Brand + one promise + action | Quote + WhatsApp |
+| — | Hero | Brand + one promise + action (ad landing) | Quote + WhatsApp |
 | 01 | About | Workshop positioning + deliverables | Soft → quote |
-| 02 | Core solutions | Show what we build | Deep-link to quote with panel type |
-| 03 | Common products | Catalog cards with images + indicative EGP price ranges | Prefill quote |
-| 04 | Industries | Who buys (wells, gensets, HVAC, factories, OEMs, farms) | Soft → quote |
-| 05 | Process | Brief → design → assembly → test → handover | Soft → quote |
-| 06 | Quality & standards | Prove engineering discipline | Soft → quote |
-| 07 | Partner brands | Component credibility by tier | None (trust strip) |
-| 08 | FAQ | Dual-tier, quote inputs, warranty, coverage | Soft → quote |
-| 09 | Quick quote / contact | Capture lead | Submit + WhatsApp |
+| 02 | Why / dual-tier | Conversion: Economic vs Premium + reasons | Dual-tier quote |
+| 03 | Core solutions | Show what we build | Deep-link to quote with panel type |
+| 04 | Common products | Catalog cards with images + indicative EGP price ranges | Prefill quote |
+| — | CTA band | Mid-page conversion for ads | Quote + WhatsApp |
+| 05 | Industries | Who buys (wells, gensets, HVAC, factories, OEMs, farms) | Soft → quote |
+| 06 | Process | Brief → design → assembly → test → handover | Soft → quote |
+| 07 | Coverage | Greater Cairo / industrial zones for local ads | Soft → quote |
+| 08 | Quality & standards | Prove engineering discipline | Soft → quote |
+| 09 | Partner brands | Component credibility by tier | None (trust strip) |
+| 10 | FAQ | Dual-tier, prices, speed, warranty, coverage | Soft → quote |
+| 11 | Quick quote / contact | Capture lead | Submit + WhatsApp |
+| — | Sticky WhatsApp | Persistent mobile ad conversion | WhatsApp |
 
 Price ranges live in `src/lib/products.ts` — edit there when shop rates change. Always show the disclaimer (indicative, not a fixed offer).
+
+## Advertising notes
+
+- Landing URL for ads: locale home (`/ar/` or `/en/`) — keep hero budget clean.
+- Primary conversion: `#quote` + WhatsApp sticky.
+- Dual-tier comparison is the main differentiator for paid traffic — do not invent discounts or “limited time” urgency.
+- Meta description should mention dual-tier + WhatsApp + Greater Cairo.
 
 ## Hero budget
 
@@ -35,17 +46,23 @@ No stats, address blocks, brand logos, or secondary promos in the hero.
 
 Coverage areas and deliverables only from the brief (as-built, numbering, ferrules, testing, 1-year assembly warranty). No invented ISO or client logos.
 
-## Industries (inspired by regional panel shops)
+## Why / dual-tier
+
+Four concrete reasons + Economic vs Premium columns using Tier 1 / Tier 2 brands from the brief only.
+
+## Industries
 
 Water wells & pumps, generators / ATS, HVAC & firefighting, factories & maintenance, machine builders, farms & irrigation — outcome language, not slogans.
 
 ## Process
 
-Five steps: Brief → Design → Assembly → Testing → Handover. Matches how serious Egyptian / regional shops describe delivery without inventing certifications.
+Five steps: Brief → Design → Assembly → Testing → Handover.
+
+## Coverage
+
+Gesr El Suez, El Obour, 10th of Ramadan, El Salam, Ismailia Desert Road, Greater Cairo — other governorates by arrangement.
 
 ## Solutions (grid)
-
-Present these as primary (match brief):
 
 1. Motor & pump control (DOL, Star/Delta, soft starter, VFD)
 2. ATS panels
@@ -53,11 +70,7 @@ Present these as primary (match brief):
 4. PLC / HMI automation
 5. Power factor correction
 
-Each item: short title + one-line outcome for the buyer (uptime, safe transfer, control, lower penalties).
-
 ## Quality pillars
-
-Use only claims grounded in the brief:
 
 - Neat ducts, wire numbering, ferrules/lugs, color-coding
 - Genuine Tier 1 / Tier 2 components
@@ -69,20 +82,18 @@ Use only claims grounded in the brief:
 **Tier 1:** Schneider Electric, ABB, Siemens, Omron  
 **Tier 2:** LS Electric, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy  
 
-Do not add logos without files/approval. Text names are fine until assets exist.
-
 ## FAQ
 
-Answer Economic vs Premium, quote inputs, warranty scope, commissioning, and coverage areas — conservative language only.
+Answer Economic vs Premium, quote inputs, indicative prices, reply speed, warranty scope, commissioning, coverage, single-tier requests.
 
 ## Locales
 
 - Default: support EN (LTR) and AR (RTL) with a language toggle.
 - Every string in UI, forms, errors, and WhatsApp prefill must exist in both locales.
-- See `docs/GLOSSARY.md` and skill `bilingual-content`.
 
 ## Out of scope for v1
 
 - Blog, career pages, invented case studies
 - Live pricing calculators (quote form collects specs only)
 - Fake testimonials or client logos
+- Fake urgency / countdown for ads

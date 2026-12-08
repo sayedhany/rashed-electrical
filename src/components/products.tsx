@@ -10,7 +10,7 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="sheet-index">03 — {t.products.eyebrow}</p>
+            <p className="sheet-index">04 — {t.products.eyebrow}</p>
             <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
               {t.products.title}
             </h2>

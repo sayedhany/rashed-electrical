@@ -14,9 +14,9 @@ const en = {
   },
   hero: {
     headline:
-      "Control panels built for contractors who need clean work and clear drawings.",
+      "Industrial control panels — dual-tier quotes, neat wiring, ready for site.",
     support:
-      "Design, assembly, testing, and commissioning for ATS, VFD, motor, and PLC panels — genuine components, dual-tier quotes, Greater Cairo coverage.",
+      "ATS, VFD, motor, and PLC panels for contractors and plants across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
     cta: "Request a Quote",
     whatsapp: "WhatsApp",
   },
@@ -35,30 +35,77 @@ const en = {
       "1-year assembly warranty",
     ],
   },
+  why: {
+    eyebrow: "Why contractors choose SH",
+    title: "Transparent quoting. Maintainable panels. Clear drawings.",
+    support:
+      "Built for buyers who compare Economic vs Premium before they lock the order — not after the enclosure arrives messy.",
+    reasons: [
+      {
+        title: "Dual-tier quotes",
+        body: "See Economic and Premium options side by side for the same panel duty.",
+      },
+      {
+        title: "Shop discipline",
+        body: "Ducted wiring, markers, ferrules, and color-coding so maintenance is not a guess.",
+      },
+      {
+        title: "As-built included",
+        body: "Printed schematic in the door pocket with every panel we ship.",
+      },
+      {
+        title: "Test before handover",
+        body: "Insulation and continuity checks in the shop — plus 1-year assembly warranty.",
+      },
+    ],
+    economic: {
+      label: "Tier 2",
+      title: "Economic",
+      body: "Cost-effective industrial brands for the same duty when budget is tight.",
+      points: [
+        "LS, CHINT, Delta, Lovato, Tense, Mean Well",
+        "Elsewedy cables where specified",
+        "Same wiring & documentation standards",
+      ],
+    },
+    premium: {
+      label: "Tier 1",
+      title: "Premium",
+      body: "Heavy-duty brands for critical sites and long service life expectations.",
+      points: [
+        "Schneider Electric, ABB, Siemens, Omron",
+        "Specified to motor size and site duty",
+        "Ideal for critical power and plant uptime",
+      ],
+    },
+    cta: "Get a dual-tier quote",
+    secondaryCta: "Browse common products",
+  },
   solutions: {
     eyebrow: "What we build",
     title: "Core solutions",
-    support: "Select a panel type to start a dual-tier quote.",
+    support:
+      "Tell us the panel type — we return Economic and Premium options with clear component lines.",
     items: [
       {
         id: "motor-pump",
         title: "Motor & pump control",
-        body: "DOL, Star/Delta, soft starter, and VFD for factories, water stations, and deep wells.",
+        body: "DOL, Star/Delta, soft starter, and VFD for factories, water stations, and deep wells — sized to your kW/HP.",
       },
       {
         id: "ats",
         title: "ATS panels",
-        body: "Grid-to-generator transfer with mechanical and electrical interlocks and phase protection.",
+        body: "Safe grid-to-generator transfer with mechanical and electrical interlocks and phase protection for dealers and sites.",
       },
       {
         id: "vfd",
         title: "VFD panels",
-        body: "Inverter panels for speed control, soft starting, and energy-minded pump duty.",
+        body: "Inverter panels for speed control, soft starting, and energy-minded pump and fan duty.",
       },
       {
         id: "plc",
         title: "PLC & HMI",
-        body: "Custom automation for production lines, packaging, and irrigation / fertigation.",
+        body: "Custom automation cabinets for production lines, packaging, and irrigation / fertigation sequences.",
       },
       {
         id: "pfc",
@@ -66,6 +113,36 @@ const en = {
         body: "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
       },
     ],
+  },
+  ctaBand: {
+    eyebrow: "Ready to price a panel?",
+    title: "Send motor size and panel type — get Economic + Premium options.",
+    support:
+      "WhatsApp for a fast brief, or use the form for a structured dual-tier quote request.",
+    cta: "Request a Quote",
+    whatsapp: "Message on WhatsApp",
+    whatsappPrefill:
+      "Hello — I need a dual-tier control panel quote (panel type + motor size).",
+  },
+  coverage: {
+    eyebrow: "Service area",
+    title: "Greater Cairo & industrial zones",
+    support:
+      "Workshop-based builds with delivery and commissioning support when scoped into the order.",
+    areas: [
+      "Gesr El Suez",
+      "El Obour",
+      "10th of Ramadan",
+      "El Salam",
+      "Ismailia Desert Road",
+      "Greater Cairo",
+    ],
+    note: "Other governorates by arrangement — mention the project location in your quote request.",
+  },
+  stickyWhatsapp: {
+    label: "WhatsApp quote",
+    prefill:
+      "Hello from the SH website — I need a control panel quote.",
   },
   products: {
     eyebrow: "Catalog",
@@ -193,6 +270,14 @@ const en = {
         a: "Panel type, motor power (kW or HP) or ATS/PFC load notes, supply voltage, preferred brand tier, and project location. A single-line diagram or pump datasheet speeds things up.",
       },
       {
+        q: "Are the website prices fixed?",
+        a: "No. Catalog ranges are indicative starting bands. Final price depends on enclosure size, amperage, brand tier, and site options. We confirm both Economic and Premium after your brief.",
+      },
+      {
+        q: "How fast can I get a reply?",
+        a: "WhatsApp is the fastest channel for a first reply. Use the form if you want a structured dual-tier request with panel type and motor size on record.",
+      },
+      {
         q: "What does the 1-year warranty cover?",
         a: "Assembly workmanship from our shop. It is not a blanket OEM warranty for every third-party component — those follow each manufacturer’s terms.",
       },
@@ -203,6 +288,10 @@ const en = {
       {
         q: "Which areas do you cover?",
         a: "Greater Cairo and industrial zones including El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road. Other governorates by arrangement.",
+      },
+      {
+        q: "Can I request only Economic or only Premium?",
+        a: "Yes. Prefer one tier and we quote that path. Dual-tier is offered so you can compare before you decide.",
       },
     ],
   },
@@ -235,7 +324,7 @@ const en = {
     title:
       "SH Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo",
     description:
-      "Industrial control panels for contractors — ATS, VFD, motor, PLC, and PFC. Design, assembly, testing, dual-tier quotes. Gesr El Suez, Greater Cairo.",
+      "Order industrial control panels with dual-tier quotes — ATS, VFD, motor, PLC, PFC. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
   },
 } as const;
 
@@ -252,9 +341,10 @@ const ar = {
     whatsapp: "واتساب",
   },
   hero: {
-    headline: "لوحات تحكم لمقاولين يحتاجون تنفيذًا مرتبًا ومخططات واضحة.",
+    headline:
+      "لوحات تحكم صناعية — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للموقع.",
     support:
-      "تصميم وتجميع واختبار وتشغيل للوحات ATS وVFD والمحركات وPLC — مكونات أصلية، مقايسة بفئتين، وتغطية القاهرة الكبرى.",
+      "لوحات ATS وVFD والمحركات وPLC للمقاولين والمصانع في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "واتساب",
   },
@@ -273,30 +363,77 @@ const ar = {
       "ضمان تجميع لمدة سنة",
     ],
   },
+  why: {
+    eyebrow: "لماذا يختار المقاولون SH",
+    title: "مقايسة شفافة. لوحات قابلة للصيانة. مخططات واضحة.",
+    support:
+      "لمشترين يقارنون الاقتصادي بالممتاز قبل تثبيت الطلب — مش بعد وصول كابينة غير مرتبة.",
+    reasons: [
+      {
+        title: "مقايسة بفئتين",
+        body: "ترى الخيار الاقتصادي والممتاز جنباً إلى جنب لنفس واجب اللوحة.",
+      },
+      {
+        title: "انضباط الورشة",
+        body: "أسلاك في مجاري وعلامات وفيرولات وترميز ألوان حتى تكون الصيانة واضحة.",
+      },
+      {
+        title: "As-built مع كل لوحة",
+        body: "مخطط مطبوع في جيب الباب مع كل لوحة نُسلّمها.",
+      },
+      {
+        title: "اختبار قبل التسليم",
+        body: "فحوص عزل واستمرارية في الورشة — مع ضمان تجميع لسنة.",
+      },
+    ],
+    economic: {
+      label: "الفئة الثانية",
+      title: "اقتصادي",
+      body: "ماركات صناعية أوفر تكلفة لنفس الواجب عندما تكون الميزانية مضغوطة.",
+      points: [
+        "LS وCHINT ودلتا ولوفاتو وتنس وMean Well",
+        "كابلات السويدي عند الطلب",
+        "نفس معايير الأسلاك والتوثيق",
+      ],
+    },
+    premium: {
+      label: "الفئة الأولى",
+      title: "ممتاز",
+      body: "ماركات ثقيلة للمواقع الحرجة وتوقعات عمر خدمة أطول.",
+      points: [
+        "شنايدر وABB وسيمنز وأومرون",
+        "تُحدَّد حسب قدرة المحرك وواجب الموقع",
+        "مناسبة للطاقة الحرجة واستمرارية المصنع",
+      ],
+    },
+    cta: "احصل على مقايسة بالفئتين",
+    secondaryCta: "تصفّح المنتجات الشائعة",
+  },
   solutions: {
     eyebrow: "ما نقدمه",
     title: "الحلول الأساسية",
-    support: "اختر نوع اللوحة لبدء مقايسة بالفئتين.",
+    support:
+      "أخبرنا بنوع اللوحة — نرجع لك خياراً اقتصادياً وممتازاً بخطوط مكونات واضحة.",
     items: [
       {
         id: "motor-pump",
         title: "لوحات محركات ومضخات",
-        body: "DOL وستار/دلتا وسوفت ستارتر وVFD للمصانع ومحطات المياه والآبار.",
+        body: "DOL وستار/دلتا وسوفت ستارتر وVFD للمصانع ومحطات المياه والآبار — حسب القدرة المطلوبة.",
       },
       {
         id: "ats",
         title: "لوحات تحويل تلقائي (ATS)",
-        body: "انتقال آمن بين الشبكة والمولد مع إنترلوك وحماية تتابع الأطوار.",
+        body: "انتقال آمن بين الشبكة والمولد مع إنترلوك وحماية أطوار للوكلاء والمواقع.",
       },
       {
         id: "vfd",
         title: "لوحات محول التردد (VFD)",
-        body: "إنفرتر للتحكم في السرعة والتشغيل الناعم وتوفير الطاقة للمضخات.",
+        body: "إنفرتر للتحكم في السرعة والتشغيل الناعم وواجب المضخات والمراوح الموفر للطاقة.",
       },
       {
         id: "plc",
         title: "PLC وHMI",
-        body: "أتمتة مخصصة لخطوط الإنتاج والتعبئة والري والتسميد.",
+        body: "كابينات أتمتة مخصصة لخطوط الإنتاج والتعبئة وتسلسل الري والتسميد.",
       },
       {
         id: "pfc",
@@ -304,6 +441,36 @@ const ar = {
         body: "بنوك مكثفات لتقليل غرامات الشبكة واستقرار الأحمال الصناعية.",
       },
     ],
+  },
+  ctaBand: {
+    eyebrow: "جاهز لتسعير لوحة؟",
+    title: "أرسل قدرة المحرك ونوع اللوحة — احصل على اقتصادي + ممتاز.",
+    support:
+      "واتساب لأسرع ملخص، أو النموذج لطلب مقايسة منظم بالفئتين.",
+    cta: "اطلب مقايسة الآن",
+    whatsapp: "راسلنا على واتساب",
+    whatsappPrefill:
+      "مرحبًا — أحتاج مقايسة لوحة تحكم بفئتين (نوع اللوحة + قدرة المحرك).",
+  },
+  coverage: {
+    eyebrow: "نطاق الخدمة",
+    title: "القاهرة الكبرى والمناطق الصناعية",
+    support:
+      "تصنيع من الورشة مع تسليم ودعم تشغيل عند إدراج ذلك في الطلب.",
+    areas: [
+      "جسر السويس",
+      "العبور",
+      "العاشر من رمضان",
+      "السلام",
+      "طريق الإسماعيلية الصحراوي",
+      "القاهرة الكبرى",
+    ],
+    note: "محافظات أخرى بالتنسيق — اذكر موقع المشروع في طلب المقايسة.",
+  },
+  stickyWhatsapp: {
+    label: "مقايسة واتساب",
+    prefill:
+      "مرحبًا من موقع SH — أحتاج مقايسة لوحة تحكم.",
   },
   products: {
     eyebrow: "الكتالوج",
@@ -431,6 +598,14 @@ const ar = {
         a: "نوع اللوحة وقدرة المحرك (kW أو HP) أو ملاحظات حمل ATS/PFC والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت الطلمبة يسرّع العمل.",
       },
       {
+        q: "هل أسعار الموقع ثابتة؟",
+        a: "لا. نطاقات الكتالوج استرشادية للبداية. السعر النهائي يعتمد على حجم الكابينة والتيار وفئة الماركات وخيارات الموقع. نؤكّد الاقتصادي والممتاز بعد ملخصك.",
+      },
+      {
+        q: "ما أسرع طريقة للرد؟",
+        a: "واتساب أسرع قناة لرد أولي. استخدم النموذج إذا أردت طلباً منظماً بالفئتين مع نوع اللوحة وقدرة المحرك.",
+      },
+      {
         q: "ماذا يغطي ضمان السنة؟",
         a: "صنعة التجميع من ورشتنا. ليس ضماناً شاملاً لكل مكوّن من طرف ثالث — تلك تتبع شروط كل مصنع.",
       },
@@ -441,6 +616,10 @@ const ar = {
       {
         q: "ما نطاق التغطية؟",
         a: "القاهرة الكبرى والمناطق الصناعية بما فيها العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي. محافظات أخرى بالتنسيق.",
+      },
+      {
+        q: "هل أطلب اقتصادي فقط أو ممتاز فقط؟",
+        a: "نعم. حدّد فئة واحدة ونسعّر عليها. خيار الفئتين متاح للمقارنة قبل القرار.",
       },
     ],
   },
@@ -471,7 +650,7 @@ const ar = {
     title:
       "SH للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة",
     description:
-      "لوحات تحكم صناعية للمقاولين — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. تصميم وتجميع واختبار ومقايسة بفئتين. جسر السويس، القاهرة الكبرى.",
+      "اطلب لوحات تحكم صناعية بمقايسة بفئتين — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
   },
 } as const;
 

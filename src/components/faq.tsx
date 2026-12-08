@@ -5,7 +5,7 @@ export function Faq({ t }: { t: Messages }) {
     <section id="faq" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">08 — {t.faq.eyebrow}</p>
+          <p className="sheet-index">10 — {t.faq.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {t.faq.title}
           </h2>

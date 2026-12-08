@@ -5,7 +5,7 @@ export function Process({ t }: { t: Messages }) {
     <section id="process" className="bg-navy text-white">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">05 — {t.process.eyebrow}</p>
+          <p className="sheet-index">06 — {t.process.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold sm:text-4xl">
             {t.process.title}
           </h2>

@@ -24,14 +24,17 @@ Build and maintain a bilingual (EN/AR) B2B marketing site for **SH Electrical & 
 
 1. Hero (brand-forward, one headline, one support line, CTA + WhatsApp)
 2. About (workshop + deliverables)
-3. Core solutions grid
-4. Common products (images + indicative EGP price ranges)
-5. Industries
-6. Process (brief → handover)
-7. Quality & engineering standards
-8. Partner brands strip
-9. FAQ
-10. Quick-quote / contact form
+3. Why / dual-tier (Economic vs Premium)
+4. Core solutions grid
+5. Common products (images + indicative EGP price ranges)
+6. Mid-page CTA band + sticky WhatsApp
+7. Industries
+8. Process (brief → handover)
+9. Coverage (Greater Cairo & industrial zones)
+10. Quality & engineering standards
+11. Partner brands strip
+12. FAQ
+13. Quick-quote / contact form
 
 ## Design constraints
 

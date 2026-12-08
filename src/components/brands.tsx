@@ -6,7 +6,7 @@ export function Brands({ t }: { t: Messages }) {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="sheet-index">07 — {t.brands.eyebrow}</p>
+            <p className="sheet-index">09 — {t.brands.eyebrow}</p>
             <h2 className="font-display mt-3 text-3xl font-bold sm:text-4xl">
               {t.brands.title}
             </h2>

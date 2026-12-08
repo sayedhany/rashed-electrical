@@ -12,7 +12,7 @@ export function SiteFooter({
   t: Messages;
 }) {
   return (
-    <footer className="border-t border-[color:var(--color-line)] bg-slate">
+    <footer className="border-t border-[color:var(--color-line)] bg-slate pb-20">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div>
           <BrandLogo locale={locale} variant="on-light" />

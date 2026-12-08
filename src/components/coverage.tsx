@@ -1,0 +1,30 @@
+import type { Messages } from "@/lib/messages";
+
+export function Coverage({ t }: { t: Messages }) {
+  return (
+    <section id="coverage" className="bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="sheet-index">07 — {t.coverage.eyebrow}</p>
+          <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+            {t.coverage.title}
+          </h2>
+          <p className="mt-3 text-muted">{t.coverage.support}</p>
+        </div>
+
+        <ul className="mt-10 grid grid-cols-2 border border-[color:var(--color-line)] sm:grid-cols-3 lg:grid-cols-6">
+          {t.coverage.areas.map((area) => (
+            <li
+              key={area}
+              className="border-b border-e border-[color:var(--color-line)] p-4 text-sm font-medium text-navy last:border-e-0 sm:[&:nth-child(3n)]:border-e-0 lg:border-b-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(6n)]:border-e-0"
+            >
+              {area}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 text-sm text-muted">{t.coverage.note}</p>
+      </div>
+    </section>
+  );
+}
