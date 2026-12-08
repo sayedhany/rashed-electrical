@@ -35,7 +35,7 @@ export default async function HomePage({
         <Hero locale={locale} t={t} />
         <About t={t} />
         <Why t={t} />
-        <Solutions t={t} />
+        <Solutions locale={locale} t={t} />
         <Products locale={locale} t={t} />
         <CtaBand locale={locale} t={t} />
         <Industries t={t} />

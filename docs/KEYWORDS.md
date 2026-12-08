@@ -11,15 +11,20 @@ Do not stuff. One primary + 2–3 secondary themes per page.
 | AR | لوحات تحكم صناعية | لوحة ATS، محول تردد VFD، لوحة PLC، لوحة مضخات، القاهرة، مصر |
 | EN | industrial control panels Egypt | ATS panel, VFD panel, PLC panel, motor control panel Cairo |
 
-## Service themes (future URLs)
+## Service themes (live URLs)
 
-| Theme | AR seeds | EN seeds | Suggested path |
-|-------|----------|----------|----------------|
-| ATS | لوحة تحويل تلقائي، ATS مولدات | ATS panel Egypt, generator ATS | `/ats` |
-| VFD / pumps | محول تردد مضخات، إنفرتر آبار | VFD pump panel, deep well inverter | `/vfd` |
-| Motor / Star-Delta | لوحة ستار دلتا، لوحة محركات | star delta starter panel, DOL panel | `/motor-panels` |
-| PLC | لوحة PLC، أتمتة صناعية | PLC HMI panel Egypt | `/plc` |
-| PFC | تحسين معامل القدرة، بنوك مكثفات | power factor correction panel | `/pfc` |
+Prefix with locale: `/ar/...` or `/en/...`
+
+| Theme | AR seeds | EN seeds | Path |
+|-------|----------|----------|------|
+| ATS | لوحة تحويل تلقائي، ATS مولدات | ATS panel Egypt, generator ATS | `/ats/` |
+| VFD / pumps | محول تردد مضخات، إنفرتر آبار | VFD pump panel, deep well inverter | `/vfd/` |
+| Motor / Star-Delta | لوحة ستار دلتا، لوحة محركات | star delta starter panel, DOL panel | `/motor-panels/` |
+| PLC | لوحة PLC، أتمتة صناعية | PLC HMI panel Egypt | `/plc/` |
+| PFC | تحسين معامل القدرة، بنوك مكثفات | power factor correction panel | `/pfc/` |
+| Solutions index | حلول لوحات التحكم | control panel solutions | `/solutions/` |
+| Products catalog | كتالوج لوحات | panel catalog prices | `/products/` |
+| Quote | اطلب مقايسة | request a quote | `/quote/` |
 
 ## Brand
 

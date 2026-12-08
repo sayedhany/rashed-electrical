@@ -1,19 +1,46 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
+import { serviceSlugs } from "@/lib/services";
 
 export const dynamic = "force-static";
 
+const staticPaths = ["", "solutions", "products", "quote"] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const entries: MetadataRoute.Sitemap = [];
 
-  return locales.map((locale) => ({
-    url: `${site}/${locale}`,
-    changeFrequency: "weekly" as const,
-    priority: 1,
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `${site}/${l}`]),
-      ),
-    },
-  }));
+  for (const locale of locales) {
+    for (const path of staticPaths) {
+      const url = path ? `${site}/${locale}/${path}` : `${site}/${locale}`;
+      entries.push({
+        url,
+        changeFrequency: path === "" ? "weekly" : "monthly",
+        priority: path === "" ? 1 : path === "quote" ? 0.9 : 0.8,
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((l) => [
+              l,
+              path ? `${site}/${l}/${path}` : `${site}/${l}`,
+            ]),
+          ),
+        },
+      });
+    }
+
+    for (const slug of serviceSlugs) {
+      entries.push({
+        url: `${site}/${locale}/${slug}`,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((l) => [l, `${site}/${l}/${slug}`]),
+          ),
+        },
+      });
+    }
+  }
+
+  return entries;
 }

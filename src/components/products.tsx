@@ -46,7 +46,7 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
             return (
               <a
                 key={product.id}
-                href={`#quote`}
+                href={`/${locale}/quote/?panel=${product.panelId}`}
                 data-panel={product.panelId}
                 className="group flex flex-col border-[color:var(--color-line)] border-b sm:odd:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-e"
               >

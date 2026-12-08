@@ -316,6 +316,33 @@ const en = {
       "Received. We’ll follow up with Economic and Premium options.",
     required: "Required",
   },
+  pages: {
+    serviceEyebrow: "Solution",
+    applicationsLabel: "Typical applications",
+    quoteThis: "Quote this panel type",
+    relatedTitle: "Related solutions",
+    backHome: "← Back to home",
+    productsTitle: "Common products",
+    productsSupport:
+      "Indicative EGP ranges — open a product to prefill a dual-tier quote.",
+    productsMetaTitle:
+      "Control Panel Catalog | Prices — SH Electrical Cairo",
+    productsMetaDescription:
+      "Common DOL, Star/Delta, soft starter, VFD, ATS, and PLC panels with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
+    quotePageTitle: "Request a dual-tier quote",
+    quotePageSupport:
+      "Share panel type and motor size — we return Economic and Premium options.",
+    quoteMetaTitle: "Request a Quote | Dual-tier Panels — SH Electrical",
+    quoteMetaDescription:
+      "Request Economic and Premium quotes for ATS, VFD, motor, PLC, and PFC panels. WhatsApp or form — Greater Cairo.",
+    solutionsIndexTitle: "All solutions",
+    solutionsIndexSupport:
+      "Open a solution page for specs, applications, and a prefilled quote link.",
+    solutionsMetaTitle:
+      "Control Panel Solutions | ATS VFD PLC — SH Electrical",
+    solutionsMetaDescription:
+      "Browse ATS, VFD, motor, PLC, and PFC panel solutions. Dual-tier quotes for contractors across Greater Cairo.",
+  },
   footer: {
     area: "Serving Greater Cairo & industrial zones",
     rights: "All rights reserved.",
@@ -641,6 +668,31 @@ const ar = {
     whatsapp: "إرسال عبر واتساب",
     success: "تم الاستلام. سنتابع معك بخياري الفئتين.",
     required: "مطلوب",
+  },
+  pages: {
+    serviceEyebrow: "الحل",
+    applicationsLabel: "تطبيقات شائعة",
+    quoteThis: "اطلب مقايسة لهذا النوع",
+    relatedTitle: "حلول ذات صلة",
+    backHome: "→ العودة للرئيسية",
+    productsTitle: "منتجات شائعة",
+    productsSupport:
+      "نطاقات سعر استرشادية بالجنيه — افتح منتجاً لملء مقايسة بفئتين.",
+    productsMetaTitle: "كتالوج لوحات التحكم | أسعار — SH القاهرة",
+    productsMetaDescription:
+      "لوحات DOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
+    quotePageTitle: "اطلب مقايسة بالفئتين",
+    quotePageSupport:
+      "شارك نوع اللوحة وقدرة المحرك — نرجع خياراً اقتصادياً وممتازاً.",
+    quoteMetaTitle: "اطلب مقايسة | لوحات بفئتين — SH",
+    quoteMetaDescription:
+      "اطلب مقايسة اقتصادية وممتازة للوحات ATS وVFD والمحركات وPLC وPFC. واتساب أو نموذج — القاهرة الكبرى.",
+    solutionsIndexTitle: "كل الحلول",
+    solutionsIndexSupport:
+      "افتح صفحة الحل للمواصفات والتطبيقات ورابط مقايسة جاهز.",
+    solutionsMetaTitle: "حلول لوحات التحكم | ATS وVFD وPLC — SH",
+    solutionsMetaDescription:
+      "تصفّح حلول ATS وVFD والمحركات وPLC وPFC. مقايسة بفئتين للمقاولين في القاهرة الكبرى.",
   },
   footer: {
     area: "خدمة القاهرة الكبرى والمناطق الصناعية",

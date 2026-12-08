@@ -1,45 +1,66 @@
+import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import { services } from "@/lib/services";
+import Link from "next/link";
 
-export function Solutions({ t }: { t: Messages }) {
+const panelToSlug: Record<string, string> = Object.fromEntries(
+  services.map((s) => [s.panelId, s.slug]),
+);
+
+export function Solutions({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <section id="solutions" className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="max-w-2xl">
-          <p className="sheet-index">03 — {t.solutions.eyebrow}</p>
-          <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
-            {t.solutions.title}
-          </h2>
-          <p className="mt-3 text-muted">{t.solutions.support}</p>
+        <div className="flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:max-w-none">
+          <div className="max-w-2xl">
+            <p className="sheet-index">03 — {t.solutions.eyebrow}</p>
+            <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+              {t.solutions.title}
+            </h2>
+            <p className="mt-3 text-muted">{t.solutions.support}</p>
+          </div>
+          <Link
+            href={`/${locale}/solutions/`}
+            className="text-sm font-semibold text-orange hover:underline"
+          >
+            {t.pages.solutionsIndexTitle}
+          </Link>
         </div>
 
         <div className="mt-10 border-t border-s border-[color:var(--color-line)]">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3">
-            {t.solutions.items.map((item, index) => (
-              <a
-                key={item.id}
-                href={`#quote`}
-                data-panel={item.id}
-                className="solution-cell group block"
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-orange opacity-0 transition-opacity group-hover:opacity-100"
-                  >
-                    ⌁
-                  </span>
-                </div>
-                <h3 className="font-display mt-4 text-xl font-semibold text-navy">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {item.body}
-                </p>
-              </a>
-            ))}
+            {t.solutions.items.map((item, index) => {
+              const slug = panelToSlug[item.id];
+              const href = slug
+                ? `/${locale}/${slug}/`
+                : `/${locale}/quote/?panel=${item.id}`;
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  data-panel={item.id}
+                  className="solution-cell group block"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="text-orange opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      ⌁
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-4 text-xl font-semibold text-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {item.body}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>
