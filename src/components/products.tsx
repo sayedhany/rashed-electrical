@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
@@ -44,7 +45,7 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
             );
 
             return (
-              <a
+              <Link
                 key={product.id}
                 href={`/${locale}/quote/?panel=${product.panelId}`}
                 data-panel={product.panelId}
@@ -81,7 +82,7 @@ export function Products({ locale, t }: { locale: Locale; t: Messages }) {
                     {t.products.cta}
                   </span>
                 </div>
-              </a>
+              </Link>
             );
           })}
         </div>
