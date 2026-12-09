@@ -1,3 +1,4 @@
+import { QualityIcon } from "@/components/icons";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -36,9 +37,12 @@ export function Quality({ locale, t }: { locale: Locale; t: Messages }) {
               key={pillar.title}
               className="border-[color:var(--color-line)] p-6 sm:odd:border-e sm:[&:nth-child(-n+2)]:border-b"
             >
-              <span className="sheet-index">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="sheet-index">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <QualityIcon index={i} className="size-6 text-orange" />
+              </div>
               <h3 className="font-display mt-3 text-lg font-semibold text-navy">
                 {pillar.title}
               </h3>

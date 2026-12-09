@@ -1,3 +1,4 @@
+import { SolutionIcon } from "@/components/icons";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { services } from "@/lib/services";
@@ -45,12 +46,7 @@ export function Solutions({ locale, t }: { locale: Locale; t: Messages }) {
                     <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span
-                      aria-hidden
-                      className="text-orange opacity-0 transition-opacity group-hover:opacity-100"
-                    >
-                      ⌁
-                    </span>
+                    <SolutionIcon id={item.id} className="size-6 text-orange" />
                   </div>
                   <h3 className="font-display mt-4 text-xl font-semibold text-navy">
                     {item.title}

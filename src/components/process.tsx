@@ -1,3 +1,4 @@
+import { ProcessIcon } from "@/components/icons";
 import type { Messages } from "@/lib/messages";
 
 export function Process({ t }: { t: Messages }) {
@@ -18,9 +19,12 @@ export function Process({ t }: { t: Messages }) {
               key={step.title}
               className="border-white/15 p-5 sm:odd:border-e lg:border-e lg:[&:last-child]:border-e-0 border-b lg:border-b-0"
             >
-              <span className="font-display text-2xl font-bold text-orange">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-display text-2xl font-bold text-orange">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <ProcessIcon index={index} className="size-6 text-orange" />
+              </div>
               <h3 className="mt-4 text-base font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/65">
                 {step.body}

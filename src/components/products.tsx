@@ -1,3 +1,4 @@
+import { IconDownload } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
@@ -31,14 +32,7 @@ export function Products({
             download="sh-product-catalog.pdf"
             className="btn btn-primary shrink-0 self-start sm:self-end"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 20"
-              className="size-4 shrink-0 fill-current"
-            >
-              <path d="M10 2.5a.75.75 0 0 1 .75.75v8.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 1 1 1.06-1.06l2.72 2.72V3.25A.75.75 0 0 1 10 2.5Z" />
-              <path d="M3.5 13.25a.75.75 0 0 1 .75.75v1.5c0 .69.56 1.25 1.25 1.25h9c.69 0 1.25-.56 1.25-1.25v-1.5a.75.75 0 0 1 1.5 0v1.5A2.75 2.75 0 0 1 14.5 18h-9A2.75 2.75 0 0 1 2.75 15.5v-1.5a.75.75 0 0 1 .75-.75Z" />
-            </svg>
+            <IconDownload className="size-4 shrink-0" />
             {t.products.downloadCatalog}
           </a>
         </div>
