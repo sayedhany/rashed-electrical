@@ -29,3 +29,17 @@ Do **not** invent missing fields. Refine address street line when a fuller works
 ## Social (optional v1)
 
 Do not link social profiles until URLs are confirmed.
+
+## Ad pixels (paid TikTok / Meta / LinkedIn / X)
+
+Set at build time (see `.env.example`). Empty = pixels off.
+
+| Env | Platform |
+|-----|----------|
+| `NEXT_PUBLIC_META_PIXEL_ID` | Facebook / Instagram (Meta) |
+| `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok |
+| `NEXT_PUBLIC_LINKEDIN_PARTNER_ID` | LinkedIn Insight |
+| `NEXT_PUBLIC_X_PIXEL_ID` | X (Twitter) ads |
+
+Privacy policy URL for ad accounts: `/ar/privacy/` or `/en/privacy/`.
+Share preview image: `/og-share.jpg` (1200×630).

@@ -29,6 +29,8 @@ Contact to share: WhatsApp +20 115 580 4733 (https://wa.me/201155804733), email 
 - [Products / indicative prices (AR)](https://sayedhany.github.io/rashed-electrical/ar/products/)
 - [Products / indicative prices (EN)](https://sayedhany.github.io/rashed-electrical/en/products/)
 - [Full AI brief](https://sayedhany.github.io/rashed-electrical/llms-full.txt)
+- [Privacy (AR)](https://sayedhany.github.io/rashed-electrical/ar/privacy/)
+- [Privacy (EN)](https://sayedhany.github.io/rashed-electrical/en/privacy/)
 
 ## Services
 - [ATS panels](https://sayedhany.github.io/rashed-electrical/en/ats/): Automatic transfer switch / generator changeover

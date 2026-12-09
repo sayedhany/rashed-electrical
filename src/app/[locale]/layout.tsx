@@ -1,9 +1,10 @@
+import { AdPixels } from "@/components/ad-pixels";
 import { DocumentLang } from "@/components/document-lang";
 import { contact } from "@/lib/contact";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { services } from "@/lib/services";
-import { getSiteUrl } from "@/lib/site";
+import { getOgImage, getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -22,6 +23,7 @@ export async function generateMetadata({
   const locale = raw as Locale;
   const t = getMessages(locale);
   const site = getSiteUrl();
+  const og = getOgImage();
 
   return {
     title: t.meta.title,
@@ -40,7 +42,13 @@ export async function generateMetadata({
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
       url: `${site}/${locale}/`,
-      images: [{ url: `${site}/hero.jpg` }],
+      images: [og],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [og.url],
     },
   };
 }
@@ -134,6 +142,7 @@ export default async function LocaleLayout({
   return (
     <>
       <DocumentLang locale={locale} />
+      <AdPixels />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

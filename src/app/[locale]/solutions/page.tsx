@@ -4,6 +4,7 @@ import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { serviceCopy, servicePath, services } from "@/lib/services";
+import { getOgImage, getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,8 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = getSiteUrl();
+  const og = getOgImage();
 
   return {
     title: t.pages.solutionsMetaTitle,
@@ -40,6 +42,13 @@ export async function generateMetadata({
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
       url: `${site}/${locale}/solutions/`,
+      images: [og],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.pages.solutionsMetaTitle,
+      description: t.pages.solutionsMetaDescription,
+      images: [og.url],
     },
   };
 }

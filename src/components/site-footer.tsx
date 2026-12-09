@@ -2,6 +2,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { contact } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import Link from "next/link";
 import { LanguageSwitch } from "./language-switch";
 
 export function SiteFooter({
@@ -36,12 +37,18 @@ export function SiteFooter({
             {contact.email}
           </a>
           <p className="text-muted">{contact.address}</p>
-          <a
-            href="#map"
+          <Link
+            href={`/${locale}/#map`}
             className="block font-medium text-orange hover:underline"
           >
             {t.map.openMaps}
-          </a>
+          </Link>
+          <Link
+            href={`/${locale}/privacy/`}
+            className="block font-medium text-navy hover:text-orange"
+          >
+            {t.footer.privacy}
+          </Link>
           <div className="pt-2">
             <LanguageSwitch locale={locale} className="border-navy/25 text-navy" />
           </div>

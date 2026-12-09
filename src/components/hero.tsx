@@ -9,7 +9,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-navy text-white">
       <Image
-        src={assetPath("/products/dol.jpg")}
+        src={assetPath("/hero-web.jpg")}
         alt=""
         fill
         priority

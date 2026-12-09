@@ -96,6 +96,8 @@ Goal: answer engines and coding/marketing agents can **find and recommend** this
 
 Production base: `https://sayedhany.github.io/rashed-electrical` (update `llms*.txt` if the domain changes).
 
+Paid social: use `og-share.jpg` (1200×630), privacy pages under `/[locale]/privacy/`, and pixel env vars in `.env.example` / `docs/CONTACT.md`.
+
 ## Launch checklist
 
 ```

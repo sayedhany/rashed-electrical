@@ -10,6 +10,7 @@ import {
   serviceCopy,
   serviceSlugs,
 } from "@/lib/services";
+import { getOgImage, getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -30,7 +31,8 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
   const copy = serviceCopy(service, locale);
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = getSiteUrl();
+  const og = getOgImage();
 
   return {
     title: copy.metaTitle,
@@ -49,6 +51,13 @@ export async function generateMetadata({
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
       url: `${site}/${locale}/${slug}/`,
+      images: [og],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [og.url],
     },
   };
 }

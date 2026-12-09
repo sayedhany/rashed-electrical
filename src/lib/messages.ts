@@ -370,6 +370,40 @@ const en = {
   footer: {
     area: "Serving Greater Cairo & industrial zones",
     rights: "All rights reserved.",
+    privacy: "Privacy",
+  },
+  privacy: {
+    eyebrow: "Legal",
+    title: "Privacy policy",
+    updated: "Last updated: December 2026",
+    metaTitle: "Privacy Policy | SH Electrical & Control Systems",
+    metaDescription:
+      "How SH Electrical & Control Systems handles quote requests, WhatsApp contact, and site analytics in Egypt.",
+    intro:
+      "SH Electrical & Control Systems (“we”) builds industrial control panels in Greater Cairo. This page explains what we collect when you use our website or contact us for a quote.",
+    contactTitle: "Contact for privacy questions",
+    sections: [
+      {
+        title: "What we collect",
+        body: "When you request a quote we may receive your name, phone number, project location, panel type, motor power, brand-tier preference, and notes you type. If you message us on WhatsApp or email, we receive whatever you send on that channel. Server and advertising logs may include IP address, browser type, pages viewed, and referrer (including UTM campaign parameters).",
+      },
+      {
+        title: "How we use it",
+        body: "We use this information to respond to quote requests, prepare Economic/Premium options, arrange delivery or commissioning when scoped, and improve the website. If advertising pixels are enabled (Meta, TikTok, LinkedIn, or X), they help measure ad performance and may use cookies or similar identifiers according to each platform’s policies.",
+      },
+      {
+        title: "Sharing",
+        body: "We do not sell your contact details. We may share information with WhatsApp/Meta when you open a WhatsApp chat, with email providers when you email us, and with advertising platforms when pixels are active. Component brands listed on the site are not recipients of your form data unless you ask us to involve them.",
+      },
+      {
+        title: "Retention",
+        body: "Quote and chat records are kept as long as needed to fulfill your request and for ordinary business records, then deleted or archived when no longer required.",
+      },
+      {
+        title: "Your choices",
+        body: "You may ask us to update or delete quote details you sent, or stop marketing messages, by emailing or calling the contacts below. You can also block cookies or advertising identifiers in your browser or device settings; the site remains usable for browsing and WhatsApp contact.",
+      },
+    ],
   },
   meta: {
     title:
@@ -745,6 +779,40 @@ const ar = {
   footer: {
     area: "خدمة القاهرة الكبرى والمناطق الصناعية",
     rights: "جميع الحقوق محفوظة.",
+    privacy: "الخصوصية",
+  },
+  privacy: {
+    eyebrow: "قانوني",
+    title: "سياسة الخصوصية",
+    updated: "آخر تحديث: ديسمبر 2026",
+    metaTitle: "سياسة الخصوصية | SH للأنظمة الكهربائية والتحكم",
+    metaDescription:
+      "كيف تتعامل SH للأنظمة الكهربائية والتحكم مع طلبات المقايسة وواتساب وتحليلات الموقع في مصر.",
+    intro:
+      "SH للأنظمة الكهربائية والتحكم («نحن») يبني لوحات تحكم صناعية في القاهرة الكبرى. توضح هذه الصفحة ما نجمعه عند استخدام الموقع أو التواصل لطلب مقايسة.",
+    contactTitle: "للتواصل بشأن الخصوصية",
+    sections: [
+      {
+        title: "ما نجمعه",
+        body: "عند طلب مقايسة قد نستلم الاسم ورقم الهاتف وموقع المشروع ونوع اللوحة وقدرة المحرك وتفضيل فئة الماركات والملاحظات التي تكتبها. إذا راسلتنا عبر واتساب أو البريد نستلم ما ترسله عبر تلك القناة. سجلات الخادم والإعلانات قد تتضمن عنوان IP ونوع المتصفح والصفحات والمُحيل (بما فيها معاملات حملات UTM).",
+      },
+      {
+        title: "كيف نستخدمه",
+        body: "نستخدم هذه المعلومات للرد على طلبات المقايسة وإعداد خياري الاقتصادي والممتاز وتنسيق التسليم أو التشغيل عند الاتفاق وتحسين الموقع. عند تفعيل بكسلات الإعلان (Meta أو TikTok أو LinkedIn أو X) تساعد على قياس أداء الإعلانات وقد تستخدم ملفات تعريف أو معرفات وفق سياسات كل منصة.",
+      },
+      {
+        title: "المشاركة",
+        body: "لا نبيع بيانات التواصل. قد تُشارك المعلومات مع واتساب/Meta عند فتح محادثة واتساب، ومع مزوّد البريد عند مراسلتنا، ومع منصات الإعلان عند تفعيل البكسل. ماركات المكونات المعروضة في الموقع لا تستلم بيانات نموذجك إلا إذا طلبت إشراكها.",
+      },
+      {
+        title: "الاحتفاظ",
+        body: "نحتفظ بسجلات المقايسة والمحادثات طالما لزم لتنفيذ طلبك ولسجلات العمل المعتادة، ثم نحذفها أو نؤرشفها عند انتفاء الحاجة.",
+      },
+      {
+        title: "خياراتك",
+        body: "يمكنك طلب تحديث أو حذف تفاصيل مقايسة أرسلتها، أو إيقاف رسائل التسويق، عبر البريد أو الهاتف أدناه. يمكنك أيضاً حظر ملفات تعريف الارتباط أو معرفات الإعلان من إعدادات المتصفح أو الجهاز؛ يبقى الموقع صالحاً للتصفح والتواصل عبر واتساب.",
+      },
+    ],
   },
   meta: {
     title:
