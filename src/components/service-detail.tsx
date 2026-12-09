@@ -105,7 +105,55 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="bg-slate">
+      {service.gallery.length > 0 ? (
+        <section className="border-t border-[color:var(--color-line)] bg-slate">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+            <h2 className="font-display text-2xl font-bold text-navy">
+              {t.pages.galleryLabel}
+            </h2>
+            <p className="mt-2 max-w-2xl text-muted">{t.pages.gallerySupport}</p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {service.gallery.map((src, index) => (
+                <div
+                  key={`${src}-${index}`}
+                  className={`group relative overflow-hidden bg-navy ${
+                    index === 0
+                      ? "aspect-[16/10] sm:col-span-2 lg:col-span-2"
+                      : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={assetPath(src)}
+                    alt={`${copy.title} — ${index + 1}`}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 640px) 100vw, 66vw"
+                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    }
+                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={quoteHref} className="btn btn-primary">
+                {t.pages.quoteThis}
+              </Link>
+              <a
+                href={whatsappUrl(copy.ctaPrefill)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                {t.hero.whatsapp}
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-bold text-navy">
             {t.pages.relatedTitle}

@@ -10,7 +10,7 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-14">
         <div>
           <p className="sheet-index">01 — {t.about.eyebrow}</p>
-          <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+          <h2 className="font-display mt-3 text-2xl font-bold text-navy sm:text-4xl">
             {t.about.title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
@@ -44,15 +44,15 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 overflow-hidden">
           <Reveal delay={40} className="col-span-2 reveal-scale">
             <div className="group relative aspect-[16/10] overflow-hidden bg-navy">
               <Image
                 src={assetPath("/workshop/wiring-detail.jpg")}
                 alt={
                   locale === "ar"
-                    ? "أسلاك مرتبة داخل لوحة تحكم"
-                    : "Neat wiring inside a control panel"
+                    ? "أسلاك مرتبة داخل لوحة كهربائية"
+                    : "Neat wiring inside an electrical panel"
                 }
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -60,7 +60,7 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
               />
             </div>
           </Reveal>
-          <Reveal delay={120} className="reveal-left">
+          <Reveal delay={120}>
             <div className="group relative aspect-square overflow-hidden bg-navy">
               <Image
                 src={assetPath("/workshop/assembly.jpg")}
@@ -73,7 +73,7 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
               />
             </div>
           </Reveal>
-          <Reveal delay={180} className="reveal-right">
+          <Reveal delay={180}>
             <div className="group relative aspect-square overflow-hidden bg-navy">
               <Image
                 src={assetPath("/workshop/drive.jpg")}

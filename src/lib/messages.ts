@@ -3,27 +3,30 @@ import type { Locale } from "./i18n";
 const en = {
   brand: "SH Electrical & Control Systems",
   brandShort: "SH",
-  tagline: "Control Panels · ATS · VFD · PLC",
+  tagline: "Electrical Panels · Control · ATS · BMS · Fire",
   nav: {
     about: "About",
     solutions: "Solutions",
     products: "Products",
     process: "Process",
+    industries: "Industries",
+    coverage: "Coverage",
+    workshop: "Workshop",
     quote: "Quote",
     whatsapp: "WhatsApp",
   },
   hero: {
     headline:
-      "Industrial control panels — dual-tier quotes, neat wiring, ready for site.",
+      "Electrical panels for power, control, BMS, and fire — dual-tier quotes, neat wiring, ready for site.",
     support:
-      "ATS, VFD, motor, and PLC panels for contractors and plants across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
+      "Distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, and firefighting panels for contractors and plants across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
     cta: "Request a Quote",
     whatsapp: "WhatsApp",
   },
   about: {
     eyebrow: "Workshop practice",
     title: "Panel building with clear drawings and accountable wiring",
-    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions industrial control panels for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road.",
+    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions electrical and control panels — distribution, automation, BMS, and fire — for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, and Ismailia Desert Road.",
     body2:
       "We quote Economic and Premium component tiers so you can match site duty and budget without guessing what is inside the enclosure.",
     deliverablesLabel: "What ships with every panel",
@@ -85,8 +88,13 @@ const en = {
     eyebrow: "What we build",
     title: "Core solutions",
     support:
-      "Tell us the panel type — we return Economic and Premium options with clear component lines.",
+      "Full electrical panel scope — distribution, control, BMS, and fire — not control-only. Tell us the panel type; we return Economic and Premium options.",
     items: [
+      {
+        id: "distribution",
+        title: "Electrical distribution",
+        body: "MDB, SDB, and DB panels for lighting and power — main and sub distribution for industrial and commercial sites.",
+      },
       {
         id: "motor-pump",
         title: "Motor & pump control",
@@ -108,6 +116,16 @@ const en = {
         body: "Custom automation cabinets for production lines, packaging, and irrigation / fertigation sequences.",
       },
       {
+        id: "bms",
+        title: "BMS panels",
+        body: "Building management cabinets for HVAC, metering, and building automation contractors who need clean I/O and clear drawings.",
+      },
+      {
+        id: "fire",
+        title: "Fire alarm & firefighting",
+        body: "Fire alarm interface cabinets and firefighting pump / zone panels for contractor packages that need neat terminations.",
+      },
+      {
         id: "pfc",
         title: "Power factor correction",
         body: "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
@@ -116,13 +134,13 @@ const en = {
   },
   ctaBand: {
     eyebrow: "Ready to price a panel?",
-    title: "Send motor size and panel type — get Economic + Premium options.",
+    title: "Send panel type and load notes — get Economic + Premium options.",
     support:
       "WhatsApp for a fast brief, or use the form for a structured dual-tier quote request.",
     cta: "Request a Quote",
     whatsapp: "Message on WhatsApp",
     whatsappPrefill:
-      "Hello — I need a dual-tier control panel quote (panel type + motor size).",
+      "Hello — I need a dual-tier electrical panel quote (panel type + load / motor notes).",
   },
   coverage: {
     eyebrow: "Service area",
@@ -133,6 +151,7 @@ const en = {
       "Gesr El Suez",
       "El Obour",
       "10th of Ramadan",
+      "6th of October",
       "El Salam",
       "Ismailia Desert Road",
       "Greater Cairo",
@@ -142,7 +161,7 @@ const en = {
   stickyWhatsapp: {
     label: "WhatsApp quote",
     prefill:
-      "Hello from the SH website — I need a control panel quote.",
+      "Hello from the SH website — I need an electrical panel quote.",
   },
   products: {
     eyebrow: "Catalog",
@@ -151,7 +170,7 @@ const en = {
       "Indicative EGP ranges for typical builds — final quote after your motor size and brand tier.",
     priceLabel: "Price range",
     from: "Approx.",
-    cta: "Request this panel",
+    cta: "View product photos",
     downloadCatalog: "Download product catalog (PDF)",
     disclaimer:
       "Ranges are indicative starting bands (often Tier 2 / common ratings). Enclosure size, amperage, brand tier, and site options change the final price. Dual-tier quotes on request.",
@@ -160,7 +179,7 @@ const en = {
     eyebrow: "Who we build for",
     title: "Industries & partners",
     support:
-      "The same shop standards — whether the panel feeds a deep well, a generator ATS, or a packaging line.",
+      "The same shop standards — whether the panel is a distribution board, a deep-well starter, a BMS cabinet, or a firefighting package.",
     items: [
       {
         title: "Water wells & pumps",
@@ -171,12 +190,12 @@ const en = {
         body: "Dealer and site ATS panels for safe grid-to-generator transfer with interlocks and phase protection.",
       },
       {
-        title: "HVAC & firefighting",
-        body: "Motor and control panels for fans, pumps, and contractor packages that need clean terminations and clear drawings.",
+        title: "HVAC, BMS & firefighting",
+        body: "Motor, BMS, and fire alarm / firefighting panels for contractor packages that need clean terminations and clear drawings.",
       },
       {
         title: "Factories & maintenance",
-        body: "Plant teams who need maintainable panels — numbered wires, as-builts, and dual-tier component options.",
+        body: "Plant teams who need maintainable distribution and control panels — numbered wires, as-builts, and dual-tier component options.",
       },
       {
         title: "Machine builders",
@@ -291,7 +310,11 @@ const en = {
       },
       {
         q: "What do you need for a quote?",
-        a: "Panel type, motor power (kW or HP) or ATS/PFC load notes, supply voltage, preferred brand tier, and project location. A single-line diagram or pump datasheet speeds things up.",
+        a: "Panel type (distribution, motor, ATS, VFD, PLC, BMS, fire, or PFC), motor power or load/amperage notes, supply voltage, preferred brand tier, and project location. A single-line diagram or datasheet speeds things up.",
+      },
+      {
+        q: "Do you only build control panels?",
+        a: "No. We build the full electrical panel scope — distribution boards (MDB/SDB/DB), motor and ATS/VFD/PLC control, BMS cabinets, fire alarm and firefighting panels, and power-factor correction — with the same wiring and documentation standards.",
       },
       {
         q: "Are the website prices fixed?",
@@ -311,7 +334,7 @@ const en = {
       },
       {
         q: "Which areas do you cover?",
-        a: "Greater Cairo and industrial zones including El Obour, 10th of Ramadan, Gesr El Suez, El Salam, and Ismailia Desert Road. Other governorates by arrangement.",
+        a: "Greater Cairo and industrial zones including El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, and Ismailia Desert Road. Other governorates by arrangement.",
       },
       {
         q: "Can I request only Economic or only Premium?",
@@ -323,9 +346,9 @@ const en = {
     eyebrow: "Quick quote",
     title: "Request a dual-tier quote",
     support:
-      "Share the panel type and motor size — we’ll return Economic and Premium options.",
+      "Share the panel type and load or motor notes — we’ll return Economic and Premium options.",
     panelType: "Panel type",
-    power: "Motor power",
+    power: "Motor / load",
     powerUnit: "Unit",
     brandTier: "Brand tier",
     tier1: "Tier 1 — Premium",
@@ -343,34 +366,66 @@ const en = {
   pages: {
     serviceEyebrow: "Solution",
     applicationsLabel: "Typical applications",
+    galleryLabel: "Panel photos",
+    gallerySupport: "Photos for this solution family.",
+    productEyebrow: "Product",
+    productGalleryLabel: "Product photos",
+    productGallerySupport:
+      "Photos for this product only — not shared workshop fillers.",
     quoteThis: "Quote this panel type",
     relatedTitle: "Related solutions",
+    relatedProductsTitle: "Related products",
     backHome: "← Back to home",
     productsTitle: "Common products",
     productsSupport:
-      "Indicative EGP ranges — open a product to prefill a dual-tier quote.",
+      "Indicative EGP ranges — open a product to see its photos, then request a dual-tier quote.",
     productsMetaTitle:
-      "Control Panel Catalog | Prices — SH Electrical Cairo",
+      "Electrical Panel Catalog | Prices — SH Electrical Cairo",
     productsMetaDescription:
       "Common DOL, Star/Delta, soft starter, VFD, ATS, and PLC panels with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
     quotePageTitle: "Request a dual-tier quote",
     quotePageSupport:
-      "Share panel type and motor size — we return Economic and Premium options.",
+      "Share panel type and load or motor notes — we return Economic and Premium options.",
     quoteMetaTitle: "Request a Quote | Dual-tier Panels — SH Electrical",
     quoteMetaDescription:
-      "Request Economic and Premium quotes for ATS, VFD, motor, PLC, and PFC panels. WhatsApp or form — Greater Cairo.",
+      "Request Economic and Premium quotes for distribution, ATS, VFD, motor, PLC, BMS, fire, and PFC panels. WhatsApp or form — Greater Cairo.",
     solutionsIndexTitle: "All solutions",
     solutionsIndexSupport:
       "Open a solution page for specs, applications, and a prefilled quote link.",
     solutionsMetaTitle:
-      "Control Panel Solutions | ATS VFD PLC — SH Electrical",
+      "Electrical Panel Solutions | Distribution ATS BMS Fire — SH",
     solutionsMetaDescription:
-      "Browse ATS, VFD, motor, PLC, and PFC panel solutions. Dual-tier quotes for contractors across Greater Cairo.",
+      "Browse distribution, ATS, VFD, motor, PLC, BMS, fire, and PFC panel solutions. Dual-tier quotes for contractors across Greater Cairo.",
+    industriesTitle: "Industries & partners",
+    industriesSupport:
+      "Who we build for across Greater Cairo — open a brief, then request a dual-tier quote.",
+    industriesMetaTitle: "Industries | Electrical Panels — SH Cairo",
+    industriesMetaDescription:
+      "Water wells, generators, HVAC & BMS, factories, OEMs, and farms. Dual-tier electrical panels for Greater Cairo contractors.",
+    processTitle: "From brief to commissioning",
+    processSupport:
+      "How SH delivers panels — brief, design, assembly, testing, and handover.",
+    processMetaTitle: "Panel Process | Brief to Handover — SH Electrical",
+    processMetaDescription:
+      "SH Electrical delivery process: brief, design, assembly, testing, and commissioning support across Greater Cairo.",
+    coverageTitle: "Greater Cairo & industrial zones",
+    coverageSupport:
+      "Service area and workshop location — Gesr El Suez, with delivery across Greater Cairo.",
+    coverageMetaTitle: "Coverage | Greater Cairo Panel Builder — SH",
+    coverageMetaDescription:
+      "SH Electrical covers Greater Cairo, El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, and Ismailia Desert Road.",
+    workshopTitle: "Workshop standards & gallery",
+    workshopSupport:
+      "Engineering discipline and real enclosure photos — then request a dual-tier quote.",
+    workshopMetaTitle: "Workshop & Quality | SH Electrical Cairo",
+    workshopMetaDescription:
+      "Neat wiring, genuine components, as-built drawings, and workshop gallery. Dual-tier quotes via WhatsApp.",
   },
   footer: {
     area: "Serving Greater Cairo & industrial zones",
     rights: "All rights reserved.",
     privacy: "Privacy",
+    explore: "Explore",
   },
   privacy: {
     eyebrow: "Legal",
@@ -380,12 +435,12 @@ const en = {
     metaDescription:
       "How SH Electrical & Control Systems handles quote requests, WhatsApp contact, and site analytics in Egypt.",
     intro:
-      "SH Electrical & Control Systems (“we”) builds industrial control panels in Greater Cairo. This page explains what we collect when you use our website or contact us for a quote.",
+      "SH Electrical & Control Systems (“we”) builds electrical and control panels in Greater Cairo. This page explains what we collect when you use our website or contact us for a quote.",
     contactTitle: "Contact for privacy questions",
     sections: [
       {
         title: "What we collect",
-        body: "When you request a quote we may receive your name, phone number, project location, panel type, motor power, brand-tier preference, and notes you type. If you message us on WhatsApp or email, we receive whatever you send on that channel. Server and advertising logs may include IP address, browser type, pages viewed, and referrer (including UTM campaign parameters).",
+        body: "When you request a quote we may receive your name, phone number, project location, panel type, motor or load notes, brand-tier preference, and notes you type. If you message us on WhatsApp or email, we receive whatever you send on that channel. Server and advertising logs may include IP address, browser type, pages viewed, and referrer (including UTM campaign parameters).",
       },
       {
         title: "How we use it",
@@ -407,36 +462,39 @@ const en = {
   },
   meta: {
     title:
-      "SH Electrical & Control Systems | ATS, VFD, PLC Panels — Cairo",
+      "SH Electrical & Control Systems | Distribution, ATS, BMS, Fire — Cairo",
     description:
-      "Order industrial control panels with dual-tier quotes — ATS, VFD, motor, PLC, PFC. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
+      "Electrical panels with dual-tier quotes — distribution, ATS, VFD, motor, PLC, BMS, fire, PFC. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
   },
 } as const;
 
 const ar = {
   brand: "SH للأنظمة الكهربائية والتحكم",
   brandShort: "SH",
-  tagline: "لوحات التحكم · التحويل التلقائي · محولات التردد · PLC",
+  tagline: "اللوحات الكهربائية · التحكم · ATS · BMS · الفاير",
   nav: {
     about: "من نحن",
     solutions: "الحلول",
     products: "المنتجات",
     process: "آلية العمل",
+    industries: "القطاعات",
+    coverage: "التغطية",
+    workshop: "الورشة",
     quote: "مقايسة",
     whatsapp: "واتساب",
   },
   hero: {
     headline:
-      "لوحات تحكم صناعية — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للموقع.",
+      "لوحات كهربائية للطاقة والتحكم والـ BMS والفاير — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للموقع.",
     support:
-      "لوحات ATS وVFD والمحركات وPLC للمقاولين والمصانع في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
+      "لوحات توزيع وكنترول وATS وVFD وPLC وكابينات BMS ولوحات حريق للمقاولين والمصانع في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "واتساب",
   },
   about: {
     eyebrow: "ممارسة الورشة",
     title: "بناء لوحات بمخططات واضحة وأسلاك قابلة للمساءلة",
-    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل لوحات التحكم الصناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
+    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل اللوحات الكهربائية ولوحات التحكم — توزيع وأتمتة وBMS وفاير — للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان و6 أكتوبر وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
     body2:
       "نقدّم مقايسة اقتصادية وممتازة حتى تختار ما يناسب واجب الموقع والميزانية دون تخمين محتوى الكابينة.",
     deliverablesLabel: "ما يُسلَّم مع كل لوحة",
@@ -498,8 +556,13 @@ const ar = {
     eyebrow: "ما نقدمه",
     title: "الحلول الأساسية",
     support:
-      "أخبرنا بنوع اللوحة — نرجع لك خياراً اقتصادياً وممتازاً بخطوط مكونات واضحة.",
+      "نطاق لوحات كهربائية كامل — توزيع وكنترول وBMS وفاير — مش كنترول بس. أخبرنا بنوع اللوحة؛ نرجع خياراً اقتصادياً وممتازاً.",
     items: [
+      {
+        id: "distribution",
+        title: "لوحات التوزيع الكهربائية",
+        body: "لوحات MDB وSDB وDB للإضاءة والقوى — توزيع رئيسي وفرعي للمواقع الصناعية والتجارية.",
+      },
       {
         id: "motor-pump",
         title: "لوحات محركات ومضخات",
@@ -521,6 +584,16 @@ const ar = {
         body: "كابينات أتمتة مخصصة لخطوط الإنتاج والتعبئة وتسلسل الري والتسميد.",
       },
       {
+        id: "bms",
+        title: "لوحات BMS",
+        body: "كابينات إدارة المباني للتكييف والعدادات ومقاولي أتمتة المباني الذين يحتاجون I/O مرتب ومخططات واضحة.",
+      },
+      {
+        id: "fire",
+        title: "إنذار ومكافحة الحريق",
+        body: "كابينات إنذار حريق ولوحات طلمبات / مناطق مكافحة حريق لحزم المقاولين التي تحتاج نهايات مرتبة.",
+      },
+      {
         id: "pfc",
         title: "تحسين معامل القدرة",
         body: "بنوك مكثفات لتقليل غرامات الشبكة واستقرار الأحمال الصناعية.",
@@ -529,13 +602,13 @@ const ar = {
   },
   ctaBand: {
     eyebrow: "جاهز لتسعير لوحة؟",
-    title: "أرسل قدرة المحرك ونوع اللوحة — احصل على اقتصادي + ممتاز.",
+    title: "أرسل نوع اللوحة وملاحظات الحمل — احصل على اقتصادي + ممتاز.",
     support:
       "واتساب لأسرع ملخص، أو النموذج لطلب مقايسة منظم بالفئتين.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "راسلنا على واتساب",
     whatsappPrefill:
-      "مرحبًا — أحتاج مقايسة لوحة تحكم بفئتين (نوع اللوحة + قدرة المحرك).",
+      "مرحبًا — أحتاج مقايسة لوحة كهربائية بفئتين (نوع اللوحة + ملاحظات الحمل / المحرك).",
   },
   coverage: {
     eyebrow: "نطاق الخدمة",
@@ -546,6 +619,7 @@ const ar = {
       "جسر السويس",
       "العبور",
       "العاشر من رمضان",
+      "6 أكتوبر",
       "السلام",
       "طريق الإسماعيلية الصحراوي",
       "القاهرة الكبرى",
@@ -555,7 +629,7 @@ const ar = {
   stickyWhatsapp: {
     label: "مقايسة واتساب",
     prefill:
-      "مرحبًا من موقع SH — أحتاج مقايسة لوحة تحكم.",
+      "مرحبًا من موقع SH — أحتاج مقايسة لوحة كهربائية.",
   },
   products: {
     eyebrow: "الكتالوج",
@@ -564,7 +638,7 @@ const ar = {
       "نطاقات سعر استرشادية بالجنيه المصري للتركيبات الشائعة — المقايسة النهائية بعد قدرة المحرك وفئة الماركات.",
     priceLabel: "نطاق السعر",
     from: "تقريبًا",
-    cta: "اطلب هذه اللوحة",
+    cta: "عرض صور المنتج",
     downloadCatalog: "تحميل كتالوج المنتجات (PDF)",
     disclaimer:
       "الأسعار استرشادية لبدايات شائعة (غالبًا الفئة الثانية / قدرات معتادة). حجم الحاوية والأمبير وفئة الماركات وخيارات الموقع تغيّر السعر النهائي. نوفر مقايسة بالفئتين عند الطلب.",
@@ -573,7 +647,7 @@ const ar = {
     eyebrow: "لمن نبني",
     title: "القطاعات والشركاء",
     support:
-      "نفس معايير الورشة — سواء اللوحة تغذي بئراً عميقاً أو ATS مولد أو خط تغليف.",
+      "نفس معايير الورشة — سواء اللوحة توزيع أو تشغيل بئر أو كابينة BMS أو حزمة مكافحة حريق.",
     items: [
       {
         title: "آبار المياه والطلمبات",
@@ -584,12 +658,12 @@ const ar = {
         body: "لوحات ATS للوكلاء والمواقع لنقل آمن بين الشبكة والمولد مع إنترلوك وحماية أطوار.",
       },
       {
-        title: "التكييف ومكافحة الحريق",
-        body: "لوحات محركات وتحكم للمراوح والطلمبات وحزم المقاولين التي تحتاج نهايات نظيفة ومخططات واضحة.",
+        title: "التكييف وBMS ومكافحة الحريق",
+        body: "لوحات محركات وBMS وإنذار / مكافحة حريق لحزم المقاولين التي تحتاج نهايات نظيفة ومخططات واضحة.",
       },
       {
         title: "المصانع والصيانة",
-        body: "فرق المصانع التي تحتاج لوحات قابلة للصيانة — أسلاك مرقّمة وas-built وخيارات مكونات بفئتين.",
+        body: "فرق المصانع التي تحتاج لوحات توزيع وتحكم قابلة للصيانة — أسلاك مرقّمة وas-built وخيارات مكونات بفئتين.",
       },
       {
         title: "صانعو الماكينات",
@@ -704,7 +778,11 @@ const ar = {
       },
       {
         q: "ماذا تحتاجون للمقايسة؟",
-        a: "نوع اللوحة وقدرة المحرك (kW أو HP) أو ملاحظات حمل ATS/PFC والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت الطلمبة يسرّع العمل.",
+        a: "نوع اللوحة (توزيع أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC) وقدرة المحرك أو ملاحظات الحمل/الأمبير والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
+      },
+      {
+        q: "هل تشتغلون لوحات تحكم بس؟",
+        a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة — بنفس معايير الأسلاك والتوثيق.",
       },
       {
         q: "هل أسعار الموقع ثابتة؟",
@@ -724,7 +802,7 @@ const ar = {
       },
       {
         q: "ما نطاق التغطية؟",
-        a: "القاهرة الكبرى والمناطق الصناعية بما فيها العبور والعاشر من رمضان وجسر السويس والسلام وطريق الإسماعيلية الصحراوي. محافظات أخرى بالتنسيق.",
+        a: "القاهرة الكبرى والمناطق الصناعية بما فيها العبور والعاشر من رمضان و6 أكتوبر وجسر السويس والسلام وطريق الإسماعيلية الصحراوي. محافظات أخرى بالتنسيق.",
       },
       {
         q: "هل أطلب اقتصادي فقط أو ممتاز فقط؟",
@@ -735,9 +813,9 @@ const ar = {
   quote: {
     eyebrow: "مقايسة سريعة",
     title: "اطلب مقايسة بالفئتين",
-    support: "أرسل نوع اللوحة وقدرة المحرك — نرد بمقايسة اقتصادي وممتاز.",
+    support: "أرسل نوع اللوحة وملاحظات الحمل أو المحرك — نرد بمقايسة اقتصادي وممتاز.",
     panelType: "نوع اللوحة",
-    power: "قدرة المحرك",
+    power: "المحرك / الحمل",
     powerUnit: "الوحدة",
     brandTier: "فئة الماركات",
     tier1: "الفئة الأولى — ممتاز",
@@ -754,32 +832,64 @@ const ar = {
   pages: {
     serviceEyebrow: "الحل",
     applicationsLabel: "تطبيقات شائعة",
+    galleryLabel: "صور اللوحات",
+    gallerySupport: "صور لعائلة الحل دي.",
+    productEyebrow: "منتج",
+    productGalleryLabel: "صور المنتج",
+    productGallerySupport:
+      "صور خاصة بهذا المنتج فقط — مش صور ورشة عامة مشتركة.",
     quoteThis: "اطلب مقايسة لهذا النوع",
     relatedTitle: "حلول ذات صلة",
+    relatedProductsTitle: "منتجات ذات صلة",
     backHome: "→ العودة للرئيسية",
     productsTitle: "منتجات شائعة",
     productsSupport:
-      "نطاقات سعر استرشادية بالجنيه — افتح منتجاً لملء مقايسة بفئتين.",
-    productsMetaTitle: "كتالوج لوحات التحكم | أسعار — SH القاهرة",
+      "نطاقات سعر استرشادية بالجنيه — افتح المنتج لصوره الخاصة ثم اطلب مقايسة بفئتين.",
+    productsMetaTitle: "كتالوج اللوحات الكهربائية | أسعار — SH القاهرة",
     productsMetaDescription:
       "لوحات DOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
     quotePageTitle: "اطلب مقايسة بالفئتين",
     quotePageSupport:
-      "شارك نوع اللوحة وقدرة المحرك — نرجع خياراً اقتصادياً وممتازاً.",
+      "شارك نوع اللوحة وملاحظات الحمل أو المحرك — نرجع خياراً اقتصادياً وممتازاً.",
     quoteMetaTitle: "اطلب مقايسة | لوحات بفئتين — SH",
     quoteMetaDescription:
-      "اطلب مقايسة اقتصادية وممتازة للوحات ATS وVFD والمحركات وPLC وPFC. واتساب أو نموذج — القاهرة الكبرى.",
+      "اطلب مقايسة اقتصادية وممتازة للوحات التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC. واتساب أو نموذج — القاهرة الكبرى.",
     solutionsIndexTitle: "كل الحلول",
     solutionsIndexSupport:
       "افتح صفحة الحل للمواصفات والتطبيقات ورابط مقايسة جاهز.",
-    solutionsMetaTitle: "حلول لوحات التحكم | ATS وVFD وPLC — SH",
+    solutionsMetaTitle: "حلول اللوحات الكهربائية | توزيع ATS BMS فاير — SH",
     solutionsMetaDescription:
-      "تصفّح حلول ATS وVFD والمحركات وPLC وPFC. مقايسة بفئتين للمقاولين في القاهرة الكبرى.",
+      "تصفّح حلول التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC. مقايسة بفئتين للمقاولين في القاهرة الكبرى.",
+    industriesTitle: "القطاعات والشركاء",
+    industriesSupport:
+      "لمن نبني في القاهرة الكبرى — اقرأ الملخص ثم اطلب مقايسة بالفئتين.",
+    industriesMetaTitle: "القطاعات | لوحات كهربائية — SH القاهرة",
+    industriesMetaDescription:
+      "آبار ومولدات وتكييف وBMS ومصانع وOEM ومزارع. لوحات كهربائية بفئتين لمقاولي القاهرة الكبرى.",
+    processTitle: "من الملخص إلى التشغيل",
+    processSupport:
+      "كيف تسلّم SH اللوحات — ملخص وتصميم وتجميع واختبار وتسليم.",
+    processMetaTitle: "آلية العمل | من الملخص للتسليم — SH",
+    processMetaDescription:
+      "مسار تسليم SH: ملخص وتصميم وتجميع واختبار ودعم تشغيل في القاهرة الكبرى.",
+    coverageTitle: "القاهرة الكبرى والمناطق الصناعية",
+    coverageSupport:
+      "نطاق الخدمة وموقع الورشة — جسر السويس، مع تسليم عبر القاهرة الكبرى.",
+    coverageMetaTitle: "التغطية | ورشة لوحات القاهرة الكبرى — SH",
+    coverageMetaDescription:
+      "SH تغطي القاهرة الكبرى والعبور والعاشر من رمضان و6 أكتوبر وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
+    workshopTitle: "معايير الورشة والمعرض",
+    workshopSupport:
+      "انضباط هندسي وصور كابينات حقيقية — ثم اطلب مقايسة بالفئتين.",
+    workshopMetaTitle: "الورشة والجودة | SH القاهرة",
+    workshopMetaDescription:
+      "أسلاك مرتبة ومكونات أصلية ومخططات as-built ومعرض الورشة. مقايسة بفئتين عبر واتساب.",
   },
   footer: {
     area: "خدمة القاهرة الكبرى والمناطق الصناعية",
     rights: "جميع الحقوق محفوظة.",
     privacy: "الخصوصية",
+    explore: "استكشف",
   },
   privacy: {
     eyebrow: "قانوني",
@@ -789,12 +899,12 @@ const ar = {
     metaDescription:
       "كيف تتعامل SH للأنظمة الكهربائية والتحكم مع طلبات المقايسة وواتساب وتحليلات الموقع في مصر.",
     intro:
-      "SH للأنظمة الكهربائية والتحكم («نحن») يبني لوحات تحكم صناعية في القاهرة الكبرى. توضح هذه الصفحة ما نجمعه عند استخدام الموقع أو التواصل لطلب مقايسة.",
+      "SH للأنظمة الكهربائية والتحكم («نحن») يبني اللوحات الكهربائية ولوحات التحكم في القاهرة الكبرى. توضح هذه الصفحة ما نجمعه عند استخدام الموقع أو التواصل لطلب مقايسة.",
     contactTitle: "للتواصل بشأن الخصوصية",
     sections: [
       {
         title: "ما نجمعه",
-        body: "عند طلب مقايسة قد نستلم الاسم ورقم الهاتف وموقع المشروع ونوع اللوحة وقدرة المحرك وتفضيل فئة الماركات والملاحظات التي تكتبها. إذا راسلتنا عبر واتساب أو البريد نستلم ما ترسله عبر تلك القناة. سجلات الخادم والإعلانات قد تتضمن عنوان IP ونوع المتصفح والصفحات والمُحيل (بما فيها معاملات حملات UTM).",
+        body: "عند طلب مقايسة قد نستلم الاسم ورقم الهاتف وموقع المشروع ونوع اللوحة وملاحظات المحرك أو الحمل وتفضيل فئة الماركات والملاحظات التي تكتبها. إذا راسلتنا عبر واتساب أو البريد نستلم ما ترسله عبر تلك القناة. سجلات الخادم والإعلانات قد تتضمن عنوان IP ونوع المتصفح والصفحات والمُحيل (بما فيها معاملات حملات UTM).",
       },
       {
         title: "كيف نستخدمه",
@@ -816,9 +926,9 @@ const ar = {
   },
   meta: {
     title:
-      "SH للأنظمة الكهربائية والتحكم | لوحات ATS وVFD وPLC — القاهرة",
+      "SH للأنظمة الكهربائية والتحكم | توزيع وATS وBMS وفاير — القاهرة",
     description:
-      "اطلب لوحات تحكم صناعية بمقايسة بفئتين — ATS وVFD ومحركات وPLC وتحسين معامل القدرة. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
+      "اطلب لوحات كهربائية بمقايسة بفئتين — توزيع وATS وVFD ومحركات وPLC وBMS وفاير وPFC. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
   },
 } as const;
 

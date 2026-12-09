@@ -1,7 +1,9 @@
 import { Reveal } from "@/components/reveal";
+import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import Link from "next/link";
 
-export function Why({ t }: { t: Messages }) {
+export function Why({ t, locale }: { t: Messages; locale: Locale }) {
   return (
     <section id="why" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
@@ -31,8 +33,8 @@ export function Why({ t }: { t: Messages }) {
           ))}
         </ul>
 
-        <div className="mt-10 grid gap-0 border border-[color:var(--color-line)] bg-white lg:grid-cols-2">
-          <Reveal delay={60} className="reveal-left h-full">
+        <div className="mt-10 grid gap-0 overflow-hidden border border-[color:var(--color-line)] bg-white lg:grid-cols-2">
+          <Reveal delay={60} className="h-full">
             <article className="h-full border-b border-[color:var(--color-line)] p-6 sm:p-8 lg:border-e lg:border-b-0">
               <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
                 {t.why.economic.label}
@@ -51,7 +53,7 @@ export function Why({ t }: { t: Messages }) {
               </ul>
             </article>
           </Reveal>
-          <Reveal delay={140} className="reveal-right h-full">
+          <Reveal delay={140} className="h-full">
             <article className="h-full bg-navy p-6 text-white sm:p-8">
               <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
                 {t.why.premium.label}
@@ -76,9 +78,9 @@ export function Why({ t }: { t: Messages }) {
           <a href="#quote" className="btn btn-primary">
             {t.why.cta}
           </a>
-          <a href="#products" className="btn btn-outline">
+          <Link href={`/${locale}/products/`} className="btn btn-outline">
             {t.why.secondaryCta}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

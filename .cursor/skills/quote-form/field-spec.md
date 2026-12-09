@@ -6,10 +6,13 @@ Stable IDs for implementation. Labels come from locale files / glossary.
 
 | ID | EN label | AR label |
 |----|----------|----------|
+| `distribution` | Electrical distribution | لوحة توزيع كهربائية |
 | `motor-pump` | Motor & pump control | لوحة تحكم محركات ومضخات |
 | `ats` | ATS panel | لوحة تحويل تلقائي (ATS) |
 | `vfd` | VFD panel | لوحة محول تردد (VFD) |
 | `plc` | PLC / HMI automation | أتمتة PLC / HMI |
+| `bms` | BMS panel | لوحة BMS |
+| `fire` | Fire alarm & firefighting | إنذار ومكافحة حريق |
 | `pfc` | Power factor correction | تحسين معامل القدرة |
 | `other` | Other / not sure | أخرى / غير متأكد |
 
@@ -26,4 +29,4 @@ Stable IDs for implementation. Labels come from locale files / glossary.
 
 ## URL prefill
 
-`?panel=ats|vfd|plc|motor-pump|pfc` maps to `panelType`.
+`?panel=distribution|ats|vfd|plc|motor-pump|bms|fire|pfc` maps to `panelType`.

@@ -34,13 +34,13 @@ No hype (“revolutionary”, “#1”), no emoji walls, no fake urgency.
 
 **EN**
 
-- Headline: Industrial control panels — built clean, documented, ready to commission.
-- Support: Motor, ATS, VFD, and PLC panels for contractors and plants across Greater Cairo.
+- Headline: Electrical panels for power, control, BMS, and fire — built clean, documented, ready to commission.
+- Support: Distribution, motor, ATS, VFD, PLC, BMS, and fire panels for contractors and plants across Greater Cairo.
 
 **AR**
 
-- العنوان: لوحات تحكم صناعية — تنفيذ مرتب، بتوثيق كامل، وجاهزة للتشغيل.
-- الدعم: لوحات محركات وتحويل تلقائي وVFD وPLC للمقاولين والمصانع في القاهرة الكبرى.
+- العنوان: لوحات كهربائية للطاقة والتحكم والـ BMS والفاير — تنفيذ مرتب، بتوثيق كامل، وجاهزة للتشغيل.
+- الدعم: لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير للمقاولين والمصانع في القاهرة الكبرى.
 
 ## Section microcopy
 

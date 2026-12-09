@@ -17,6 +17,6 @@ export function getOgImage() {
     url: `${site}/og-share.jpg`,
     width: 1200,
     height: 630,
-    alt: "SH Electrical & Control Systems — industrial control panels",
+    alt: "SH Electrical & Control Systems — electrical and control panels",
   };
 }

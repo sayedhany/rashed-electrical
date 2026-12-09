@@ -23,9 +23,12 @@ Technical product naming, solution descriptions, form option labels, quality/eng
 
 | Family | Includes | Buyer outcome |
 |--------|----------|---------------|
+| Electrical distribution | MDB, SDB, DB, lighting & power panels | Organized main/sub distribution |
 | Motor & pump control | DOL, Star/Delta, soft starter, VFD | Controlled starting / speed for pumps & motors |
 | ATS | Grid ↔ generator transfer, interlocks, phase sequence, ATS controllers | Safe automatic power transfer |
 | PLC & HMI | Custom automation panels | Machine / line / irrigation control |
+| BMS | Building management interface / control cabinets | HVAC & building automation I/O |
+| Fire | Fire alarm interface, firefighting pump / zone panels | Contractor fire packages |
 | Power factor correction | Capacitor bank panels | Reduce utility PF penalties |
 | Documentation & support | As-built CAD, numbering, insulation/continuity tests, 1-year assembly warranty | Maintainable, inspectable panels |
 

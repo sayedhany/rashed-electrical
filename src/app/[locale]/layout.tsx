@@ -86,6 +86,7 @@ export default async function LocaleLayout({
           "Greater Cairo",
           "El Obour",
           "10th of Ramadan",
+          "6th of October",
           "Gesr El Suez",
           "El Salam",
           "Ismailia Desert Road",
@@ -100,7 +101,10 @@ export default async function LocaleLayout({
         knowsLanguage: ["ar", "en"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: locale === "ar" ? "حلول لوحات التحكم" : "Control panel solutions",
+          name:
+            locale === "ar"
+              ? "حلول اللوحات الكهربائية والتحكم"
+              : "Electrical and control panel solutions",
           itemListElement: services.map((svc, i) => {
             const copy = svc[locale];
             return {

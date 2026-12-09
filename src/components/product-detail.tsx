@@ -1,0 +1,227 @@
+import Image from "next/image";
+import Link from "next/link";
+import { whatsappUrl } from "@/lib/contact";
+import type { Locale } from "@/lib/i18n";
+import type { Messages } from "@/lib/messages";
+import { assetPath } from "@/lib/paths";
+import {
+  commonProducts,
+  formatPriceRange,
+  productCopy,
+  productPath,
+  type CommonProduct,
+} from "@/lib/products";
+
+export function ProductDetail({
+  locale,
+  t,
+  product,
+}: {
+  locale: Locale;
+  t: Messages;
+  product: CommonProduct;
+}) {
+  const copy = productCopy(product, locale);
+  const price = formatPriceRange(
+    product.priceMin,
+    product.priceMax,
+    product.currency,
+    locale,
+  );
+  const quoteHref = `/${locale}/quote/?panel=${product.panelId}`;
+  const related = commonProducts
+    .filter((p) => p.id !== product.id)
+    .slice(0, 4);
+  const gallery = product.gallery.length > 0 ? product.gallery : [product.image];
+
+  const waPrefill =
+    locale === "ar"
+      ? `مرحبًا — أحتاج مقايسة لـ ${copy.title}.`
+      : `Hello — I need a quote for ${copy.title}.`;
+
+  return (
+    <article>
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <Image
+          src={assetPath(product.image)}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="animate-hero-zoom object-cover object-center opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
+            {t.pages.productEyebrow}
+          </p>
+          <h1 className="font-display mt-3 max-w-3xl text-3xl font-bold text-balance sm:text-4xl lg:text-5xl">
+            {copy.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
+            {copy.spec}
+          </p>
+          <p className="mt-4 text-lg font-bold tabular-nums text-white" dir="ltr">
+            <span className="text-orange">{t.products.from}</span> {price}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={quoteHref} className="btn btn-primary">
+              {t.hero.cta}
+            </Link>
+            <a
+              href={whatsappUrl(waPrefill)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              {t.hero.whatsapp}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div>
+            <h2 className="font-display text-2xl font-bold text-navy">
+              {copy.title}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              {copy.body}
+            </p>
+            <ul className="mt-8 space-y-3">
+              {copy.bullets.map((item) => (
+                <li key={item} className="flex gap-3 text-sm text-navy">
+                  <span
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-orange"
+                    aria-hidden
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="border border-[color:var(--color-line)] bg-slate p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
+              {t.products.priceLabel}
+            </p>
+            <p
+              className="mt-3 text-xl font-bold tabular-nums text-navy"
+              dir="ltr"
+            >
+              <span className="text-orange">{t.products.from}</span> {price}
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              {t.products.disclaimer}
+            </p>
+            <Link href={quoteHref} className="btn btn-primary mt-8 w-full">
+              {t.pages.quoteThis}
+            </Link>
+            <a
+              href={whatsappUrl(waPrefill)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline mt-3 w-full"
+            >
+              {t.hero.whatsapp}
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section className="border-t border-[color:var(--color-line)] bg-slate">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-bold text-navy">
+            {t.pages.productGalleryLabel}
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            {t.pages.productGallerySupport}
+          </p>
+          <div
+            className={`mt-8 grid gap-3 ${
+              gallery.length === 1
+                ? "max-w-3xl"
+                : "sm:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
+            {gallery.map((src, index) => (
+              <div
+                key={`${src}-${index}`}
+                className={`group relative overflow-hidden bg-navy ${
+                  gallery.length === 1
+                    ? "aspect-[16/10]"
+                    : index === 0
+                      ? "aspect-[16/10] sm:col-span-2 lg:col-span-2"
+                      : "aspect-[4/3]"
+                }`}
+              >
+                <Image
+                  src={assetPath(src)}
+                  alt={`${copy.title} — ${index + 1}`}
+                  fill
+                  sizes={
+                    gallery.length === 1 || index === 0
+                      ? "(max-width: 640px) 100vw, 66vw"
+                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  }
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-bold text-navy">
+            {t.pages.relatedProductsTitle}
+          </h2>
+          <div className="mt-8 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item) => {
+              const relatedCopy = productCopy(item, locale);
+              return (
+                <Link
+                  key={item.id}
+                  href={productPath(locale, item.id)}
+                  className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
+                >
+                  <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-navy">
+                    <Image
+                      src={assetPath(item.image)}
+                      alt={relatedCopy.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-navy">
+                    {relatedCopy.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted line-clamp-2">
+                    {relatedCopy.spec}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+          <p className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href={`/${locale}/products/`}
+              className="text-sm font-semibold text-orange hover:underline"
+            >
+              {t.pages.productsTitle}
+            </Link>
+            <Link
+              href={`/${locale}/`}
+              className="text-sm font-semibold text-navy hover:text-orange"
+            >
+              {t.pages.backHome}
+            </Link>
+          </p>
+        </div>
+      </section>
+    </article>
+  );
+}

@@ -17,6 +17,10 @@ Use these preferred pairs for UI and marketing. Prefer Modern Standard Arabic wi
 
 | EN | AR |
 |----|-----|
+| Electrical panel | لوحة كهربائية |
+| Electrical distribution panel | لوحة توزيع كهربائية |
+| Main distribution board (MDB) | لوحة توزيع رئيسية (MDB) |
+| Sub distribution board (SDB / DB) | لوحة توزيع فرعية (SDB / DB) |
 | Control panel | لوحة تحكم |
 | Motor control panel | لوحة تحكم محركات |
 | Pump control panel | لوحة تحكم مضخات |
@@ -27,6 +31,9 @@ Use these preferred pairs for UI and marketing. Prefer Modern Standard Arabic wi
 | Automatic Transfer Switch (ATS) | لوحة تحويل تلقائي (ATS) |
 | PLC | PLC / متحكم منطقي قابل للبرمجة |
 | HMI | شاشة تشغيل (HMI) |
+| BMS panel | لوحة BMS / إدارة المباني |
+| Fire alarm panel | لوحة إنذار حريق |
+| Firefighting panel | لوحة مكافحة حريق |
 | Power factor correction | تحسين معامل القدرة |
 | Capacitor bank | بنوك مكثفات |
 
@@ -65,10 +72,11 @@ Use these preferred pairs for UI and marketing. Prefer Modern Standard Arabic wi
 | Generator dealers | تجار مولدات الديزل |
 | Factory maintenance | صيانة المصانع |
 | Farm / irrigation | زراعي / ري |
+| 6th of October | 6 أكتوبر |
 
 ## Keep in Latin (do not force-translate)
 
-Brand names (Schneider, ABB, Siemens, Omron, LS, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy), and common abbreviations: ATS, VFD, PLC, HMI, DOL, CAD.
+Brand names (Schneider, ABB, Siemens, Omron, LS, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy), and common abbreviations: ATS, VFD, PLC, HMI, DOL, BMS, MDB, SDB, DB, CAD.
 
 ## RTL notes
 

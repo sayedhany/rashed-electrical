@@ -19,14 +19,14 @@ export function PageHeader({
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/10 bg-navy text-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href={`${base}/`} className="min-w-0">
-          <BrandLogo locale={locale} variant="on-dark" />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
+        <Link href={`${base}/`} className="min-w-0 shrink overflow-hidden">
+          <BrandLogo locale={locale} variant="on-dark" className="max-w-full" />
         </Link>
 
-        <nav className="flex items-center gap-2 sm:gap-3">
+        <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <Link
-            href={`${base}/#solutions`}
+            href={`${base}/solutions/`}
             className="hidden text-sm text-white/85 hover:text-white md:inline"
           >
             {t.nav.solutions}
@@ -36,6 +36,12 @@ export function PageHeader({
             className="hidden text-sm text-white/85 hover:text-white lg:inline"
           >
             {t.nav.products}
+          </Link>
+          <Link
+            href={`${base}/workshop/`}
+            className="hidden text-sm text-white/85 hover:text-white xl:inline"
+          >
+            {t.nav.workshop}
           </Link>
           <Link
             href={`${base}/quote/`}
@@ -51,8 +57,8 @@ export function PageHeader({
           <a
             href={whatsappUrl(
               locale === "ar"
-                ? "مرحبًا، أحتاج مقايسة لوحة تحكم."
-                : "Hello — I need a control panel quote.",
+                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية."
+                : "Hello — I need an electrical panel quote.",
             )}
             target="_blank"
             rel="noopener noreferrer"

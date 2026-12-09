@@ -5,7 +5,7 @@ export const contact = {
   email: "sayedhany975@gmail.com",
   address: "Gesr El Suez, Cairo",
   serviceArea:
-    "Greater Cairo · El Obour · 10th of Ramadan · Gesr El Suez · El Salam · Ismailia Desert Road",
+    "Greater Cairo · El Obour · 10th of Ramadan · 6th of October · Gesr El Suez · El Salam · Ismailia Desert Road",
 } as const;
 
 export function whatsappUrl(text: string) {

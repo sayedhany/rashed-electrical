@@ -2,30 +2,38 @@
 
 Source of truth for section purpose and approved messaging angles. Copy drafts live in `src/lib/messages.ts` — do not invent claims beyond `PROJECT_BRIEF.md`.
 
-## Section order
+## Homepage section order (slim conversion path)
 
 | # | Section | Purpose | Primary CTA |
 |---|---------|---------|-------------|
 | — | Hero | Brand + one promise + action (ad landing) | Quote + WhatsApp |
 | 01 | About | Workshop positioning + deliverables | Soft → quote |
-| 02 | Why / dual-tier | Conversion: Economic vs Premium + reasons | Dual-tier quote |
-| 03 | Core solutions | Show what we build | Deep-link to quote with panel type |
-| 04 | Common products | Catalog cards with images + indicative EGP price ranges | Prefill quote |
+| 02 | Why / dual-tier | Conversion: Economic vs Premium + reasons | Dual-tier quote + products link |
+| 03 | Core solutions | Show what we build | Deep-link to solution pages + products |
 | — | CTA band | Mid-page conversion for ads | Quote + WhatsApp |
-| 05 | Industries | Who buys (wells, gensets, HVAC, factories, OEMs, farms) | Soft → quote |
-| 06 | Process | Brief → design → assembly → test → handover | Soft → quote |
-| 07 | Coverage | Greater Cairo / industrial zones for local ads | Soft → quote |
-| 08 | Quality & standards | Prove engineering discipline | Soft → quote |
-| 09 | Partner brands | Component credibility by tier | None (trust strip) |
-| 10 | FAQ | Dual-tier, prices, speed, warranty, coverage | Soft → quote |
-| 11 | Quick quote / contact | Capture lead | Submit + WhatsApp |
+| 04 | Partner brands (Powered by) | Component credibility by tier | Soft → quote |
+| 05 | FAQ | Dual-tier, prices, speed, warranty, coverage | Soft → quote |
+| 06 | Quick quote / contact | Capture lead | Submit + WhatsApp |
 | — | Sticky WhatsApp | Persistent mobile ad conversion | WhatsApp |
+
+## Secondary routes (moved off homepage)
+
+| Route | Content |
+|-------|---------|
+| `/products/` | Common products catalog + indicative EGP ranges |
+| `/industries/` | Who we build for |
+| `/process/` | Brief → design → assembly → test → handover |
+| `/coverage/` | Service area + map |
+| `/workshop/` | Quality standards + gallery |
+| `/solutions/` | All solution pages index |
+| `/quote/` | Standalone quote form |
+| `/[service]/` | Per-solution detail (distribution, ATS, VFD, …) |
 
 Price ranges live in `src/lib/products.ts` — edit there when shop rates change. Always show the disclaimer (indicative, not a fixed offer).
 
 ## Advertising notes
 
-- Landing URL for ads: locale home (`/ar/` or `/en/`) — keep hero budget clean.
+- Landing URL for ads: locale home (`/ar/` or `/en/`) — keep hero budget clean and homepage slim.
 - Primary conversion: `#quote` + WhatsApp sticky.
 - Dual-tier comparison is the main differentiator for paid traffic — do not invent discounts or “limited time” urgency.
 - Meta description should mention dual-tier + WhatsApp + Greater Cairo.
@@ -48,29 +56,32 @@ Coverage areas and deliverables only from the brief (as-built, numbering, ferrul
 
 ## Why / dual-tier
 
-Four concrete reasons + Economic vs Premium columns using Tier 1 / Tier 2 brands from the brief only.
+Four concrete reasons + Economic vs Premium columns using Tier 1 / Tier 2 brands from the brief only. Secondary CTA links to `/products/`.
 
-## Industries
+## Industries (`/industries/`)
 
-Water wells & pumps, generators / ATS, HVAC & firefighting, factories & maintenance, machine builders, farms & irrigation — outcome language, not slogans.
+Water wells & pumps, generators / ATS, HVAC / BMS & firefighting, factories & maintenance, machine builders, farms & irrigation — outcome language, not slogans.
 
-## Process
+## Process (`/process/`)
 
 Five steps: Brief → Design → Assembly → Testing → Handover.
 
-## Coverage
+## Coverage (`/coverage/`)
 
-Gesr El Suez, El Obour, 10th of Ramadan, El Salam, Ismailia Desert Road, Greater Cairo — other governorates by arrangement.
+Gesr El Suez, El Obour, 10th of Ramadan, 6th of October, El Salam, Ismailia Desert Road, Greater Cairo — other governorates by arrangement. Includes map section.
 
-## Solutions (grid)
+## Solutions (grid on home + `/solutions/`)
 
-1. Motor & pump control (DOL, Star/Delta, soft starter, VFD)
-2. ATS panels
-3. VFD panels
-4. PLC / HMI automation
-5. Power factor correction
+1. Electrical distribution (MDB / SDB / DB, lighting & power)
+2. Motor & pump control (DOL, Star/Delta, soft starter, VFD)
+3. ATS panels
+4. VFD panels
+5. PLC / HMI automation
+6. BMS panels
+7. Fire alarm & firefighting panels
+8. Power factor correction
 
-## Quality pillars
+## Quality pillars (`/workshop/`)
 
 - Neat ducts, wire numbering, ferrules/lugs, color-coding
 - Genuine Tier 1 / Tier 2 components
@@ -84,7 +95,7 @@ Gesr El Suez, El Obour, 10th of Ramadan, El Salam, Ismailia Desert Road, Greater
 
 ## FAQ
 
-Answer Economic vs Premium, quote inputs, indicative prices, reply speed, warranty scope, commissioning, coverage, single-tier requests.
+Answer Economic vs Premium, quote inputs, indicative prices, reply speed, warranty scope, commissioning, coverage, single-tier requests, full electrical scope (not control-only).
 
 ## Locales
 

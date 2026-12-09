@@ -14,12 +14,12 @@ export function SiteHeader({
 }) {
   return (
     <header className="animate-float-in absolute inset-x-0 top-0 z-20 border-b border-white/15 bg-navy/25 text-white backdrop-blur-[2px]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href={`/${locale}`} className="min-w-0">
-          <BrandLogo locale={locale} variant="on-dark" />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
+        <Link href={`/${locale}`} className="min-w-0 shrink overflow-hidden">
+          <BrandLogo locale={locale} variant="on-dark" className="max-w-full" />
         </Link>
 
-        <nav className="flex items-center gap-2 sm:gap-3">
+        <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <a
             href="#about"
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white lg:inline"
@@ -32,18 +32,18 @@ export function SiteHeader({
           >
             {t.nav.solutions}
           </a>
-          <a
-            href="#products"
+          <Link
+            href={`/${locale}/products/`}
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
           >
             {t.nav.products}
-          </a>
-          <a
-            href="#process"
+          </Link>
+          <Link
+            href={`/${locale}/workshop/`}
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
           >
-            {t.nav.process}
-          </a>
+            {t.nav.workshop}
+          </Link>
           <a
             href="#quote"
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
@@ -54,8 +54,8 @@ export function SiteHeader({
           <a
             href={whatsappUrl(
               locale === "ar"
-                ? "مرحبًا، أحتاج مقايسة لوحة تحكم."
-                : "Hello — I need a control panel quote.",
+                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية."
+                : "Hello — I need an electrical panel quote.",
             )}
             target="_blank"
             rel="noopener noreferrer"

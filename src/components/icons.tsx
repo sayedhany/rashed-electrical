@@ -68,6 +68,34 @@ export function IconPfc(props: IconProps) {
   );
 }
 
+export function IconDistribution(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="4" y="4" width="16" height="16" />
+      <path d="M8 8h8M8 12h8M8 16h5" />
+      <path d="M4 8h16M4 12h16M4 16h16" opacity="0.35" />
+    </Base>
+  );
+}
+
+export function IconBms(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="3" y="5" width="18" height="14" />
+      <path d="M7 9h4v6H7zM13 9h4M13 12h4M13 15h3" />
+    </Base>
+  );
+}
+
+export function IconFire(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 3c2.5 3 4 5.2 4 8a4 4 0 1 1-8 0c0-1.5.6-3 2-4.5C11 5.2 11.5 4 12 3z" />
+      <path d="M12 14a2 2 0 0 0 2-2c0-1-.5-1.8-1.2-2.5" />
+    </Base>
+  );
+}
+
 export function IconWiring(props: IconProps) {
   return (
     <Base {...props}>
@@ -228,10 +256,13 @@ export function IconWhatsapp(props: IconProps) {
 }
 
 const solutionIcons = {
+  distribution: IconDistribution,
   "motor-pump": IconMotor,
   ats: IconAts,
   vfd: IconVfd,
   plc: IconPlc,
+  bms: IconBms,
+  fire: IconFire,
   pfc: IconPfc,
 } as const;
 

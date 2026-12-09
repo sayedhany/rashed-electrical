@@ -16,17 +16,25 @@ export function Solutions({ locale, t }: { locale: Locale; t: Messages }) {
         <div className="flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:max-w-none">
           <div className="max-w-2xl">
             <p className="sheet-index">03 — {t.solutions.eyebrow}</p>
-            <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+            <h2 className="font-display mt-3 text-2xl font-bold text-navy sm:text-4xl">
               {t.solutions.title}
             </h2>
             <p className="mt-3 text-muted">{t.solutions.support}</p>
           </div>
-          <Link
-            href={`/${locale}/solutions/`}
-            className="text-sm font-semibold text-orange hover:underline"
-          >
-            {t.pages.solutionsIndexTitle}
-          </Link>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+            <Link
+              href={`/${locale}/solutions/`}
+              className="text-orange hover:underline"
+            >
+              {t.pages.solutionsIndexTitle}
+            </Link>
+            <Link
+              href={`/${locale}/products/`}
+              className="text-navy hover:text-orange"
+            >
+              {t.nav.products}
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 border-t border-s border-[color:var(--color-line)]">

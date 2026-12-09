@@ -56,7 +56,7 @@ export function BrandLogo({
         SH
       </span>
       <span
-        className={`font-display max-w-[11rem] leading-tight font-semibold sm:max-w-none ${dim.word} ${
+        className={`font-display max-w-[9.5rem] leading-tight font-semibold truncate sm:max-w-none sm:overflow-visible sm:whitespace-normal ${dim.word} ${
           onDark ? "text-white" : "text-navy"
         }`}
       >

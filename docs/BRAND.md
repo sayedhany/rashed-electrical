@@ -7,8 +7,8 @@
 | Legal / display name | SH Electrical & Control Systems |
 | Arabic name | SH للأنظمة الكهربائية والتحكم |
 | Short mark | SH |
-| Tagline EN | Control Panels • ATS • VFD • PLC |
-| Tagline AR | لوحات التحكم • التحويل التلقائي • محولات التردد • PLC |
+| Tagline EN | Electrical Panels • Control • ATS • BMS • Fire |
+| Tagline AR | اللوحات الكهربائية • التحكم • ATS • BMS • الفاير |
 | Founder | El-Sayed Hany Mohamed El-Sayed Rashed |
 | Market | Greater Cairo & industrial zones (Egypt) |
 

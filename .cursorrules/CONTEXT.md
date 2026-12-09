@@ -5,7 +5,7 @@
 - **Arabic Name:** SH للأنظمة الكهربائية والتحكم
 - **Tagline:** Control Panels • ATS • VFD • PLC
 - **Founder:** El-Sayed Hany Mohamed El-Sayed Rashed
-- **Location / Market:** Greater Cairo & Industrial Zones, Egypt (El Obour, 10th of Ramadan, Gesr El Suez, El Salam, Ismailia Desert Road).
+- **Location / Market:** Greater Cairo & Industrial Zones, Egypt (El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, Ismailia Desert Road).
 - **Business Model:** Specialized Industrial Control Panel Building, Electrical Automation, Design, Assembly, Testing, and Commissioning.
 - **Brand Color Palette:**
   - Primary Color: Deep Navy Blue (`#0F233C`) — conveys engineering trust, stability, and precision.

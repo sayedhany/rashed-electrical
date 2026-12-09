@@ -5,16 +5,19 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
-import { commonProducts, formatPriceRange } from "@/lib/products";
+import {
+  commonProducts,
+  formatPriceRange,
+  productPath,
+} from "@/lib/products";
 
 export function Products({
   locale,
   t,
-  /** On the homepage, scroll to #quote. On /products, open the quote page. */
-  linkMode = "scroll",
 }: {
   locale: Locale;
   t: Messages;
+  /** @deprecated Kept for call-site compatibility — cards always open product detail. */
   linkMode?: "scroll" | "page";
 }) {
   return (
@@ -53,67 +56,45 @@ export function Products({
               (index % 2 === 0 ? "sm:border-e " : "") +
               ((index + 1) % 3 === 0 ? "lg:border-e-0 " : "");
 
-            const className = `product-card group flex h-full flex-col ${edge}`;
-
-            const body = (
-              <>
-                <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                  <Image
-                    src={assetPath(product.image)}
-                    alt={copy.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/55 to-transparent" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-lg font-semibold text-navy">
-                    {copy.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">{copy.spec}</p>
-                  <div className="mt-4 border-t border-[color:var(--color-line)] pt-3">
-                    <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-muted uppercase">
-                      {t.products.priceLabel}
-                    </p>
-                    <p
-                      className="mt-1 text-base font-bold tabular-nums text-navy"
-                      dir="ltr"
-                    >
-                      <span className="text-orange">{t.products.from}</span>{" "}
-                      {price}
-                    </p>
-                  </div>
-                  <span className="mt-4 text-sm font-semibold text-orange transition group-hover:translate-x-0.5">
-                    {t.products.cta}
-                  </span>
-                </div>
-              </>
-            );
-
-            if (linkMode === "page") {
-              return (
-                <Reveal key={product.id} delay={index * 70} className="h-full">
-                  <Link
-                    href={`/${locale}/quote/?panel=${product.panelId}`}
-                    data-panel={product.panelId}
-                    className={className}
-                  >
-                    {body}
-                  </Link>
-                </Reveal>
-              );
-            }
-
             return (
               <Reveal key={product.id} delay={index * 70} className="h-full">
-                <a
-                  href="#quote"
+                <Link
+                  href={productPath(locale, product.id)}
                   data-panel={product.panelId}
-                  className={className}
+                  className={`product-card group flex h-full flex-col ${edge}`}
                 >
-                  {body}
-                </a>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <Image
+                      src={assetPath(product.image)}
+                      alt={copy.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy/55 to-transparent" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-lg font-semibold text-navy">
+                      {copy.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">{copy.spec}</p>
+                    <div className="mt-4 border-t border-[color:var(--color-line)] pt-3">
+                      <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-muted uppercase">
+                        {t.products.priceLabel}
+                      </p>
+                      <p
+                        className="mt-1 text-base font-bold tabular-nums text-navy"
+                        dir="ltr"
+                      >
+                        <span className="text-orange">{t.products.from}</span>{" "}
+                        {price}
+                      </p>
+                    </div>
+                    <span className="mt-4 text-sm font-semibold text-orange transition group-hover:translate-x-0.5">
+                      {t.products.cta}
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
             );
           })}

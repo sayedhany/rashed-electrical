@@ -10,7 +10,7 @@ Do **not** invent missing fields. Refine address street line when a fuller works
 | WhatsApp number (E.164) | `201155804733` | Set |
 | Email | `sayedhany975@gmail.com` | Set |
 | Workshop / office address | Gesr El Suez (`gesr elswis`) | Set — refine full street line when ready |
-| Service area copy | Greater Cairo & industrial zones (El Obour, 10th of Ramadan, Gesr El Suez, El Salam, Ismailia Desert Road) | From brief — OK |
+| Service area copy | Greater Cairo & industrial zones (El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, Ismailia Desert Road) | From brief — OK |
 
 ## WhatsApp
 

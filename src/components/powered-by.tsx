@@ -11,14 +11,14 @@ export function PoweredBy({ t }: { t: Messages }) {
     <section id="powered-by" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">10 — {t.poweredBy.eyebrow}</p>
+          <p className="sheet-index">04 — {t.poweredBy.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {t.poweredBy.title}
           </h2>
           <p className="mt-3 text-muted">{t.poweredBy.support}</p>
         </div>
 
-        <div className="marquee-mask mt-10 overflow-hidden border border-[color:var(--color-line)] bg-white py-5">
+        <div className="marquee-mask mt-10 border border-[color:var(--color-line)] bg-white py-5">
           <div className="marquee-track gap-10 px-6" aria-hidden>
             {loop.map((brand, i) => (
               <span
@@ -79,7 +79,7 @@ export function PoweredBy({ t }: { t: Messages }) {
               {t.brands.tier1List.join(" · ")}
             </p>
           </Reveal>
-          <Reveal delay={100} className="reveal-right">
+          <Reveal delay={100}>
             <p className="border border-[color:var(--color-line)] bg-white p-4 text-sm text-muted">
               <span className="font-semibold text-navy">{t.brands.tier2}: </span>
               {t.brands.tier2List.join(" · ")}

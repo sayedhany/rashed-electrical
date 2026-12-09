@@ -86,7 +86,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
       >
         {!compact && (
           <div className="max-w-2xl">
-            <p className="sheet-index">13 — {t.quote.eyebrow}</p>
+            <p className="sheet-index">06 — {t.quote.eyebrow}</p>
             <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
               {t.quote.title}
             </h2>

@@ -19,6 +19,7 @@ Fill from `docs/CONTACT.md`. Do not invent geo coordinates unless measured. Vali
     "Greater Cairo",
     "El Obour",
     "10th of Ramadan",
+    "6th of October",
     "Gesr El Suez",
     "El Salam",
     "Ismailia Desert Road"

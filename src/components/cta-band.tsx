@@ -1,8 +1,20 @@
 import { whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import Link from "next/link";
 
-export function CtaBand({ t }: { locale: Locale; t: Messages }) {
+export function CtaBand({
+  locale,
+  t,
+  quoteHref,
+}: {
+  locale: Locale;
+  t: Messages;
+  /** Defaults to the locale quote page — use `#quote` on the homepage. */
+  quoteHref?: string;
+}) {
+  const href = quoteHref ?? `/${locale}/quote/`;
+
   return (
     <section
       id="get-quote"
@@ -25,9 +37,9 @@ export function CtaBand({ t }: { locale: Locale; t: Messages }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="#quote" className="btn btn-primary animate-pulse-soft">
+          <Link href={href} className="btn btn-primary animate-pulse-soft">
             {t.ctaBand.cta}
-          </a>
+          </Link>
           <a
             href={whatsappUrl(t.ctaBand.whatsappPrefill)}
             target="_blank"

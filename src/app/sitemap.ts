@@ -1,11 +1,22 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
+import { productIds } from "@/lib/products";
 import { serviceSlugs } from "@/lib/services";
 import { getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const staticPaths = ["", "solutions", "products", "quote", "privacy"] as const;
+const staticPaths = [
+  "",
+  "solutions",
+  "products",
+  "industries",
+  "process",
+  "coverage",
+  "workshop",
+  "quote",
+  "privacy",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSiteUrl();
@@ -48,6 +59,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: Object.fromEntries(
             locales.map((l) => [l, `${site}/${l}/${slug}`]),
+          ),
+        },
+      });
+    }
+
+    for (const productId of productIds) {
+      entries.push({
+        url: `${site}/${locale}/products/${productId}`,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((l) => [l, `${site}/${l}/products/${productId}`]),
           ),
         },
       });

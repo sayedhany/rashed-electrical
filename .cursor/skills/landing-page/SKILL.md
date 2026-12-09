@@ -19,23 +19,28 @@ Homepage / landing structure, section order, hero composition, or section scaffo
 3. `docs/BRAND.md`
 4. Then `brand-ui`, `marketing-copy`, `bilingual-content` as needed
 
-## Fixed section order
+## Fixed homepage order (slim conversion path)
 
 1. **Hero** — brand, one headline, one support line, Quote + WhatsApp, full-bleed image
 2. **About** — workshop positioning + deliverables list
 3. **Why / dual-tier** — Economic vs Premium + conversion reasons (ad landing)
-4. **Core solutions** — pump/motor, ATS, VFD, PLC (± PFC)
-5. **Common products** — images + indicative EGP ranges (`src/lib/products.ts`)
-6. **CTA band** — mid-page Quote + WhatsApp; sticky WhatsApp on mobile
-7. **Industries** — wells, gensets, HVAC, factories, OEMs, farms
-8. **Process** — brief → design → assembly → test → handover
-9. **Coverage** — Greater Cairo & industrial zones
-10. **Quality & engineering standards** — wiring discipline, genuine parts, as-builts, warranty
-11. **Partner brands strip** — Tier 1 / Tier 2 names (or logos when assets exist)
-12. **FAQ** — dual-tier, prices, speed, warranty, coverage
-13. **Quick-quote / contact** — use `quote-form` skill for behavior
+4. **Core solutions** — distribution, pump/motor, ATS, VFD, PLC, BMS, fire (± PFC)
+5. **CTA band** — mid-page Quote + WhatsApp; sticky WhatsApp on mobile
+6. **Partner brands (Powered by)** — Tier 1 / Tier 2 strip
+7. **FAQ** — dual-tier, prices, speed, warranty, coverage
+8. **Quick-quote / contact** — use `quote-form` skill for behavior
 
-Do not reorder without an explicit product decision.
+## Secondary routes (not on homepage)
+
+| Route | Sections |
+|-------|----------|
+| `/products/` | Common products + indicative EGP ranges |
+| `/industries/` | Industries grid |
+| `/process/` | Brief → handover |
+| `/coverage/` | Coverage + map |
+| `/workshop/` | Quality + gallery |
+
+Do not reorder the homepage without an explicit product decision.
 
 ## Hero rules (non-negotiable)
 

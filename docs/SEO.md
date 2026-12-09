@@ -1,6 +1,6 @@
 # SEO strategy — SH Electrical & Control Systems
 
-Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when contractors look for control panels, ATS, VFD, PLC, and pump panels — then convert via quote / WhatsApp.
+Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when contractors look for electrical panels, distribution boards, ATS, VFD, PLC, BMS, fire, and pump panels — then convert via quote / WhatsApp.
 
 **Honest constraint:** no site “guarantees #1.” Ranking is earned with technical SEO, bilingual pages, Google Business Profile, reviews, and consistent NAP. This doc is the playbook agents must implement.
 
@@ -8,10 +8,10 @@ Goal: rank for **local + intent** searches in Egypt (AR first, EN second) when c
 
 | Intent | Example queries (direction) |
 |--------|----------------------------|
-| Local service | لوحة تحكم صناعية القاهرة، ATS مصر، محول تردد للآبار |
-| Product | لوحة ستار دلتا، لوحة تحويل تلقائي، لوحة PLC |
-| Brand + area | SH لوحات تحكم، SH control panels Cairo |
-| English B2B | ATS panel Egypt, VFD panel Cairo, motor control panel manufacturer |
+| Local service | لوحة كهربائية القاهرة، لوحة توزيع، ATS مصر، محول تردد للآبار |
+| Product | لوحة ستار دلتا، لوحة تحويل تلقائي، لوحة PLC، لوحة BMS، لوحة فاير |
+| Brand + area | SH لوحات كهربائية، SH electrical panels Cairo |
+| English B2B | electrical panel Egypt, ATS panel Cairo, BMS panel, firefighting panel |
 
 Full list: `docs/KEYWORDS.md`.
 

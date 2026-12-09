@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = Path(__file__).resolve().parent / "fonts"
 OUT = ROOT / "public" / "catalog" / "sh-product-catalog.pdf"
-PRODUCTS_DIR = ROOT / "public" / "products"
+PUBLIC = ROOT / "public"
 CACHE = Path(tempfile.gettempdir()) / "sh-catalog-images"
 
 NAVY = (15, 35, 60)
@@ -25,9 +25,10 @@ MUTED = (90, 107, 125)
 WHITE = (255, 255, 255)
 LINE = (216, 222, 230)
 
+# Image paths relative to public/
 PRODUCTS = [
     {
-        "image": "dol.jpg",
+        "image": "products/dol.jpg",
         "en": "DOL motor panel",
         "ar": "لوحة تشغيل مباشر (DOL)",
         "spec_en": "Typical 5.5–15 kW · contactor + protection",
@@ -35,7 +36,7 @@ PRODUCTS = [
         "price": "8,000 – 18,000 EGP",
     },
     {
-        "image": "star-delta.jpg",
+        "image": "products/star-delta.jpg",
         "en": "Star/Delta starter panel",
         "ar": "لوحة ستار/دلتا",
         "spec_en": "Typical 15–37 kW · reduced-voltage start",
@@ -43,7 +44,7 @@ PRODUCTS = [
         "price": "15,000 – 35,000 EGP",
     },
     {
-        "image": "soft-starter.jpg",
+        "image": "products/soft-starter.jpg",
         "en": "Soft starter panel",
         "ar": "لوحة سوفت ستارتر",
         "spec_en": "Electronic soft start · pumps & conveyors",
@@ -51,7 +52,7 @@ PRODUCTS = [
         "price": "25,000 – 55,000 EGP",
     },
     {
-        "image": "vfd.jpg",
+        "image": "products/vfd.jpg",
         "en": "VFD / inverter panel",
         "ar": "لوحة محول تردد (VFD)",
         "spec_en": "Speed control · deep-well & process pumps",
@@ -59,7 +60,15 @@ PRODUCTS = [
         "price": "30,000 – 85,000 EGP",
     },
     {
-        "image": "ats.jpg",
+        "image": "products/abb-vfd.jpg",
+        "en": "VFD panel — Tier 1 drive example",
+        "ar": "لوحة VFD — مثال درايف الفئة الأولى",
+        "spec_en": "ABB-class inverter duty · premium path",
+        "spec_ar": "إنفرتر فئة ممتازة · مسار Premium",
+        "price": "45,000 – 120,000 EGP",
+    },
+    {
+        "image": "products/ats.jpg",
         "en": "ATS transfer panel",
         "ar": "لوحة تحويل تلقائي (ATS)",
         "spec_en": "Typical 100–400 A · grid ↔ generator",
@@ -67,16 +76,69 @@ PRODUCTS = [
         "price": "28,000 – 75,000 EGP",
     },
     {
-        "image": "plc.jpg",
+        "image": "products/plc.jpg",
         "en": "PLC / HMI panel",
         "ar": "لوحة PLC / HMI",
         "spec_en": "Machine & irrigation automation — scope-based",
         "spec_ar": "أتمتة ماكينات وري — حسب نطاق العمل",
         "price": "45,000 – 140,000 EGP",
     },
+    {
+        "image": "workshop/switchgear.jpg",
+        "en": "Main distribution board (MDB)",
+        "ar": "لوحة توزيع رئيسية (MDB)",
+        "spec_en": "Incoming supply · main feeders & protection",
+        "spec_ar": "تغذية واردة · مغذيات رئيسية وحماية",
+        "price": "35,000 – 150,000 EGP",
+    },
+    {
+        "image": "products/wiring.jpg",
+        "en": "Sub distribution board (SDB / DB)",
+        "ar": "لوحة توزيع فرعية (SDB / DB)",
+        "spec_en": "Sub feeders · lighting and power circuits",
+        "spec_ar": "مغذيات فرعية · دوائر إضاءة وقوى",
+        "price": "18,000 – 75,000 EGP",
+    },
+    {
+        "image": "products/plc.jpg",
+        "en": "BMS panel",
+        "ar": "لوحة BMS",
+        "spec_en": "Building management · HVAC & metering I/O",
+        "spec_ar": "إدارة المباني · I/O تكييف وعدّادات",
+        "price": "40,000 – 130,000 EGP",
+    },
+    {
+        "image": "workshop/ats-panel.jpg",
+        "en": "Fire alarm interface panel",
+        "ar": "لوحة إنذار حريق",
+        "spec_en": "Fire alarm interface · contractor packages",
+        "spec_ar": "واجهة إنذار حريق · حزم المقاولين",
+        "price": "25,000 – 90,000 EGP",
+    },
+    {
+        "image": "products/dol.jpg",
+        "en": "Firefighting pump / zone panel",
+        "ar": "لوحة طلمبات / مناطق مكافحة حريق",
+        "spec_en": "Fire pumps & zones · contractor packages",
+        "spec_ar": "طلمبات ومناطق حريق · حزم المقاولين",
+        "price": "30,000 – 110,000 EGP",
+    },
+    {
+        "image": "workshop/switchgear.jpg",
+        "en": "Power factor correction panel",
+        "ar": "لوحة تحسين معامل القدرة",
+        "spec_en": "Capacitor bank · utility PF duty",
+        "spec_ar": "بنك مكثفات · واجب معامل القدرة",
+        "price": "22,000 – 80,000 EGP",
+    },
 ]
 
 SOLUTIONS = [
+    (
+        "Electrical distribution",
+        "لوحات التوزيع الكهربائية",
+        "MDB, SDB, and DB panels for lighting and power — industrial and commercial sites.",
+    ),
     (
         "Motor & pump control",
         "لوحات محركات ومضخات",
@@ -98,16 +160,23 @@ SOLUTIONS = [
         "Custom automation for production lines, packaging, and irrigation / fertigation.",
     ),
     (
+        "BMS panels",
+        "لوحات BMS",
+        "Building management cabinets for HVAC, metering, and building automation contractors.",
+    ),
+    (
+        "Fire alarm & firefighting",
+        "إنذار ومكافحة الحريق",
+        "Fire alarm interface cabinets and firefighting pump / zone control panels.",
+    ),
+    (
         "Power factor correction",
         "تحسين معامل القدرة",
         "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
     ),
-    (
-        "Documentation & support",
-        "توثيق ودعم فني",
-        "As-built schematics, numbered wiring, pre-delivery testing, 1-year assembly warranty.",
-    ),
 ]
+
+TOTAL_PAGES = 2 + ((len(PRODUCTS) + 1) // 2) + 1  # cover+solutions + product pages + CTA
 
 FONT_URLS = {
     "NotoSans-Regular.ttf": "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
@@ -127,11 +196,12 @@ def ensure_fonts() -> None:
         urllib.request.urlretrieve(url, dest)
 
 
-def fitted_image(name: str, max_side: int = 900) -> str:
-    """Return a JPEG path resized for print weight."""
+def fitted_image(rel: str, max_side: int = 900) -> str:
+    """Return a JPEG path resized for print weight. `rel` is under public/."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    src = PRODUCTS_DIR / name
-    dest = CACHE / f"{max_side}-{name}"
+    src = PUBLIC / rel
+    safe = rel.replace("/", "-")
+    dest = CACHE / f"{max_side}-{safe}"
     if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
         return str(dest)
     with Image.open(src) as im:
@@ -192,11 +262,11 @@ def draw_cover(pdf: CatalogPDF) -> None:
     # Mark
     pdf.set_draw_color(*ORANGE)
     pdf.set_line_width(0.7)
-    pdf.rect(18, 22, 16, 16, style="D")
+    pdf.rect(18, 22, 18, 16, style="D")
     pdf.set_xy(18, 25)
-    pdf.set_font("Noto", "B", 22)
-    pdf.set_text_color(*WHITE)
-    pdf.cell(16, 10, "R", align=Align.C)
+    pdf.set_font("Noto", "B", 14)
+    pdf.set_text_color(*ORANGE)
+    pdf.cell(18, 10, "SH", align=Align.C)
 
     pdf.set_xy(18, 48)
     pdf.set_font("Noto", "", 9)
@@ -217,7 +287,7 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.set_xy(18, 98)
     pdf.set_font("Noto", "B", 11)
     pdf.set_text_color(*ORANGE)
-    pdf.cell(170, 6, "Control Panels  ·  ATS  ·  VFD  ·  PLC")
+    pdf.cell(170, 6, "Electrical Panels  ·  Control  ·  ATS  ·  BMS  ·  Fire")
 
     pdf.set_xy(18, 112)
     pdf.set_font("Noto", "", 10)
@@ -225,8 +295,9 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         5.5,
-        "Industrial control panels for contractors and plant operators across "
-        "Greater Cairo — neat wiring, genuine components, dual-tier quotes.",
+        "Electrical and control panels — distribution, motor/ATS/VFD/PLC, BMS, "
+        "and fire — for contractors across Greater Cairo. Neat wiring, genuine "
+        "components, dual-tier quotes.",
     )
 
     pdf.set_xy(18, 132)
@@ -234,14 +305,14 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         6,
-        "لوحات تحكم صناعية للمقاولين ومشغّلي المصانع في القاهرة الكبرى — "
-        "توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.",
+        "لوحات كهربائية وتحكم — توزيع وكنترول وATS وVFD وPLC وBMS وفاير — "
+        "للمقاولين في القاهرة الكبرى. توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.",
         align=Align.R,
     )
 
     # Hero image band
-    if (PRODUCTS_DIR / "wiring.jpg").exists():
-        pdf.image(fitted_image("wiring.jpg", 1200), x=0, y=160, w=210, h=95)
+    if (PUBLIC / "products" / "wiring.jpg").exists():
+        pdf.image(fitted_image("products/wiring.jpg", 1200), x=0, y=160, w=210, h=95)
 
     pdf.set_fill_color(*NAVY)
     pdf.set_xy(0, 255)
@@ -294,37 +365,38 @@ def draw_solutions(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         90,
         4.5,
-        "Motor, ATS, VFD, PLC, and power-factor panels — built, tested, and documented.",
+        "Distribution, motor, ATS, VFD, PLC, BMS, fire, and PFC panels — built, tested, documented.",
     )
     pdf.set_xy(110, 40)
     pdf.set_font("NotoAr", "", 9)
     pdf.multi_cell(
         86,
         5,
-        "لوحات محركات وتحويل تلقائي وVFD وPLC ومعامل القدرة — تجميع واختبار وتوثيق.",
+        "لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC — تجميع واختبار وتوثيق.",
         align=Align.R,
     )
 
-    y = 58
+    y = 54
     col_w = 88
+    row_h = 28
     for i, (en, ar, body) in enumerate(SOLUTIONS):
         col = i % 2
         row = i // 2
         x = 14 + col * (col_w + 6)
-        yy = y + row * 36
+        yy = y + row * row_h
         pdf.set_fill_color(*SLATE)
-        pdf.rect(x, yy, col_w, 33, style="F")
-        pdf.set_xy(x + 3, yy + 3)
-        pdf.set_font("Noto", "B", 10)
+        pdf.rect(x, yy, col_w, row_h - 2, style="F")
+        pdf.set_xy(x + 3, yy + 2)
+        pdf.set_font("Noto", "B", 9)
         pdf.set_text_color(*NAVY)
-        pdf.cell(col_w - 6, 5, en)
-        pdf.set_xy(x + 3, yy + 9)
-        pdf.set_font("NotoAr", "B", 9)
-        pdf.cell(col_w - 6, 5, ar, align=Align.R)
-        pdf.set_xy(x + 3, yy + 16)
-        pdf.set_font("Noto", "", 8)
+        pdf.cell(col_w - 6, 4, en)
+        pdf.set_xy(x + 3, yy + 7)
+        pdf.set_font("NotoAr", "B", 8)
+        pdf.cell(col_w - 6, 4, ar, align=Align.R)
+        pdf.set_xy(x + 3, yy + 12)
+        pdf.set_font("Noto", "", 7)
         pdf.set_text_color(*MUTED)
-        pdf.multi_cell(col_w - 6, 4, body)
+        pdf.multi_cell(col_w - 6, 3.5, body)
 
     # Pillars
     pdf.set_xy(14, 172)
@@ -369,7 +441,10 @@ def draw_solutions(pdf: CatalogPDF) -> None:
         "Tier 2 — Economic:  LS Electric · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy",
     )
 
-    pdf.page_footer("SH Electrical & Control Systems", "Greater Cairo & industrial zones")
+    pdf.page_footer(
+        "SH Electrical & Control Systems",
+        "Greater Cairo · 6th of October · industrial zones",
+    )
 
 
 def draw_product_card(
@@ -380,7 +455,8 @@ def draw_product_card(
     pdf.rect(x, y, w, h, style="D")
 
     img_w = 58
-    if (PRODUCTS_DIR / product["image"]).exists():
+    img_path = PUBLIC / product["image"]
+    if img_path.exists():
         pdf.image(
             fitted_image(product["image"]),
             x=x,
@@ -459,7 +535,7 @@ def draw_products_pages(pdf: CatalogPDF) -> None:
 
         pdf.page_footer(
             "Indicative ranges — enclosure, amperage & tier change final price",
-            f"{page_i + 2} / 5",
+            f"{page_i + 2} / {TOTAL_PAGES}",
         )
 
 
@@ -553,20 +629,31 @@ def draw_cta(pdf: CatalogPDF) -> None:
         182,
         5,
         "Serving Greater Cairo & industrial zones — El Obour, 10th of Ramadan, "
-        "Gesr El Suez, El Salam, Ismailia Desert Road.",
+        "6th of October, Gesr El Suez, El Salam, Ismailia Desert Road.",
     )
     pdf.set_xy(14, 214)
     pdf.set_font("NotoAr", "", 9)
     pdf.multi_cell(
         182,
         5,
-        "خدمة القاهرة الكبرى والمناطق الصناعية — العبور، العاشر من رمضان، جسر السويس، السلام، طريق الإسماعيلية الصحراوي.",
+        "خدمة القاهرة الكبرى والمناطق الصناعية — العبور، العاشر من رمضان، "
+        "6 أكتوبر، جسر السويس، السلام، طريق الإسماعيلية الصحراوي.",
         align=Align.R,
+    )
+
+    pdf.set_xy(14, 232)
+    pdf.set_font("Noto", "", 8)
+    pdf.set_text_color(*MUTED)
+    pdf.multi_cell(
+        182,
+        4.5,
+        "Website: https://sayedhany.github.io/rashed-electrical/  ·  "
+        "Quote: /ar/quote/ or /en/quote/",
     )
 
     pdf.page_footer(
         "© SH Electrical & Control Systems · All rights reserved",
-        "5 / 5",
+        f"{TOTAL_PAGES} / {TOTAL_PAGES}",
     )
 
 
