@@ -1,4 +1,5 @@
 import { IconDownload } from "@/components/icons";
+import { PhotoPending } from "@/components/photo-pending";
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,14 +65,23 @@ export function Products({
                   className={`product-card group flex h-full flex-col ${edge}`}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                    <Image
-                      src={assetPath(product.image)}
-                      alt={copy.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/55 to-transparent" />
+                    {product.image ? (
+                      <>
+                        <Image
+                          src={assetPath(product.image)}
+                          alt={copy.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-navy/55 to-transparent" />
+                      </>
+                    ) : (
+                      <PhotoPending
+                        panelId={product.panelId}
+                        label={t.pages.photoPending}
+                      />
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-lg font-semibold text-navy">

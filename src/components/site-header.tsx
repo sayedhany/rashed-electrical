@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileNav } from "@/components/mobile-nav";
 import { contact, whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -20,12 +21,12 @@ export function SiteHeader({
         </Link>
 
         <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <a
-            href="#about"
+          <Link
+            href={`/${locale}/about/`}
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white lg:inline"
           >
             {t.nav.about}
-          </a>
+          </Link>
           <a
             href="#solutions"
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
@@ -34,13 +35,13 @@ export function SiteHeader({
           </a>
           <Link
             href={`/${locale}/products/`}
-            className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
           >
             {t.nav.products}
           </Link>
           <Link
             href={`/${locale}/workshop/`}
-            className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white lg:inline"
           >
             {t.nav.workshop}
           </Link>
@@ -70,6 +71,7 @@ export function SiteHeader({
           >
             {contact.phoneDisplay}
           </a>
+          <MobileNav locale={locale} t={t} />
         </nav>
       </div>
     </header>

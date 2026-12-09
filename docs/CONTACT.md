@@ -23,7 +23,7 @@ Do **not** invent missing fields. Refine address street line when a fuller works
 
 | Method | Config |
 |--------|--------|
-| Webhook / Formspree / custom API | `TODO:` env only |
+| Formspree | `NEXT_PUBLIC_FORMSPREE_ID` — set as a GitHub repo variable (Settings → Secrets and variables → Actions → Variables). Empty = form opens WhatsApp prefilled. |
 | Email fallback | `sayedhany975@gmail.com` |
 
 ## Social (optional v1)

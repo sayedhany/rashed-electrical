@@ -29,8 +29,8 @@ export type ServiceDef = {
   slug: ServiceSlug;
   /** Matches quote-form / solutions item id */
   panelId: string;
-  /** Hero / card cover */
-  image: string;
+  /** Hero / card cover — null until a real photo of this panel type exists */
+  image: string | null;
   /** In-page gallery (product photos inside the solution page) */
   gallery: readonly string[];
   en: ServiceCopy;
@@ -314,8 +314,8 @@ export const services: ServiceDef[] = [
   {
     slug: "bms",
     panelId: "bms",
-    image: "/products/plc.jpg",
-    gallery: ["/products/plc.jpg", "/workshop/plc-panel.jpg"],
+    image: "/products/bms.jpg",
+    gallery: ["/products/bms.jpg"],
     en: {
       title: "BMS panels",
       headline: "Building management cabinets for HVAC and automation",
@@ -366,13 +366,8 @@ export const services: ServiceDef[] = [
   {
     slug: "fire",
     panelId: "fire",
-    image: "/products/ats.jpg",
-    gallery: [
-      "/workshop/ats-panel.jpg",
-      "/products/ats.jpg",
-      "/products/dol.jpg",
-      "/workshop/star-delta.jpg",
-    ],
+    image: "/products/firefighting.jpg",
+    gallery: ["/products/firefighting.jpg", "/products/fire-alarm.jpg", "/products/fire-alarm-2.jpg"],
     en: {
       title: "Fire alarm & firefighting panels",
       headline: "Fire interface cabinets and firefighting pump panels",
@@ -425,8 +420,8 @@ export const services: ServiceDef[] = [
   {
     slug: "pfc",
     panelId: "pfc",
-    image: "/products/dol.jpg",
-    gallery: ["/workshop/switchgear.jpg", "/products/wiring.jpg"],
+    image: "/products/pfc.jpg",
+    gallery: ["/products/pfc.jpg", "/products/pfc-cabinet.jpg", "/products/pfc-regulator.jpg"],
     en: {
       title: "Power factor correction",
       headline: "Capacitor bank panels to cut utility penalties",

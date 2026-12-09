@@ -34,6 +34,7 @@ Homepage / landing structure, section order, hero composition, or section scaffo
 
 | Route | Sections |
 |-------|----------|
+| `/about/` | About SH + focus areas + deliverables |
 | `/products/` | Common products + indicative EGP ranges |
 | `/industries/` | Industries grid |
 | `/process/` | Brief → handover |

@@ -100,7 +100,8 @@ PRODUCTS = [
         "price": "18,000 – 75,000 EGP",
     },
     {
-        "image": "products/plc.jpg",
+        "image": "products/bms.jpg",
+        "credit": "Reference photo · iSys.PL · Wikimedia Commons",
         "en": "BMS panel",
         "ar": "لوحة BMS",
         "spec_en": "Building management · HVAC & metering I/O",
@@ -108,7 +109,8 @@ PRODUCTS = [
         "price": "40,000 – 130,000 EGP",
     },
     {
-        "image": "workshop/ats-panel.jpg",
+        "image": "products/fire-alarm-2.jpg",
+        "credit": "Reference photo · Connor C. · CC0 · Wikimedia Commons",
         "en": "Fire alarm interface panel",
         "ar": "لوحة إنذار حريق",
         "spec_en": "Fire alarm interface · contractor packages",
@@ -116,7 +118,8 @@ PRODUCTS = [
         "price": "25,000 – 90,000 EGP",
     },
     {
-        "image": "products/dol.jpg",
+        "image": "products/firefighting.jpg",
+        "credit": "Reference photo · Kgbo · CC BY-SA 4.0 · Commons",
         "en": "Firefighting pump / zone panel",
         "ar": "لوحة طلمبات / مناطق مكافحة حريق",
         "spec_en": "Fire pumps & zones · contractor packages",
@@ -124,7 +127,8 @@ PRODUCTS = [
         "price": "30,000 – 110,000 EGP",
     },
     {
-        "image": "workshop/switchgear.jpg",
+        "image": "products/pfc.jpg",
+        "credit": "Reference photo · Diegopd · Public domain · Wikimedia Commons",
         "en": "Power factor correction panel",
         "ar": "لوحة تحسين معامل القدرة",
         "spec_en": "Capacitor bank · utility PF duty",
@@ -196,16 +200,26 @@ def ensure_fonts() -> None:
         urllib.request.urlretrieve(url, dest)
 
 
-def fitted_image(rel: str, max_side: int = 900) -> str:
-    """Return a JPEG path resized for print weight. `rel` is under public/."""
+def fitted_image(rel: str, max_side: int = 900, aspect: float | None = None) -> str:
+    """Return a JPEG path resized for print weight. `rel` is under public/.
+    With `aspect` (w/h), the image is center-cropped so it is not stretched."""
     CACHE.mkdir(parents=True, exist_ok=True)
     src = PUBLIC / rel
     safe = rel.replace("/", "-")
-    dest = CACHE / f"{max_side}-{safe}"
+    tag = f"-a{aspect:.3f}" if aspect else ""
+    dest = CACHE / f"{max_side}{tag}-{safe}"
     if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
         return str(dest)
     with Image.open(src) as im:
         im = im.convert("RGB")
+        if aspect:
+            w, h = im.size
+            if w / h > aspect:
+                nw = round(h * aspect)
+                im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+            else:
+                nh = round(w / aspect)
+                im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
         im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, format="JPEG", quality=82, optimize=True)
@@ -455,16 +469,34 @@ def draw_product_card(
     pdf.rect(x, y, w, h, style="D")
 
     img_w = 58
-    img_path = PUBLIC / product["image"]
-    if img_path.exists():
+    if product["image"] and (PUBLIC / product["image"]).exists():
         pdf.image(
-            fitted_image(product["image"]),
+            fitted_image(product["image"], aspect=img_w / h),
             x=x,
             y=y,
             w=img_w,
             h=h,
             keep_aspect_ratio=False,
         )
+        if product.get("credit"):
+            pdf.set_fill_color(*NAVY)
+            pdf.rect(x, y + h - 4, img_w, 4, style="F")
+            pdf.set_text_color(255, 255, 255)
+            pdf.set_font("Noto", "", 5)
+            pdf.set_xy(x + 1, y + h - 4)
+            pdf.cell(img_w - 2, 4, product["credit"])
+    else:
+        pdf.set_fill_color(*NAVY)
+        pdf.rect(x, y, img_w, h, style="F")
+        pdf.set_fill_color(*ORANGE)
+        pdf.rect(x + img_w / 2 - 6, y + h / 2 - 12, 12, 2, style="F")
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_font("Noto", "", 7)
+        pdf.set_xy(x + 3, y + h / 2 - 6)
+        pdf.multi_cell(img_w - 6, 3.6, "Photos of recent builds on request", align=Align.C)
+        pdf.set_font("NotoAr", "", 7)
+        pdf.set_x(x + 3)
+        pdf.multi_cell(img_w - 6, 4, "صور أعمال حديثة عند الطلب", align=Align.C)
 
     tx = x + img_w + 4
     tw = w - img_w - 8

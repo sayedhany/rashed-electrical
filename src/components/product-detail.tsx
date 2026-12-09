@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PhotoCreditBadge } from "@/components/photo-credit";
+import { PhotoPending } from "@/components/photo-pending";
 import { whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -32,7 +34,12 @@ export function ProductDetail({
   const related = commonProducts
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
-  const gallery = product.gallery.length > 0 ? product.gallery : [product.image];
+  const gallery =
+    product.gallery.length > 0
+      ? product.gallery
+      : product.image
+        ? [product.image]
+        : [];
 
   const waPrefill =
     locale === "ar"
@@ -42,15 +49,19 @@ export function ProductDetail({
   return (
     <article>
       <section className="relative isolate overflow-hidden bg-navy text-white">
-        <Image
-          src={assetPath(product.image)}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="animate-hero-zoom object-cover object-center opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
+        {product.image ? (
+          <>
+            <Image
+              src={assetPath(product.image)}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="animate-hero-zoom object-cover object-center opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
+          </>
+        ) : null}
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
             {t.pages.productEyebrow}
@@ -136,8 +147,32 @@ export function ProductDetail({
             {t.pages.productGalleryLabel}
           </h2>
           <p className="mt-2 max-w-2xl text-muted">
-            {t.pages.productGallerySupport}
+            {gallery.length > 0
+              ? t.pages.productGallerySupport
+              : t.pages.photoPendingNote}
           </p>
+          {gallery.length === 0 ? (
+            <div className="mt-8 grid max-w-3xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div className="aspect-[16/10] overflow-hidden">
+                <PhotoPending
+                  panelId={product.panelId}
+                  label={t.pages.photoPending}
+                />
+              </div>
+              <a
+                href={whatsappUrl(
+                  locale === "ar"
+                    ? `مرحبًا — ممكن صور أعمال حديثة لـ ${copy.title}؟`
+                    : `Hello — can you share photos of recent ${copy.title} builds?`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                {t.pages.photoPendingCta}
+              </a>
+            </div>
+          ) : null}
           <div
             className={`mt-8 grid gap-3 ${
               gallery.length === 1
@@ -167,6 +202,7 @@ export function ProductDetail({
                   }
                   className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                 />
+                <PhotoCreditBadge src={src} label={t.pages.photoReference} />
               </div>
             ))}
           </div>
@@ -188,13 +224,17 @@ export function ProductDetail({
                   className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
                 >
                   <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-navy">
-                    <Image
-                      src={assetPath(item.image)}
-                      alt={relatedCopy.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 25vw"
-                      className="object-cover"
-                    />
+                    {item.image ? (
+                      <Image
+                        src={assetPath(item.image)}
+                        alt={relatedCopy.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 25vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <PhotoPending panelId={item.panelId} />
+                    )}
                   </div>
                   <h3 className="font-display text-base font-semibold text-navy">
                     {relatedCopy.title}

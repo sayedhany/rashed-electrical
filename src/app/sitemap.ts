@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 
 const staticPaths = [
   "",
+  "about",
   "solutions",
   "products",
   "industries",

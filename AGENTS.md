@@ -43,7 +43,7 @@ Whenever the user (or another agent — including workflows aimed at **ChatGPT**
 7. FAQ
 8. Quick-quote / contact form
 
-Secondary routes: `/products/`, `/industries/`, `/process/`, `/coverage/`, `/workshop/`, `/solutions/`, `/quote/`.
+Secondary routes: `/about/`, `/products/`, `/industries/`, `/process/`, `/coverage/`, `/workshop/`, `/solutions/`, `/quote/`.
 
 ## Design constraints
 

@@ -14,6 +14,7 @@ export function SiteFooter({
 }) {
   const base = `/${locale}`;
   const explore = [
+    { href: `${base}/about/`, label: t.nav.about },
     { href: `${base}/solutions/`, label: t.nav.solutions },
     { href: `${base}/products/`, label: t.nav.products },
     { href: `${base}/industries/`, label: t.nav.industries },

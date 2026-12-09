@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { contact, whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -12,8 +18,21 @@ type Props = {
   compact?: boolean;
 };
 
+const noopSubscribe = () => () => {};
+const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+
 export function QuoteForm({ locale, t, compact = false }: Props) {
-  const [panelType, setPanelType] = useState<string>(t.solutions.items[0].id);
+  const panelFromUrl = useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get("panel"),
+    () => null,
+  );
+  const [pickedPanel, setPanelType] = useState<string | null>(null);
+  const isPanelId = (id: string | null): id is string =>
+    !!id && t.solutions.items.some((i) => i.id === id);
+  const panelType =
+    pickedPanel ??
+    (isPanelId(panelFromUrl) ? panelFromUrl : t.solutions.items[0].id);
   const [power, setPower] = useState("");
   const [unit, setUnit] = useState<"hp" | "kw">("kw");
   const [tier, setTier] = useState<"tier1" | "tier2">("tier2");
@@ -21,15 +40,11 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [notes, setNotes] = useState("");
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "whatsapp" | "error"
+  >("idle");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const fromQuery = params.get("panel");
-    if (fromQuery && t.solutions.items.some((i) => i.id === fromQuery)) {
-      setPanelType(fromQuery);
-    }
-
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const cell = target?.closest?.("[data-panel]") as HTMLElement | null;
@@ -69,12 +84,40 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     unit,
   ]);
 
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    // No webhook yet — hand off to WhatsApp as primary channel
-    window.open(whatsappUrl(summary), "_blank", "noopener,noreferrer");
-    setDone(true);
+    if (!name.trim() || !phone.trim() || status === "sending") return;
+
+    if (formspreeId) {
+      setStatus("sending");
+      try {
+        const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({
+            panelType: panelLabel,
+            power: power ? `${power} ${unit.toUpperCase()}` : "",
+            tier: tier === "tier1" ? t.quote.tier1 : t.quote.tier2,
+            name,
+            phone,
+            location,
+            notes,
+            locale,
+            page: window.location.href,
+            _subject: `Quote request — ${panelLabel} — ${name}`,
+          }),
+        });
+        setStatus(res.ok ? "sent" : "error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
+    const url = whatsappUrl(summary);
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (!win) window.location.href = url;
+    setStatus("whatsapp");
   }
 
   return (
@@ -218,8 +261,12 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="submit" className="btn btn-primary">
-              {t.quote.submit}
+            <button
+              type="submit"
+              className="btn btn-primary disabled:opacity-60"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? t.quote.sending : t.quote.submit}
             </button>
             <a
               href={whatsappUrl(summary)}
@@ -231,9 +278,18 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             </a>
           </div>
 
-          {done ? (
-            <p className="mt-4 text-sm font-medium text-navy" role="status">
-              {t.quote.success}
+          {status === "sent" || status === "whatsapp" || status === "error" ? (
+            <p
+              className={`mt-4 text-sm font-medium ${
+                status === "error" ? "text-orange" : "text-navy"
+              }`}
+              role={status === "error" ? "alert" : "status"}
+            >
+              {status === "sent"
+                ? t.quote.success
+                : status === "whatsapp"
+                  ? t.quote.successWhatsapp
+                  : t.quote.error}
             </p>
           ) : null}
         </form>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PhotoCreditBadge } from "@/components/photo-credit";
 import { whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -27,15 +28,19 @@ export function ServiceDetail({
   return (
     <article>
       <section className="relative isolate overflow-hidden bg-navy text-white">
-        <Image
-          src={assetPath(service.image)}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="animate-hero-zoom object-cover object-center opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
+        {service.image ? (
+          <>
+            <Image
+              src={assetPath(service.image)}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="animate-hero-zoom object-cover object-center opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
+          </>
+        ) : null}
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
             {t.pages.serviceEyebrow}
@@ -133,6 +138,7 @@ export function ServiceDetail({
                     }
                     className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                   />
+                  <PhotoCreditBadge src={src} label={t.pages.photoReference} />
                 </div>
               ))}
             </div>

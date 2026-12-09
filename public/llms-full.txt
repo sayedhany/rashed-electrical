@@ -68,6 +68,7 @@ Authoritative, engineering-driven, practical B2B. Not hypey consumer-startup. Bi
 | Home | /ar/ | /en/ |
 | Quote | /ar/quote/ | /en/quote/ |
 | Products + indicative EGP ranges | /ar/products/ | /en/products/ |
+| About us | /ar/about/ | /en/about/ |
 | Solutions index | /ar/solutions/ | /en/solutions/ |
 | Industries | /ar/industries/ | /en/industries/ |
 | Process | /ar/process/ | /en/process/ |

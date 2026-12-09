@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { MobileNav } from "@/components/mobile-nav";
 import { contact, whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -26,6 +27,12 @@ export function PageHeader({
 
         <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <Link
+            href={`${base}/about/`}
+            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+          >
+            {t.nav.about}
+          </Link>
+          <Link
             href={`${base}/solutions/`}
             className="hidden text-sm text-white/85 hover:text-white md:inline"
           >
@@ -33,13 +40,13 @@ export function PageHeader({
           </Link>
           <Link
             href={`${base}/products/`}
-            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+            className="hidden text-sm text-white/85 hover:text-white md:inline"
           >
             {t.nav.products}
           </Link>
           <Link
             href={`${base}/workshop/`}
-            className="hidden text-sm text-white/85 hover:text-white xl:inline"
+            className="hidden text-sm text-white/85 hover:text-white lg:inline"
           >
             {t.nav.workshop}
           </Link>
@@ -68,11 +75,12 @@ export function PageHeader({
           </a>
           <a
             href={`tel:${contact.phoneTel}`}
-            className="hidden text-xs tracking-wide text-white/80 xl:inline"
+            className="hidden text-xs tracking-wide text-white/80 lg:inline"
             dir="ltr"
           >
             {contact.phoneDisplay}
           </a>
+          <MobileNav locale={locale} t={t} />
         </nav>
       </div>
     </header>

@@ -20,6 +20,7 @@ Source of truth for section purpose and approved messaging angles. Copy drafts l
 
 | Route | Content |
 |-------|---------|
+| `/about/` | About SH — who we are, focus areas, deliverables |
 | `/products/` | Common products catalog + indicative EGP ranges |
 | `/industries/` | Who we build for |
 | `/process/` | Brief → design → assembly → test → handover |

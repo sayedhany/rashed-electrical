@@ -49,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="ar"
       dir="rtl"
       className={`${outfit.variable} ${cairo.variable} h-full`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="min-h-full bg-white text-navy antialiased">{children}</body>

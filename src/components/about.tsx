@@ -1,10 +1,19 @@
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
 
-export function About({ locale, t }: { locale: Locale; t: Messages }) {
+export function About({
+  locale,
+  t,
+  showMoreLink = true,
+}: {
+  locale: Locale;
+  t: Messages;
+  showMoreLink?: boolean;
+}) {
   return (
     <section id="about" className="bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-14">
@@ -19,6 +28,15 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
           <p className="mt-4 text-base leading-relaxed text-muted">
             {t.about.body2}
           </p>
+
+          {showMoreLink ? (
+            <Link
+              href={`/${locale}/about/`}
+              className="mt-5 inline-flex text-sm font-semibold text-orange hover:underline"
+            >
+              {t.about.moreCta}
+            </Link>
+          ) : null}
 
           <Reveal delay={80} className="reveal-scale">
             <div className="mt-8 border border-[color:var(--color-line)] bg-slate p-6 sm:p-8">

@@ -5,7 +5,8 @@ const en = {
   brandShort: "SH",
   tagline: "Electrical Panels · Control · ATS · BMS · Fire",
   nav: {
-    about: "About",
+    home: "Home",
+    about: "About us",
     solutions: "Solutions",
     products: "Products",
     process: "Process",
@@ -14,6 +15,8 @@ const en = {
     workshop: "Workshop",
     quote: "Quote",
     whatsapp: "WhatsApp",
+    menu: "Menu",
+    close: "Close",
   },
   hero: {
     headline:
@@ -24,11 +27,11 @@ const en = {
     whatsapp: "WhatsApp",
   },
   about: {
-    eyebrow: "Workshop practice",
-    title: "Panel building with clear drawings and accountable wiring",
-    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions electrical and control panels — distribution, automation, BMS, and fire — for contractors and plant operators across Greater Cairo and nearby industrial zones — El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, and Ismailia Desert Road.",
+    eyebrow: "About SH",
+    title: "An electrical panel shop for contractors who need clear drawings and maintainable wiring",
+    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions electrical and control panels — distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, and fire packages — for contractors and plant operators across Greater Cairo.",
     body2:
-      "We quote Economic and Premium component tiers so you can match site duty and budget without guessing what is inside the enclosure.",
+      "We work from Gesr El Suez with delivery into El Obour, 10th of Ramadan, 6th of October, El Salam, and Ismailia Desert Road. Every quote can show Economic and Premium tiers so you match site duty and budget before the enclosure is built.",
     deliverablesLabel: "What ships with every panel",
     deliverables: [
       "As-built CAD schematic in the door pocket",
@@ -36,6 +39,29 @@ const en = {
       "Insulated ferrules / lugs on terminations",
       "Pre-delivery insulation & continuity checks",
       "1-year assembly warranty",
+    ],
+    moreCta: "About us",
+    whoTitle: "Who we are",
+    whoBody:
+      "SH is a panel-building workshop led by El-Sayed Hany. We focus on accountable shop practice — ducted wiring, genuine component lines by tier, and documentation that stays with the panel on site — not a showroom of empty promises.",
+    focusTitle: "What we focus on",
+    focus: [
+      {
+        title: "Full panel scope",
+        body: "Distribution (MDB/SDB/DB), motor control, ATS, VFD, PLC/HMI, BMS, fire, and PFC — one shop standard across the board.",
+      },
+      {
+        title: "Dual-tier quoting",
+        body: "Economic (Tier 2) and Premium (Tier 1) options for the same duty so contractors can compare before locking the order.",
+      },
+      {
+        title: "Workshop discipline",
+        body: "Markers, ferrules, color-coding, and as-built drawings so maintenance teams can work the panel without guessing.",
+      },
+      {
+        title: "Site-ready handover",
+        body: "Shop testing before delivery, with commissioning support when it is part of the agreed scope.",
+      },
     ],
   },
   why: {
@@ -361,6 +387,11 @@ const en = {
     whatsapp: "Send via WhatsApp",
     success:
       "Received. We’ll follow up with Economic and Premium options.",
+    successWhatsapp:
+      "WhatsApp opened with your request — press Send in WhatsApp so we receive it.",
+    sending: "Sending…",
+    error:
+      "Couldn’t send the form. Please use the WhatsApp button — your details are already filled in.",
     required: "Required",
   },
   pages: {
@@ -372,6 +403,11 @@ const en = {
     productGalleryLabel: "Product photos",
     productGallerySupport:
       "Photos for this product only — not shared workshop fillers.",
+    photoReference: "Reference photo",
+    photoPending: "Photos of recent builds on request",
+    photoPendingNote:
+      "We only show real photos of each panel type. Ask on WhatsApp for photos of recent builds of this panel.",
+    photoPendingCta: "Ask for photos on WhatsApp",
     quoteThis: "Quote this panel type",
     relatedTitle: "Related solutions",
     relatedProductsTitle: "Related products",
@@ -382,7 +418,7 @@ const en = {
     productsMetaTitle:
       "Electrical Panel Catalog | Prices — SH Electrical Cairo",
     productsMetaDescription:
-      "Common DOL, Star/Delta, soft starter, VFD, ATS, and PLC panels with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
+      "Distribution boards, DOL, Star/Delta, soft starter, VFD, ATS, PLC, BMS, fire, and PFC panels with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
     quotePageTitle: "Request a dual-tier quote",
     quotePageSupport:
       "Share panel type and load or motor notes — we return Economic and Premium options.",
@@ -420,6 +456,12 @@ const en = {
     workshopMetaTitle: "Workshop & Quality | SH Electrical Cairo",
     workshopMetaDescription:
       "Neat wiring, genuine components, as-built drawings, and workshop gallery. Dual-tier quotes via WhatsApp.",
+    aboutTitle: "About SH Electrical & Control Systems",
+    aboutSupport:
+      "Panel building for Greater Cairo contractors — distribution, control, BMS, and fire — with dual-tier quotes and shop documentation.",
+    aboutMetaTitle: "About Us | SH Electrical & Control Systems Cairo",
+    aboutMetaDescription:
+      "Meet SH Electrical — panel builders for distribution, ATS, VFD, PLC, BMS, and fire across Greater Cairo. Dual-tier quotes and as-built drawings.",
   },
   footer: {
     area: "Serving Greater Cairo & industrial zones",
@@ -448,7 +490,7 @@ const en = {
       },
       {
         title: "Sharing",
-        body: "We do not sell your contact details. We may share information with WhatsApp/Meta when you open a WhatsApp chat, with email providers when you email us, and with advertising platforms when pixels are active. Component brands listed on the site are not recipients of your form data unless you ask us to involve them.",
+        body: "We do not sell your contact details. We may share information with WhatsApp/Meta when you open a WhatsApp chat, with our form-delivery provider (Formspree) when you submit the quote form, with email providers when you email us, and with advertising platforms when pixels are active. Component brands listed on the site are not recipients of your form data unless you ask us to involve them.",
       },
       {
         title: "Retention",
@@ -473,6 +515,7 @@ const ar = {
   brandShort: "SH",
   tagline: "اللوحات الكهربائية · التحكم · ATS · BMS · الفاير",
   nav: {
+    home: "الرئيسية",
     about: "من نحن",
     solutions: "الحلول",
     products: "المنتجات",
@@ -482,6 +525,8 @@ const ar = {
     workshop: "الورشة",
     quote: "مقايسة",
     whatsapp: "واتساب",
+    menu: "القائمة",
+    close: "إغلاق",
   },
   hero: {
     headline:
@@ -492,11 +537,11 @@ const ar = {
     whatsapp: "واتساب",
   },
   about: {
-    eyebrow: "ممارسة الورشة",
-    title: "بناء لوحات بمخططات واضحة وأسلاك قابلة للمساءلة",
-    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل اللوحات الكهربائية ولوحات التحكم — توزيع وأتمتة وBMS وفاير — للمقاولين ومشغّلي المصانع في القاهرة الكبرى والمناطق الصناعية القريبة — العبور والعاشر من رمضان و6 أكتوبر وجسر السويس والسلام وطريق الإسماعيلية الصحراوي.",
+    eyebrow: "عن SH",
+    title: "ورشة لوحات كهربائية للمقاولين اللي محتاجين مخططات واضحة وأسلاك قابلة للصيانة",
+    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل اللوحات الكهربائية ولوحات التحكم — توزيع وكنترول محركات وATS وVFD وPLC وكابينات BMS وحزم فاير — للمقاولين ومشغّلي المصانع في القاهرة الكبرى.",
     body2:
-      "نقدّم مقايسة اقتصادية وممتازة حتى تختار ما يناسب واجب الموقع والميزانية دون تخمين محتوى الكابينة.",
+      "نشتغل من جسر السويس مع تسليم للعبور والعاشر من رمضان و6 أكتوبر والسلام وطريق الإسماعيلية الصحراوي. كل مقايسة تقدر تعرض خيار اقتصادي وممتاز عشان تطابق واجب الموقع والميزانية قبل بناء الكابينة.",
     deliverablesLabel: "ما يُسلَّم مع كل لوحة",
     deliverables: [
       "مخطط CAD كما بُني في جيب الباب",
@@ -504,6 +549,29 @@ const ar = {
       "فيرولات / عراوي معزولة على النهايات",
       "فحوص عزل واستمرارية قبل التسليم",
       "ضمان تجميع لمدة سنة",
+    ],
+    moreCta: "من نحن",
+    whoTitle: "من نحن",
+    whoBody:
+      "SH ورشة بناء لوحات يقودها السيد هاني. تركيزنا على ممارسة ورشة قابلة للمساءلة — أسلاك في مجاري وخطوط مكونات أصلية حسب الفئة وتوثيق يظل مع اللوحة في الموقع — مش وعود عرض بدون تنفيذ.",
+    focusTitle: "على إيه بنركّز",
+    focus: [
+      {
+        title: "نطاق لوحات كامل",
+        body: "توزيع (MDB/SDB/DB) وكنترول محركات وATS وVFD وPLC/HMI وBMS وفاير وPFC — نفس معيار الورشة لكل الأنواع.",
+      },
+      {
+        title: "مقايسة بفئتين",
+        body: "خيار اقتصادي (الفئة الثانية) وممتاز (الفئة الأولى) لنفس الواجب عشان المقاول يقارن قبل تثبيت الطلب.",
+      },
+      {
+        title: "انضباط الورشة",
+        body: "علامات وفيرولات وترميز ألوان ومخططات as-built عشان فريق الصيانة يشتغل على اللوحة من غير تخمين.",
+      },
+      {
+        title: "تسليم جاهز للموقع",
+        body: "اختبار في الورشة قبل التسليم، مع دعم تشغيل لما يكون ضمن الاتفاق.",
+      },
     ],
   },
   why: {
@@ -827,6 +895,11 @@ const ar = {
     submit: "اطلب مقايسة الآن",
     whatsapp: "إرسال عبر واتساب",
     success: "تم الاستلام. سنتابع معك بخياري الفئتين.",
+    successWhatsapp:
+      "اتفتح واتساب ببيانات طلبك — اضغط «إرسال» في واتساب عشان يوصلنا.",
+    sending: "جارٍ الإرسال…",
+    error:
+      "تعذّر إرسال النموذج. استخدم زر واتساب — بياناتك متعبّية جاهزة.",
     required: "مطلوب",
   },
   pages: {
@@ -838,6 +911,11 @@ const ar = {
     productGalleryLabel: "صور المنتج",
     productGallerySupport:
       "صور خاصة بهذا المنتج فقط — مش صور ورشة عامة مشتركة.",
+    photoReference: "صورة مرجعية",
+    photoPending: "صور أعمال حديثة عند الطلب",
+    photoPendingNote:
+      "بنعرض صور حقيقية لكل نوع لوحة بس. اطلب على واتساب صور أعمال حديثة من النوع ده.",
+    photoPendingCta: "اطلب الصور على واتساب",
     quoteThis: "اطلب مقايسة لهذا النوع",
     relatedTitle: "حلول ذات صلة",
     relatedProductsTitle: "منتجات ذات صلة",
@@ -847,7 +925,7 @@ const ar = {
       "نطاقات سعر استرشادية بالجنيه — افتح المنتج لصوره الخاصة ثم اطلب مقايسة بفئتين.",
     productsMetaTitle: "كتالوج اللوحات الكهربائية | أسعار — SH القاهرة",
     productsMetaDescription:
-      "لوحات DOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
+      "لوحات توزيع وDOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC وBMS وفاير وPFC بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
     quotePageTitle: "اطلب مقايسة بالفئتين",
     quotePageSupport:
       "شارك نوع اللوحة وملاحظات الحمل أو المحرك — نرجع خياراً اقتصادياً وممتازاً.",
@@ -884,6 +962,12 @@ const ar = {
     workshopMetaTitle: "الورشة والجودة | SH القاهرة",
     workshopMetaDescription:
       "أسلاك مرتبة ومكونات أصلية ومخططات as-built ومعرض الورشة. مقايسة بفئتين عبر واتساب.",
+    aboutTitle: "عن SH للأنظمة الكهربائية والتحكم",
+    aboutSupport:
+      "بناء لوحات لمقاولي القاهرة الكبرى — توزيع وكنترول وBMS وفاير — بمقايسة بفئتين وتوثيق ورشة.",
+    aboutMetaTitle: "من نحن | SH للأنظمة الكهربائية والتحكم القاهرة",
+    aboutMetaDescription:
+      "تعرّف على SH — بناء لوحات توزيع وATS وVFD وPLC وBMS وفاير في القاهرة الكبرى. مقايسة بفئتين ومخططات as-built.",
   },
   footer: {
     area: "خدمة القاهرة الكبرى والمناطق الصناعية",
@@ -912,7 +996,7 @@ const ar = {
       },
       {
         title: "المشاركة",
-        body: "لا نبيع بيانات التواصل. قد تُشارك المعلومات مع واتساب/Meta عند فتح محادثة واتساب، ومع مزوّد البريد عند مراسلتنا، ومع منصات الإعلان عند تفعيل البكسل. ماركات المكونات المعروضة في الموقع لا تستلم بيانات نموذجك إلا إذا طلبت إشراكها.",
+        body: "لا نبيع بيانات التواصل. قد تُشارك المعلومات مع واتساب/Meta عند فتح محادثة واتساب، ومع مزوّد توصيل النماذج (Formspree) عند إرسال نموذج المقايسة، ومع مزوّد البريد عند مراسلتنا، ومع منصات الإعلان عند تفعيل البكسل. ماركات المكونات المعروضة في الموقع لا تستلم بيانات نموذجك إلا إذا طلبت إشراكها.",
       },
       {
         title: "الاحتفاظ",

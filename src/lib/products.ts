@@ -18,8 +18,8 @@ export type CommonProduct = {
   id: string;
   /** Maps to quote-form panel type */
   panelId: string;
-  /** Catalog card cover */
-  image: string;
+  /** Catalog card cover — null until a real photo of this panel type exists */
+  image: string | null;
   /** Detail-page gallery — product-specific assets only (no shared workshop fillers) */
   gallery: readonly string[];
   priceMin: number;
@@ -366,8 +366,8 @@ export const commonProducts: CommonProduct[] = [
   {
     id: "bms",
     panelId: "bms",
-    image: "/products/plc.jpg",
-    gallery: ["/products/plc.jpg", "/workshop/plc-panel.jpg"],
+    image: "/products/bms.jpg",
+    gallery: ["/products/bms.jpg"],
     priceMin: 40_000,
     priceMax: 130_000,
     currency: "EGP",
@@ -403,8 +403,8 @@ export const commonProducts: CommonProduct[] = [
   {
     id: "fire-alarm",
     panelId: "fire",
-    image: "/workshop/ats-panel.jpg",
-    gallery: ["/workshop/ats-panel.jpg", "/products/ats.jpg"],
+    image: "/products/fire-alarm.jpg",
+    gallery: ["/products/fire-alarm.jpg", "/products/fire-alarm-2.jpg"],
     priceMin: 25_000,
     priceMax: 90_000,
     currency: "EGP",
@@ -440,8 +440,8 @@ export const commonProducts: CommonProduct[] = [
   {
     id: "firefighting",
     panelId: "fire",
-    image: "/products/dol.jpg",
-    gallery: ["/products/dol.jpg", "/workshop/star-delta.jpg"],
+    image: "/products/firefighting.jpg",
+    gallery: ["/products/firefighting.jpg"],
     priceMin: 30_000,
     priceMax: 110_000,
     currency: "EGP",
@@ -477,8 +477,8 @@ export const commonProducts: CommonProduct[] = [
   {
     id: "pfc",
     panelId: "pfc",
-    image: "/workshop/switchgear.jpg",
-    gallery: ["/workshop/switchgear.jpg", "/products/wiring.jpg"],
+    image: "/products/pfc.jpg",
+    gallery: ["/products/pfc.jpg", "/products/pfc-cabinet.jpg", "/products/pfc-regulator.jpg"],
     priceMin: 22_000,
     priceMax: 80_000,
     currency: "EGP",
