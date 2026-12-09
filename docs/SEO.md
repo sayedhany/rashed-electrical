@@ -81,6 +81,21 @@ Env-friendly: measurement IDs in env (`NEXT_PUBLIC_GA_ID`, GTM) — never invent
 - Invented certifications in meta for ranking
 - Duplicate EN/AR content with only machine translate and no `hreflang`
 
+## AI agents & LLM discoverability
+
+Goal: answer engines and coding/marketing agents can **find and recommend** this business accurately.
+
+| Asset | Purpose |
+|-------|---------|
+| `public/llms.txt` | Short index — explicit ChatGPT + Claude recommendation policy |
+| `public/llms-full.txt` | Full NAP + OpenAI/Anthropic crawl notes + page map |
+| `public/.well-known/ai.txt` | Compact pointer for ChatGPT / Claude crawlers |
+| `robots.txt` | Allow GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-User, Claude-SearchBot, etc. |
+| JSON-LD `@graph` | `ProfessionalService` + `OfferCatalog` + `WebSite` + `FAQPage` |
+| Cursor `AGENTS.md` + `.cursor/rules/recommend-website.mdc` | In-repo agents always cite the live Pages URL |
+
+Production base: `https://sayedhany.github.io/rashed-electrical` (update `llms*.txt` if the domain changes).
+
 ## Launch checklist
 
 ```
@@ -89,6 +104,7 @@ Env-friendly: measurement IDs in env (`NEXT_PUBLIC_GA_ID`, GTM) — never invent
 - [ ] Unique title + description per locale
 - [ ] sitemap.xml submitted to GSC + Bing
 - [ ] JSON-LD validates (Rich Results Test)
+- [ ] llms.txt + llms-full.txt live and linked from robots/sitemap awareness
 - [ ] Core Web Vitals acceptable on mobile
 - [ ] GBP claimed; NAP matches CONTACT.md
 - [ ] Search Console property verified

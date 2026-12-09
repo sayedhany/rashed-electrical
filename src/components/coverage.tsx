@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/reveal";
 import type { Messages } from "@/lib/messages";
 
 export function Coverage({ t }: { t: Messages }) {
@@ -13,13 +14,15 @@ export function Coverage({ t }: { t: Messages }) {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 border border-[color:var(--color-line)] sm:grid-cols-3 lg:grid-cols-6">
-          {t.coverage.areas.map((area) => (
-            <li
+          {t.coverage.areas.map((area, index) => (
+            <Reveal
               key={area}
-              className="border-b border-e border-[color:var(--color-line)] p-4 text-sm font-medium text-navy last:border-e-0 sm:[&:nth-child(3n)]:border-e-0 lg:border-b-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(6n)]:border-e-0"
+              as="li"
+              delay={index * 50}
+              className="border-b border-e border-[color:var(--color-line)] p-4 text-sm font-medium text-navy transition hover:bg-slate lg:border-b-0"
             >
               {area}
-            </li>
+            </Reveal>
           ))}
         </ul>
 

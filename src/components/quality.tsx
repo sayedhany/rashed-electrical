@@ -1,4 +1,5 @@
 import { QualityIcon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -26,28 +27,33 @@ export function Quality({ locale, t }: { locale: Locale; t: Messages }) {
               }
               fill
               sizes="50vw"
-              className="object-cover"
+              className="object-cover transition duration-700 hover:scale-[1.04]"
             />
           </div>
         </div>
 
         <ol className="mt-12 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2">
           {t.quality.pillars.map((pillar, i) => (
-            <li
+            <Reveal
               key={pillar.title}
-              className="border-[color:var(--color-line)] p-6 sm:odd:border-e sm:[&:nth-child(-n+2)]:border-b"
+              as="li"
+              delay={i * 80}
+              className="group border-[color:var(--color-line)] p-6 sm:odd:border-e sm:[&:nth-child(-n+2)]:border-b"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="sheet-index">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <QualityIcon index={i} className="size-6 text-orange" />
+                <QualityIcon
+                  index={i}
+                  className="icon-react size-6 text-orange"
+                />
               </div>
               <h3 className="font-display mt-3 text-lg font-semibold text-navy">
                 {pillar.title}
               </h3>
               <p className="mt-2 text-sm text-muted">{pillar.body}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

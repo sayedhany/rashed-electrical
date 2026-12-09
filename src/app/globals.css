@@ -56,6 +56,8 @@ a {
 }
 
 .sheet-index {
+  position: relative;
+  display: inline-block;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -139,12 +141,17 @@ html[lang="ar"] .sheet-index {
   color: #0f233c;
   font: inherit;
   border-radius: 2px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .field:focus {
   outline: none;
   border-color: #0f233c;
   box-shadow: inset 0 0 0 1px #0f233c;
+  transform: translateY(-1px);
 }
 
 .field-label {
@@ -215,6 +222,91 @@ html[lang="ar"] .field-label {
   }
 }
 
+@keyframes icon-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.12) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes underline-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes shimmer-line {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes fade-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wa-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgb(37 211 102 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+  }
+}
+
+@keyframes orange-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(242 101 34 / 0);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgb(242 101 34 / 0.22);
+  }
+}
+
 .animate-rise {
   animation: rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -246,49 +338,192 @@ html[lang="ar"] .field-label {
   animation: pulse-soft 2.8s ease-in-out infinite;
 }
 
+.animate-fade-blur {
+  animation: fade-blur-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-count-pop {
+  animation: count-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  background: #f26522;
+  pointer-events: none;
+}
+
+html[lang="ar"] .scroll-progress {
+  transform-origin: right;
+}
+
+.sheet-index::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #f26522;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+html[lang="ar"] .sheet-index::after {
+  transform-origin: right;
+}
+
+.reveal.is-visible .sheet-index::after,
+.animate-rise .sheet-index::after {
+  animation: underline-draw 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(242 101 34 / 0.18) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-line 4.5s linear infinite;
+  pointer-events: none;
+}
+
+.icon-react {
+  transition: transform 220ms ease;
+}
+
+.group:hover .icon-react {
+  animation: icon-pop 420ms ease;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.wa-pulse {
+  animation:
+    slide-in-end 480ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    wa-ring 2.4s ease-out 1.2s infinite;
+  animation-delay: 700ms, 1.2s;
+}
+
+.product-card {
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(15 35 60 / 0.08);
+  z-index: 1;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+details[open] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel > * {
+  overflow: hidden;
+}
+
 /* Scroll reveals */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(28px);
   transition:
-    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 640ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
 }
 
 .reveal-left {
-  transform: translateX(-18px);
+  transform: translateX(-24px);
+  filter: blur(4px);
 }
 
 .reveal-right {
-  transform: translateX(18px);
+  transform: translateX(24px);
+  filter: blur(4px);
 }
 
 html[lang="ar"] .reveal-left {
-  transform: translateX(18px);
+  transform: translateX(24px);
 }
 
 html[lang="ar"] .reveal-right {
-  transform: translateX(-18px);
+  transform: translateX(-24px);
 }
 
 .reveal-left.is-visible,
 .reveal-right.is-visible {
   transform: translateX(0);
+  filter: blur(0);
 }
 
 .reveal-scale {
-  transform: translateY(12px) scale(0.97);
+  transform: translateY(16px) scale(0.94);
+  filter: blur(4px);
 }
 
 .reveal-scale.is-visible {
   transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.reveal-rotate {
+  transform: translateY(18px) rotate(-1.5deg);
+  filter: blur(4px);
+}
+
+.reveal-rotate.is-visible {
+  transform: translateY(0) rotate(0deg);
+  filter: blur(0);
 }
 
 .solution-cell {
@@ -367,23 +602,40 @@ html[lang="ar"] .nav-link-anim::after {
   .animate-hero-zoom,
   .animate-float-in,
   .animate-slide-in-end,
-  .animate-pulse-soft {
+  .animate-pulse-soft,
+  .animate-fade-blur,
+  .animate-count-pop,
+  .cta-shimmer::before,
+  .marquee-track,
+  .wa-pulse,
+  .group:hover .icon-react,
+  .reveal.is-visible .sheet-index::after {
     animation: none !important;
   }
 
   .reveal,
   .reveal-left,
   .reveal-right,
-  .reveal-scale {
+  .reveal-scale,
+  .reveal-rotate {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .scroll-progress,
+  .cta-shimmer::before {
+    display: none !important;
   }
 
   .btn:hover,
   .solution-cell:hover,
   .brand-logo-tile:hover,
-  .gallery-tile:hover {
+  .gallery-tile:hover,
+  .product-card:hover,
+  .field:focus {
     transform: none;
+    box-shadow: none;
   }
 }

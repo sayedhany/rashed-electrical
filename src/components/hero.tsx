@@ -39,7 +39,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
           {t.hero.support}
         </p>
         <div className="animate-rise animate-rise-delay-3 mt-8 flex flex-wrap gap-3">
-          <a href="#quote" className="btn btn-primary">
+          <a href="#quote" className="btn btn-primary animate-pulse-soft">
             {t.hero.cta}
           </a>
           <a

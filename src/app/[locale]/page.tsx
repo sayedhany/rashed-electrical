@@ -12,6 +12,7 @@ import { Products } from "@/components/products";
 import { Quality } from "@/components/quality";
 import { QuoteForm } from "@/components/quote-form";
 import { Reveal } from "@/components/reveal";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Solutions } from "@/components/solutions";
@@ -33,6 +34,7 @@ export default async function HomePage({
 
   return (
     <>
+      <ScrollProgress />
       <SiteHeader locale={locale} t={t} />
       <main>
         <Hero locale={locale} t={t} />

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/reveal";
 import type { Messages } from "@/lib/messages";
 
 export function Faq({ t }: { t: Messages }) {
@@ -13,26 +14,29 @@ export function Faq({ t }: { t: Messages }) {
         </div>
 
         <div className="mt-10 border border-[color:var(--color-line)] bg-white">
-          {t.faq.items.map((item) => (
-            <details
-              key={item.q}
-              className="group border-b border-[color:var(--color-line)] last:border-b-0"
-            >
-              <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-navy marker:content-none [&::-webkit-details-marker]:hidden sm:px-6">
-                <span className="flex items-start justify-between gap-4">
-                  {item.q}
-                  <span
-                    aria-hidden
-                    className="mt-0.5 text-orange transition group-open:rotate-45"
-                  >
-                    +
+          {t.faq.items.map((item, index) => (
+            <Reveal key={item.q} delay={index * 55}>
+              <details className="group border-b border-[color:var(--color-line)] last:border-b-0">
+                <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-navy marker:content-none [&::-webkit-details-marker]:hidden sm:px-6">
+                  <span className="flex items-start justify-between gap-4">
+                    {item.q}
+                    <span
+                      aria-hidden
+                      className="mt-0.5 text-orange transition duration-300 group-open:rotate-45"
+                    >
+                      +
+                    </span>
                   </span>
-                </span>
-              </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6">
-                {item.a}
-              </p>
-            </details>
+                </summary>
+                <div className="faq-panel">
+                  <div>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </Reveal>
           ))}
         </div>
       </div>

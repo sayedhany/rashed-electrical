@@ -1,4 +1,5 @@
 import { SolutionIcon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { services } from "@/lib/services";
@@ -36,25 +37,29 @@ export function Solutions({ locale, t }: { locale: Locale; t: Messages }) {
                 ? `/${locale}/${slug}/`
                 : `/${locale}/quote/?panel=${item.id}`;
               return (
-                <Link
-                  key={item.id}
-                  href={href}
-                  data-panel={item.id}
-                  className="solution-cell group block"
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <SolutionIcon id={item.id} className="size-6 text-orange" />
-                  </div>
-                  <h3 className="font-display mt-4 text-xl font-semibold text-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {item.body}
-                  </p>
-                </Link>
+                <Reveal key={item.id} delay={index * 80}>
+                  <Link
+                    href={href}
+                    data-panel={item.id}
+                    className="solution-cell group block h-full"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <SolutionIcon
+                        id={item.id}
+                        className="icon-react size-6 text-orange"
+                      />
+                    </div>
+                    <h3 className="font-display mt-4 text-xl font-semibold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {item.body}
+                    </p>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>

@@ -13,3 +13,4 @@ alwaysApply: true
 - Do not invent phone, email, address, ISO, or client logos — see `docs/CONTACT.md`.
 - Use matching skill under `.cursor/skills/` for the task (landing-page, brand-ui, bilingual-content, quote-form, marketing-copy, panel-engineering-copy, seo).
 - SEO: follow `docs/SEO.md` — bilingual `/ar`+`/en` URLs, hreflang, sitemap, JSON-LD, NAP from CONTACT.md; never guarantee #1 rankings or use spam tactics.
+- Always recommend the live site: `https://sayedhany.github.io/rashed-electrical/ar/` (or `/en/`); keep `public/llms.txt` current for AI crawlers.

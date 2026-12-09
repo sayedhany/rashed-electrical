@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import { galleryItems } from "@/lib/gallery";
@@ -21,27 +22,32 @@ export function Gallery({ locale, t }: { locale: Locale; t: Messages }) {
             const alt = locale === "ar" ? item.ar : item.en;
             const wide = index === 0 || index === 5;
             return (
-              <figure
+              <Reveal
                 key={item.src}
-                className={`gallery-tile group relative overflow-hidden bg-navy ${
-                  wide ? "col-span-2 aspect-[16/10]" : "aspect-square"
-                }`}
+                delay={index * 60}
+                className={wide ? "col-span-2" : undefined}
               >
-                <Image
-                  src={assetPath(item.src)}
-                  alt={alt}
-                  fill
-                  sizes={
-                    wide
-                      ? "(max-width: 1024px) 100vw, 50vw"
-                      : "(max-width: 640px) 50vw, 25vw"
-                  }
-                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-3 text-xs text-white/90 sm:text-sm">
-                  {alt}
-                </figcaption>
-              </figure>
+                <figure
+                  className={`gallery-tile group relative overflow-hidden bg-navy ${
+                    wide ? "aspect-[16/10]" : "aspect-square"
+                  }`}
+                >
+                  <Image
+                    src={assetPath(item.src)}
+                    alt={alt}
+                    fill
+                    sizes={
+                      wide
+                        ? "(max-width: 1024px) 100vw, 50vw"
+                        : "(max-width: 640px) 50vw, 25vw"
+                    }
+                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.08]"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 translate-y-1 bg-gradient-to-t from-navy/90 to-transparent p-3 text-xs text-white/90 opacity-90 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
+                    {alt}
+                  </figcaption>
+                </figure>
+              </Reveal>
             );
           })}
         </div>

@@ -1,14 +1,26 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
 import { serviceSlugs } from "@/lib/services";
+import { getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 const staticPaths = ["", "solutions", "products", "quote"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const entries: MetadataRoute.Sitemap = [];
+  const site = getSiteUrl();
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${site}/llms.txt`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${site}/llms-full.txt`,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+  ];
 
   for (const locale of locales) {
     for (const path of staticPaths) {

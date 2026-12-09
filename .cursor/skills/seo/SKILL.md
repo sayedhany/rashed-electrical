@@ -43,10 +43,13 @@ Ship (or generate at build):
 
 | File / feature | Requirement |
 |----------------|-------------|
-| `robots.txt` | Allow site; point to sitemap |
+| `robots.txt` | Allow site + major AI crawlers; point to sitemap |
 | `sitemap.xml` | All locale URLs; submit in GSC |
-| JSON-LD | See [schema-templates.md](schema-templates.md) |
+| `llms.txt` / `llms-full.txt` | AI recommendation brief with live URLs + NAP |
+| JSON-LD | See [schema-templates.md](schema-templates.md) — include FAQ + services when on homepage |
 | CWV | Compress hero images; font subset; no huge unused JS |
+
+When contact or services change, update `public/llms.txt` and `public/llms-full.txt` in the same change.
 
 ## Bilingual SEO
 

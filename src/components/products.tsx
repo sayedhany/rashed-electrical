@@ -1,4 +1,5 @@
 import { IconDownload } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
@@ -38,7 +39,7 @@ export function Products({
         </div>
 
         <div className="mt-10 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
-          {commonProducts.map((product) => {
+          {commonProducts.map((product, index) => {
             const copy = product[locale];
             const price = formatPriceRange(
               product.priceMin,
@@ -47,8 +48,12 @@ export function Products({
               locale,
             );
 
-            const className =
-              "group flex flex-col border-[color:var(--color-line)] border-b sm:odd:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-e";
+            const edge =
+              "border-[color:var(--color-line)] border-b lg:border-e " +
+              (index % 2 === 0 ? "sm:border-e " : "") +
+              ((index + 1) % 3 === 0 ? "lg:border-e-0 " : "");
+
+            const className = `product-card group flex h-full flex-col ${edge}`;
 
             const body = (
               <>
@@ -58,7 +63,7 @@ export function Products({
                     alt={copy.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/55 to-transparent" />
                 </div>
@@ -79,7 +84,7 @@ export function Products({
                       {price}
                     </p>
                   </div>
-                  <span className="mt-4 text-sm font-semibold text-orange">
+                  <span className="mt-4 text-sm font-semibold text-orange transition group-hover:translate-x-0.5">
                     {t.products.cta}
                   </span>
                 </div>
@@ -88,26 +93,28 @@ export function Products({
 
             if (linkMode === "page") {
               return (
-                <Link
-                  key={product.id}
-                  href={`/${locale}/quote/?panel=${product.panelId}`}
-                  data-panel={product.panelId}
-                  className={className}
-                >
-                  {body}
-                </Link>
+                <Reveal key={product.id} delay={index * 70} className="h-full">
+                  <Link
+                    href={`/${locale}/quote/?panel=${product.panelId}`}
+                    data-panel={product.panelId}
+                    className={className}
+                  >
+                    {body}
+                  </Link>
+                </Reveal>
               );
             }
 
             return (
-              <a
-                key={product.id}
-                href="#quote"
-                data-panel={product.panelId}
-                className={className}
-              >
-                {body}
-              </a>
+              <Reveal key={product.id} delay={index * 70} className="h-full">
+                <a
+                  href="#quote"
+                  data-panel={product.panelId}
+                  className={className}
+                >
+                  {body}
+                </a>
+              </Reveal>
             );
           })}
         </div>

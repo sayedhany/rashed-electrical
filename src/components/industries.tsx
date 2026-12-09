@@ -20,13 +20,16 @@ export function Industries({ t }: { t: Messages }) {
               key={item.title}
               as="article"
               delay={index * 60}
-              className="border-[color:var(--color-line)] p-6 sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 border-b lg:[&:nth-last-child(-n+3)]:border-b-0"
+              className="group border-[color:var(--color-line)] p-6 sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 border-b lg:[&:nth-last-child(-n+3)]:border-b-0"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <IndustryIcon index={index} className="size-6 text-orange" />
+                <IndustryIcon
+                  index={index}
+                  className="icon-react size-6 text-orange"
+                />
               </div>
               <h3 className="font-display mt-3 text-lg font-semibold text-navy">
                 {item.title}

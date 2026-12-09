@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   type CSSProperties,
+  type ElementType,
   type ReactNode,
 } from "react";
 
@@ -14,7 +15,7 @@ type Props = {
   delay?: number;
   /** once = animate only first time in view */
   once?: boolean;
-  as?: "div" | "section" | "li" | "article";
+  as?: ElementType;
 };
 
 export function Reveal({
@@ -47,7 +48,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
     );
 
     observer.observe(node);

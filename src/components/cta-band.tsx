@@ -6,10 +6,10 @@ export function CtaBand({ t }: { locale: Locale; t: Messages }) {
   return (
     <section
       id="get-quote"
-      className="border-y border-orange/30 bg-navy text-white"
+      className="cta-shimmer border-y border-orange/30 bg-navy text-white"
       aria-labelledby="cta-band-title"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-14">
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-14">
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
             {t.ctaBand.eyebrow}
@@ -25,7 +25,7 @@ export function CtaBand({ t }: { locale: Locale; t: Messages }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="#quote" className="btn btn-primary">
+          <a href="#quote" className="btn btn-primary animate-pulse-soft">
             {t.ctaBand.cta}
           </a>
           <a
