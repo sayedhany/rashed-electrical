@@ -19,7 +19,7 @@ export function PoweredBy({ t }: { t: Messages }) {
           {brandLogos.map((brand) => (
             <li
               key={brand.name}
-              className="flex flex-col items-center justify-center gap-3 border-b border-e border-[color:var(--color-line)] p-5 sm:[&:nth-child(3n)]:border-e-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(4n)]:border-e-0"
+              className="brand-logo-tile flex flex-col items-center justify-center gap-3 border-b border-e border-[color:var(--color-line)] p-5 sm:[&:nth-child(3n)]:border-e-0 lg:[&:nth-child(3n)]:border-e lg:[&:nth-child(4n)]:border-e-0"
             >
               <span className="relative flex h-14 w-full max-w-[9.5rem] items-center justify-center">
                 <Image

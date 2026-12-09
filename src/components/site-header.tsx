@@ -13,7 +13,7 @@ export function SiteHeader({
   t: Messages;
 }) {
   return (
-    <header className="absolute inset-x-0 top-0 z-20 border-b border-white/15 bg-navy/25 text-white backdrop-blur-[2px]">
+    <header className="animate-float-in absolute inset-x-0 top-0 z-20 border-b border-white/15 bg-navy/25 text-white backdrop-blur-[2px]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href={`/${locale}`} className="min-w-0">
           <BrandLogo locale={locale} variant="on-dark" />
@@ -22,31 +22,31 @@ export function SiteHeader({
         <nav className="flex items-center gap-2 sm:gap-3">
           <a
             href="#about"
-            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white lg:inline"
           >
             {t.nav.about}
           </a>
           <a
             href="#solutions"
-            className="hidden text-sm text-white/85 hover:text-white md:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
           >
             {t.nav.solutions}
           </a>
           <a
             href="#products"
-            className="hidden text-sm text-white/85 hover:text-white xl:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
           >
             {t.nav.products}
           </a>
           <a
             href="#process"
-            className="hidden text-sm text-white/85 hover:text-white xl:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white xl:inline"
           >
             {t.nav.process}
           </a>
           <a
             href="#quote"
-            className="hidden text-sm text-white/85 hover:text-white md:inline"
+            className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
           >
             {t.nav.quote}
           </a>

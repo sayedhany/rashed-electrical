@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/reveal";
 import type { Messages } from "@/lib/messages";
 
 export function Why({ t }: { t: Messages }) {
@@ -13,9 +14,11 @@ export function Why({ t }: { t: Messages }) {
         </div>
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.why.reasons.map((item) => (
-            <li
+          {t.why.reasons.map((item, index) => (
+            <Reveal
               key={item.title}
+              as="li"
+              delay={index * 70}
               className="border border-[color:var(--color-line)] bg-white p-5"
             >
               <h3 className="font-display text-base font-semibold text-navy">
@@ -24,7 +27,7 @@ export function Why({ t }: { t: Messages }) {
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {item.body}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ul>
 

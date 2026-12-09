@@ -1,4 +1,5 @@
 import { ProcessIcon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import type { Messages } from "@/lib/messages";
 
 export function Process({ t }: { t: Messages }) {
@@ -15,8 +16,10 @@ export function Process({ t }: { t: Messages }) {
 
         <ol className="mt-12 grid gap-0 border border-white/15 sm:grid-cols-2 lg:grid-cols-5">
           {t.process.steps.map((step, index) => (
-            <li
+            <Reveal
               key={step.title}
+              as="li"
+              delay={index * 80}
               className="border-white/15 p-5 sm:odd:border-e lg:border-e lg:[&:last-child]:border-e-0 border-b lg:border-b-0"
             >
               <div className="flex items-center justify-between gap-3">
@@ -29,7 +32,7 @@ export function Process({ t }: { t: Messages }) {
               <p className="mt-2 text-sm leading-relaxed text-white/65">
                 {step.body}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

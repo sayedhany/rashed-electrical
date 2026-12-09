@@ -11,6 +11,7 @@ import { Process } from "@/components/process";
 import { Products } from "@/components/products";
 import { Quality } from "@/components/quality";
 import { QuoteForm } from "@/components/quote-form";
+import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Solutions } from "@/components/solutions";
@@ -35,20 +36,48 @@ export default async function HomePage({
       <SiteHeader locale={locale} t={t} />
       <main>
         <Hero locale={locale} t={t} />
-        <About locale={locale} t={t} />
-        <Why t={t} />
-        <Solutions locale={locale} t={t} />
-        <Products locale={locale} t={t} />
-        <CtaBand locale={locale} t={t} />
-        <Industries t={t} />
-        <Process t={t} />
-        <Coverage t={t} />
-        <Quality locale={locale} t={t} />
-        <Gallery locale={locale} t={t} />
-        <PoweredBy t={t} />
-        <MapSection t={t} />
-        <Faq t={t} />
-        <QuoteForm locale={locale} t={t} />
+        <Reveal>
+          <About locale={locale} t={t} />
+        </Reveal>
+        <Reveal className="reveal-scale" delay={40}>
+          <Why t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Solutions locale={locale} t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Products locale={locale} t={t} />
+        </Reveal>
+        <Reveal className="reveal-scale" delay={60}>
+          <CtaBand locale={locale} t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Industries t={t} />
+        </Reveal>
+        <Reveal className="reveal-left" delay={40}>
+          <Process t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Coverage t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Quality locale={locale} t={t} />
+        </Reveal>
+        <Reveal className="reveal-scale" delay={40}>
+          <Gallery locale={locale} t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <PoweredBy t={t} />
+        </Reveal>
+        <Reveal className="reveal-right" delay={40}>
+          <MapSection t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <Faq t={t} />
+        </Reveal>
+        <Reveal className="reveal-scale" delay={60}>
+          <QuoteForm locale={locale} t={t} />
+        </Reveal>
       </main>
       <SiteFooter locale={locale} t={t} />
       <StickyWhatsapp locale={locale} t={t} />

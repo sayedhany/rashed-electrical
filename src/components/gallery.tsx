@@ -23,7 +23,7 @@ export function Gallery({ locale, t }: { locale: Locale; t: Messages }) {
             return (
               <figure
                 key={item.src}
-                className={`group relative overflow-hidden bg-navy ${
+                className={`gallery-tile group relative overflow-hidden bg-navy ${
                   wide ? "col-span-2 aspect-[16/10]" : "aspect-square"
                 }`}
               >

@@ -1,4 +1,5 @@
 import { IndustryIcon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
 import type { Messages } from "@/lib/messages";
 
 export function Industries({ t }: { t: Messages }) {
@@ -15,8 +16,10 @@ export function Industries({ t }: { t: Messages }) {
 
         <div className="mt-10 grid border border-[color:var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
           {t.industries.items.map((item, index) => (
-            <article
+            <Reveal
               key={item.title}
+              as="article"
+              delay={index * 60}
               className="border-[color:var(--color-line)] p-6 sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 border-b lg:[&:nth-last-child(-n+3)]:border-b-0"
             >
               <div className="flex items-center justify-between gap-3">
@@ -31,7 +34,7 @@ export function Industries({ t }: { t: Messages }) {
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {item.body}
               </p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

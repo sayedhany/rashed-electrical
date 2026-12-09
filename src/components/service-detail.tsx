@@ -33,7 +33,7 @@ export function ServiceDetail({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-40"
+          className="animate-hero-zoom object-cover object-center opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">

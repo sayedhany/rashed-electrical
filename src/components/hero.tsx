@@ -14,7 +14,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="animate-hero-zoom object-cover object-center"
       />
       {/* Asymmetric industrial scrim — heavy on content side, not a soft vignette blob */}
       <div
