@@ -96,6 +96,16 @@ export function IconFire(props: IconProps) {
   );
 }
 
+export function IconSteamIron(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 17h16l-2-6H9l-5 6z" />
+      <path d="M9 11V8h6l2 3" />
+      <path d="M7 20h2M11 20h2M15 20h2" />
+    </Base>
+  );
+}
+
 export function IconWiring(props: IconProps) {
   return (
     <Base {...props}>
@@ -264,6 +274,7 @@ const solutionIcons = {
   bms: IconBms,
   fire: IconFire,
   pfc: IconPfc,
+  "steam-iron": IconSteamIron,
 } as const;
 
 export function SolutionIcon({

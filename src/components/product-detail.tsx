@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PhotoCreditBadge } from "@/components/photo-credit";
 import { PhotoPending } from "@/components/photo-pending";
+import { RichDetailSections } from "@/components/rich-detail-sections";
 import { whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -100,6 +101,14 @@ export function ProductDetail({
             <p className="mt-4 text-base leading-relaxed text-muted">
               {copy.body}
             </p>
+            {copy.overviewParagraphs?.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-4 text-base leading-relaxed text-muted"
+              >
+                {paragraph}
+              </p>
+            ))}
             <ul className="mt-8 space-y-3">
               {copy.bullets.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-navy">
@@ -140,6 +149,8 @@ export function ProductDetail({
           </aside>
         </div>
       </section>
+
+      <RichDetailSections copy={copy} t={t} />
 
       <section className="border-t border-[color:var(--color-line)] bg-slate">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

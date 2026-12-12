@@ -48,7 +48,7 @@ const en = {
     focus: [
       {
         title: "Full panel scope",
-        body: "Distribution (MDB/SDB/DB), motor control, ATS, VFD, PLC/HMI, BMS, fire, and PFC — one shop standard across the board.",
+        body: "Distribution (MDB/SDB/DB), motor control, ATS, VFD, PLC/HMI, BMS, fire, PFC, and industrial steam-iron / boiler assemblies — one shop standard across the board.",
       },
       {
         title: "Dual-tier quoting",
@@ -156,6 +156,11 @@ const en = {
         title: "Power factor correction",
         body: "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
       },
+      {
+        id: "steam-iron",
+        title: "Industrial steam irons & boilers",
+        body: "Assembly of industrial steam irons, boiler heating units, and steam control panels for garment factories and laundries.",
+      },
     ],
   },
   ctaBand: {
@@ -220,8 +225,8 @@ const en = {
         body: "Motor, BMS, and fire alarm / firefighting panels for contractor packages that need clean terminations and clear drawings.",
       },
       {
-        title: "Factories & maintenance",
-        body: "Plant teams who need maintainable distribution and control panels — numbered wires, as-builts, and dual-tier component options.",
+        title: "Factories, garments & laundries",
+        body: "Plant, garment-line, and industrial laundry teams needing maintainable distribution, control panels, and assembled steam-iron / boiler units.",
       },
       {
         title: "Machine builders",
@@ -336,11 +341,11 @@ const en = {
       },
       {
         q: "What do you need for a quote?",
-        a: "Panel type (distribution, motor, ATS, VFD, PLC, BMS, fire, or PFC), motor power or load/amperage notes, supply voltage, preferred brand tier, and project location. A single-line diagram or datasheet speeds things up.",
+        a: "Panel type (distribution, motor, ATS, VFD, PLC, BMS, fire, PFC, or steam-iron / boiler), motor or heater power / load notes, supply voltage, preferred brand tier, and project location. A single-line diagram or datasheet speeds things up.",
       },
       {
         q: "Do you only build control panels?",
-        a: "No. We build the full electrical panel scope — distribution boards (MDB/SDB/DB), motor and ATS/VFD/PLC control, BMS cabinets, fire alarm and firefighting panels, and power-factor correction — with the same wiring and documentation standards.",
+        a: "No. We build the full electrical panel scope — distribution boards (MDB/SDB/DB), motor and ATS/VFD/PLC control, BMS cabinets, fire alarm and firefighting panels, power-factor correction, and industrial steam-iron / boiler assemblies — with the same wiring and documentation standards.",
       },
       {
         q: "Are the website prices fixed?",
@@ -409,6 +414,10 @@ const en = {
       "We only show real photos of each panel type. Ask on WhatsApp for photos of recent builds of this panel.",
     photoPendingCta: "Ask for photos on WhatsApp",
     quoteThis: "Quote this panel type",
+    specsLabel: "Technical specifications",
+    configurationsLabel: "Standard configurations & capacities",
+    standardsLabel: "Workshop & safety standards",
+    faqLabel: "Frequently asked questions",
     relatedTitle: "Related solutions",
     relatedProductsTitle: "Related products",
     backHome: "← Back to home",
@@ -418,20 +427,20 @@ const en = {
     productsMetaTitle:
       "Electrical Panel Catalog | Prices — SH Electrical Cairo",
     productsMetaDescription:
-      "Distribution boards, DOL, Star/Delta, soft starter, VFD, ATS, PLC, BMS, fire, and PFC panels with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
+      "Distribution boards, DOL, Star/Delta, soft starter, VFD, ATS, PLC, BMS, fire, PFC panels, and industrial steam-iron / boiler units with indicative EGP ranges. Dual-tier quotes via WhatsApp.",
     quotePageTitle: "Request a dual-tier quote",
     quotePageSupport:
       "Share panel type and load or motor notes — we return Economic and Premium options.",
     quoteMetaTitle: "Request a Quote | Dual-tier Panels — SH Electrical",
     quoteMetaDescription:
-      "Request Economic and Premium quotes for distribution, ATS, VFD, motor, PLC, BMS, fire, and PFC panels. WhatsApp or form — Greater Cairo.",
+      "Request Economic and Premium quotes for distribution, ATS, VFD, motor, PLC, BMS, fire, PFC panels, and industrial steam-iron / boiler units. WhatsApp or form — Greater Cairo.",
     solutionsIndexTitle: "All solutions",
     solutionsIndexSupport:
       "Open a solution page for specs, applications, and a prefilled quote link.",
     solutionsMetaTitle:
       "Electrical Panel Solutions | Distribution ATS BMS Fire — SH",
     solutionsMetaDescription:
-      "Browse distribution, ATS, VFD, motor, PLC, BMS, fire, and PFC panel solutions. Dual-tier quotes for contractors across Greater Cairo.",
+      "Browse distribution, ATS, VFD, motor, PLC, BMS, fire, PFC panels, and industrial steam-iron / boiler solutions. Dual-tier quotes for contractors across Greater Cairo.",
     industriesTitle: "Industries & partners",
     industriesSupport:
       "Who we build for across Greater Cairo — open a brief, then request a dual-tier quote.",
@@ -506,7 +515,7 @@ const en = {
     title:
       "SH Electrical & Control Systems | Distribution, ATS, BMS, Fire — Cairo",
     description:
-      "Electrical panels with dual-tier quotes — distribution, ATS, VFD, motor, PLC, BMS, fire, PFC. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
+      "Electrical panels with dual-tier quotes — distribution, ATS, VFD, motor, PLC, BMS, fire, PFC, and industrial steam-iron / boiler units. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
   },
 } as const;
 
@@ -558,7 +567,7 @@ const ar = {
     focus: [
       {
         title: "نطاق لوحات كامل",
-        body: "توزيع (MDB/SDB/DB) وكنترول محركات وATS وVFD وPLC/HMI وBMS وفاير وPFC — نفس معيار الورشة لكل الأنواع.",
+        body: "توزيع (MDB/SDB/DB) وكنترول محركات وATS وVFD وPLC/HMI وBMS وفاير وPFC ومكاوي بخار صناعية وغلايات — نفس معيار الورشة لكل الأنواع.",
       },
       {
         title: "مقايسة بفئتين",
@@ -666,6 +675,11 @@ const ar = {
         title: "تحسين معامل القدرة",
         body: "بنوك مكثفات لتقليل غرامات الشبكة واستقرار الأحمال الصناعية.",
       },
+      {
+        id: "steam-iron",
+        title: "مكاوي البخار الصناعية والغلايات",
+        body: "تجميع مكاوي البخار الصناعية ووحدات التسخين ولوحات التحكم للغلايات لمصانع الملابس والمغاسل.",
+      },
     ],
   },
   ctaBand: {
@@ -730,8 +744,8 @@ const ar = {
         body: "لوحات محركات وBMS وإنذار / مكافحة حريق لحزم المقاولين التي تحتاج نهايات نظيفة ومخططات واضحة.",
       },
       {
-        title: "المصانع والصيانة",
-        body: "فرق المصانع التي تحتاج لوحات توزيع وتحكم قابلة للصيانة — أسلاك مرقّمة وas-built وخيارات مكونات بفئتين.",
+        title: "المصانع والملابس والمغاسل",
+        body: "فرق المصانع وخطوط الملابس والمغاسل الصناعية التي تحتاج لوحات توزيع وتحكم قابلة للصيانة ووحدات مكاوي وغلايات بخار مجمّعة.",
       },
       {
         title: "صانعو الماكينات",
@@ -846,11 +860,11 @@ const ar = {
       },
       {
         q: "ماذا تحتاجون للمقايسة؟",
-        a: "نوع اللوحة (توزيع أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC) وقدرة المحرك أو ملاحظات الحمل/الأمبير والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
+        a: "نوع اللوحة (توزيع أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC أو مكاوي بخار/غلايات) وقدرة المحرك أو السخان أو ملاحظات الحمل/الأمبير والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
       },
       {
         q: "هل تشتغلون لوحات تحكم بس؟",
-        a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة — بنفس معايير الأسلاك والتوثيق.",
+        a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة وتجميع مكاوي البخار الصناعية والغلايات — بنفس معايير الأسلاك والتوثيق.",
       },
       {
         q: "هل أسعار الموقع ثابتة؟",
@@ -917,6 +931,10 @@ const ar = {
       "بنعرض صور حقيقية لكل نوع لوحة بس. اطلب على واتساب صور أعمال حديثة من النوع ده.",
     photoPendingCta: "اطلب الصور على واتساب",
     quoteThis: "اطلب مقايسة لهذا النوع",
+    specsLabel: "المواصفات الفنية",
+    configurationsLabel: "التجهيزات والقدرات القياسية",
+    standardsLabel: "معايير الأمان والتجميع بالورشة",
+    faqLabel: "أسئلة شائعة",
     relatedTitle: "حلول ذات صلة",
     relatedProductsTitle: "منتجات ذات صلة",
     backHome: "→ العودة للرئيسية",
@@ -925,19 +943,19 @@ const ar = {
       "نطاقات سعر استرشادية بالجنيه — افتح المنتج لصوره الخاصة ثم اطلب مقايسة بفئتين.",
     productsMetaTitle: "كتالوج اللوحات الكهربائية | أسعار — SH القاهرة",
     productsMetaDescription:
-      "لوحات توزيع وDOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC وBMS وفاير وPFC بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
+      "لوحات توزيع وDOL وستار/دلتا وسوفت ستارتر وVFD وATS وPLC وBMS وفاير وPFC ومكاوي بخار صناعية وغلايات بنطاقات سعر استرشادية. مقايسة بفئتين عبر واتساب.",
     quotePageTitle: "اطلب مقايسة بالفئتين",
     quotePageSupport:
       "شارك نوع اللوحة وملاحظات الحمل أو المحرك — نرجع خياراً اقتصادياً وممتازاً.",
     quoteMetaTitle: "اطلب مقايسة | لوحات بفئتين — SH",
     quoteMetaDescription:
-      "اطلب مقايسة اقتصادية وممتازة للوحات التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC. واتساب أو نموذج — القاهرة الكبرى.",
+      "اطلب مقايسة اقتصادية وممتازة للوحات التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC ومكاوي البخار الصناعية والغلايات. واتساب أو نموذج — القاهرة الكبرى.",
     solutionsIndexTitle: "كل الحلول",
     solutionsIndexSupport:
       "افتح صفحة الحل للمواصفات والتطبيقات ورابط مقايسة جاهز.",
     solutionsMetaTitle: "حلول اللوحات الكهربائية | توزيع ATS BMS فاير — SH",
     solutionsMetaDescription:
-      "تصفّح حلول التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC. مقايسة بفئتين للمقاولين في القاهرة الكبرى.",
+      "تصفّح حلول التوزيع وATS وVFD والمحركات وPLC وBMS والفاير وPFC ومكاوي البخار الصناعية والغلايات. مقايسة بفئتين للمقاولين في القاهرة الكبرى.",
     industriesTitle: "القطاعات والشركاء",
     industriesSupport:
       "لمن نبني في القاهرة الكبرى — اقرأ الملخص ثم اطلب مقايسة بالفئتين.",
@@ -1012,7 +1030,7 @@ const ar = {
     title:
       "SH للأنظمة الكهربائية والتحكم | توزيع وATS وBMS وفاير — القاهرة",
     description:
-      "اطلب لوحات كهربائية بمقايسة بفئتين — توزيع وATS وVFD ومحركات وPLC وBMS وفاير وPFC. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
+      "اطلب لوحات كهربائية بمقايسة بفئتين — توزيع وATS وVFD ومحركات وPLC وBMS وفاير وPFC ومكاوي بخار صناعية وغلايات. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
   },
 } as const;
 

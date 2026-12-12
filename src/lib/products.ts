@@ -9,7 +9,16 @@ export type ProductLocaleCopy = {
   title: string;
   spec: string;
   body: string;
+  overviewParagraphs?: readonly string[];
   bullets: readonly string[];
+  technicalSpecs?: readonly { label: string; value: string }[];
+  configurations?: readonly {
+    title: string;
+    capacity: string;
+    description: string;
+  }[];
+  safetyStandards?: readonly string[];
+  faqs?: readonly { q: string; a: string }[];
   metaTitle: string;
   metaDescription: string;
 };
@@ -509,6 +518,160 @@ export const commonProducts: CommonProduct[] = [
       metaTitle: "لوحة تحسين معامل القدرة | أسعار — SH القاهرة",
       metaDescription:
         "لوحات بنوك مكثفات بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+    },
+  },
+  {
+    id: "steam-iron",
+    panelId: "steam-iron",
+    image: "/products/steam-iron.jpg",
+    gallery: [
+      "/products/steam-iron.jpg",
+      "/products/steam-iron-panel.jpg",
+      "/products/steam-iron-pressing.jpg",
+      "/products/steam-iron-boiler.jpg",
+    ],
+    priceMin: 6_000,
+    priceMax: 25_000,
+    currency: "EGP",
+    en: {
+      title: "Industrial steam iron & boiler unit",
+      spec: "Garment & laundry duty · 2–36 kW heater & steam control",
+      body: "Workshop-assembled industrial steam irons and steam-boiler electrical units for garment factories, commercial laundries, and hotels — built with thermal protection and serviceable wiring.",
+      overviewParagraphs: [
+        "Garment finishing lines and commercial laundries run pressing stations for 10 to 24 hours a day. Standard off-the-shelf boiler wiring frequently fails from undersized relays, melted PVC insulation near the heating tank, or unbuffered solenoid switching that welds contacts mid-shift.",
+        "SH Electrical & Control Systems engineers and assembles complete steam-iron boiler units as well as drop-in replacement electrical control cabinets for existing boilers. Every heater stage is switched via properly derated contactors or SSRs, protected by MCBs and thermal overloads, and wired with heat-resistant silicone conductors terminated with numbered ferrules."
+      ],
+      bullets: [
+        "Sized to heater kW (2–36 kW+) and single or multi-iron boiler capacity",
+        "PID/thermostat, pressure switch, low-water cutoff, and brass solenoid control",
+        "220V 1-phase and 380V 3-phase stepped heater staging",
+        "Numbered high-temp silicone wiring and insulated ferrules",
+        "Bench-tested (Megger + pressure/steam cut-off) + 1-year assembly warranty",
+      ],
+      technicalSpecs: [
+        { label: "Supply Voltage", value: "220V 1-Phase (2–3.5 kW) / 380V 3-Phase (4.5–36 kW+)" },
+        { label: "Heater Capacity Range", value: "2 kW, 3.5 kW, 4.5 kW, 6 kW, 9 kW, 12 kW, 18 kW, 24 kW, 36 kW" },
+        { label: "Operating Steam Pressure", value: "3.0 – 5.5 bar (adjustable pressure switch + safety relief)" },
+        { label: "Temperature & Steam Control", value: "Digital PID / thermostat, pressure switch, brass solenoid valve" },
+        { label: "Water Level Protection", value: "Conductive probe / float low-water cutoff relay + pump auto-fill" },
+        { label: "Component Tiers", value: "Tier 1 (Schneider / ABB / Omron) or Tier 2 (LS / CHINT / Delta / Lovato)" },
+        { label: "Enclosure & Handover", value: "Powder-coated steel IP54 cabinet, As-Built schematic, 1-year warranty" },
+      ],
+      configurations: [
+        {
+          title: "Single-Iron Bench Boiler Unit",
+          capacity: "2 – 3.5 kW · 220V",
+          description: "Compact workshop-assembled boiler and industrial steam iron for single pressing tables, sample rooms, and tailoring ateliers.",
+        },
+        {
+          title: "Dual-Iron Garment Line Unit",
+          capacity: "4.5 – 9 kW · 380V",
+          description: "Two-iron manifold with independent brass solenoid valves, automatic feedwater pump control, low-water cutoff, and contactor panel.",
+        },
+        {
+          title: "Central Multi-Iron & Laundry Boiler",
+          capacity: "12 – 36 kW+ · 380V",
+          description: "Stepped heater bank control, full 3-phase protection, phase-sequence relay, and floor-standing IP54 control cabinet for 4 to 12+ irons.",
+        },
+        {
+          title: "Boiler Control Panel Retrofit",
+          capacity: "Custom kW · Drop-in Panel",
+          description: "Pre-wired replacement electrical control cabinet for existing boilers with burned relays — ready to bolt on with labeled terminals.",
+        },
+      ],
+      safetyStandards: [
+        "Dual-stage over-pressure and over-temperature cutoff prevents boiler dry-boil and element burnout.",
+        "Dedicated low-water level interlock cuts heater power immediately if feedwater drops.",
+        "High-temperature silicone/fiberglass internal wiring near boiler manifolds prevents insulation cracking.",
+        "100% bench-tested before dispatch: Megger insulation, heater current balance, and solenoid actuation.",
+      ],
+      faqs: [
+        {
+          q: "Can we order only the electrical control panel for an existing boiler?",
+          a: "Yes. Send us the heater kW, voltage (220V or 380V), and pump/solenoid count, and we build a drop-in IP54 control panel with labeled terminals and an As-Built diagram.",
+        },
+        {
+          q: "How do you prevent heating elements from burning out when water runs low?",
+          a: "Multi-iron and automatic-fill boiler panels include a conductive water-level relay wired in series with the heater contactor coil, plus automatic feedwater pump control.",
+        },
+        {
+          q: "What is the typical delivery time?",
+          a: "Standard single/dual-iron assemblies and retrofit control panels ship in 2–4 working days from our Gesr El Suez workshop across Greater Cairo, El Obour, 10th of Ramadan, and 6th of October.",
+        },
+      ],
+      metaTitle: "Industrial Steam Iron & Boiler Unit | Prices — SH Cairo",
+      metaDescription:
+        "Industrial steam irons and boiler control assembly with indicative EGP ranges for garment factories and laundries. Greater Cairo.",
+    },
+    ar: {
+      title: "مكواة بخار صناعية ووحدة غلاية",
+      spec: "مصانع ملابس ومغاسل · تحكم سخان وبخار 2–36 كيلووات",
+      body: "مكاوي بخار صناعية ووحدات غلايات كهربائية مجمّعة في الورشة لمصانع الملابس والمغاسل التجارية والفنادق — بحماية حرارية وأسلاك قابلة للصيانة.",
+      overviewParagraphs: [
+        "تعمل خطوط الكي والتشطيب في مصانع الملابس الجاهزة والمغاسل المركزية لفترات تتراوح بين 10 و24 ساعة يومياً. الأعطال الشائعة في الغلايات التقليدية تنتج غالباً عن ريليهات ضعيفة، أو أسلاك PVC عادية تنصهر بجوار جسم الغلاية الساخن، أو غياب حماية انخفاض منسوب المياه.",
+        "تُصمّم SH وتُجمّع وحدات مكاوي البخار والغلايات الكاملة وكذلك لوحات التحكم البديلة للغلايات القائمة. يتم تشغيل كل مرحلة تسخين عبر كونتاكتور محسوب بقدرة مناسبة أو SSR، مع قواطع MCB وأوفرلود حراري، وأسلاك سيليكون مقاومة للحرارة ومنتهية بفيرولات معزولة وترقيم كامل."
+      ],
+      bullets: [
+        "تُجهَّز حسب قدرة السخان (2–36+ كيلووات) وسعة الغلاية (مكواة واحدة أو متعددة)",
+        "تحكم بالـ PID/الثيرموستات ومفتاح الضغط وحساس منسوب المياه وصمام السولينويد",
+        "تشغيل 220 فولت 1 فاز أو 380 فولت 3 فاز مع تقسيم مراحل التسخين",
+        "أسلاك سيليكون مرقّمة مقاومة للحرارة وفيرولات معزولة ومخطط As-Built",
+        "اختبار ميجر وعزل وضغط في الورشة قبل التسليم + ضمان تجميع لسنة",
+      ],
+      technicalSpecs: [
+        { label: "جهد التشغيل", value: "220 فولت 1 فاز (2–3.5 كيلووات) / 380 فولت 3 فاز (4.5–36+ كيلووات)" },
+        { label: "قدرات السخانات المتاحة", value: "2، 3.5، 4.5، 6، 9، 12، 18، 24، 36 كيلووات" },
+        { label: "ضغط البخار التشغيلي", value: "3.0 – 5.5 بار (مفتاح ضغط قابل للضبط + صمام أمان)" },
+        { label: "التحكم في الحرارة والبخار", value: "متحكم حرارة رقمي PID أو ثيرموستات، مفتاح ضغط، صمام سولينويد نحاس" },
+        { label: "حماية منسوب المياه", value: "حساس/عوامة منسوب مياه لفصل السخان تلقائياً + تحكم طلمبة التغذية" },
+        { label: "فئات المكونات", value: "فئة 1 (Schneider / ABB / Omron) أو فئة 2 (LS / CHINT / Delta / Lovato)" },
+        { label: "العلبة والتسليم", value: "لوحة صاج IP54 مدهونة إلكتروستاتيك، مخطط As-Built، ضمان سنة" },
+      ],
+      configurations: [
+        {
+          title: "وحدة غلاية بمكواة واحدة (طاولة)",
+          capacity: "2 – 3.5 كيلووات · 220 فولت",
+          description: "وحدة مدمجة لمكواة بخار صناعية واحدة مناسبة لورش العينات والاتيليهات ومحطات الكي الفردية.",
+        },
+        {
+          title: "وحدة غلاية بمكواتين لخطوط الملابس",
+          capacity: "4.5 – 9 كيلووات · 380 فولت",
+          description: "مخرج بخار مزدوج بصمامي سولينويد منفصلين، تحكم أوتوماتيكي لطلمبة المياه، حماية انخفاض المنسوب، ولوحة كونتاكتورات.",
+        },
+        {
+          title: "غلاية مركزية متعددة المكاوي والمكابس",
+          capacity: "12 – 36+ كيلووات · 380 فولت",
+          description: "تحكم متعدد المراحل للسخانات، حماية 3 فاز كاملة مع تتابع فاز، ولوحة IP54 أرضية لتغذية 4 إلى 12+ مكواة.",
+        },
+        {
+          title: "تحديث لوحة كهرباء لغلاية قائمة",
+          capacity: "حسب القدرة · لوحة بديلة جاهزة",
+          description: "لوحة تحكم جديدة مجمّعة ومختبرة بديلة للوحات الغلايات التالفة — تصل جاهزة للتركيب مع روزتات مرقّمة.",
+        },
+      ],
+      safetyStandards: [
+        "حماية مزدوجة ضد زيادة الضغط وارتفاع الحرارة لمنع جفاف الغلاية أو تلف السخانات.",
+        "إنترلوك منسوب المياه يفصل تغذية السخانات فوراً عند نقص المياه.",
+        "استخدام أسلاك سيليكون/فيبرجلاس مقاومة للحرارة العالية بجوار مخارج البخار.",
+        "اختبار شامل بالورشة قبل الشحن: قياس مقاومة العزل (Megger) واتزان أمبير السخانات.",
+      ],
+      faqs: [
+        {
+          q: "هل يمكن طلب لوحة الكهرباء والتحكم فقط لغلاية موجودة بالفعل؟",
+          a: "نعم. أرسل لنا قدرة السخانات والجهد (220 أو 380 فولت) وعدد الطلمبات والصمامات لنجهز لك لوحة IP54 جاهزة للتركيب مع مخطط توصيل.",
+        },
+        {
+          q: "كيف تحمي اللوحة السخانات من الاحتراق عند انقطاع المياه؟",
+          a: "نُزوّد لوحات الغلايات بحساس منسوب مياه متصل على التوالي مع بوبينة كونتاكتور السخان، بحيث يفصل السخان تلقائياً مع تشغيل طلمبة التغذية.",
+        },
+        {
+          q: "ما مدة التنفيذ ونطاق التوصيل؟",
+          a: "الوحدات القياسية ولوحات التحكم البديلة يتم تجهيزها خلال 2 إلى 4 أيام عمل في ورشتنا بجسر السويس مع التوصيل للقاهرة الكبرى والعبور والعاشر من رمضان و6 أكتوبر.",
+        },
+      ],
+      metaTitle: "مكواة بخار صناعية ووحدة غلاية | أسعار — SH القاهرة",
+      metaDescription:
+        "تجميع مكاوي بخار صناعية ووحدات غلايات بنطاقات سعر استرشادية لمصانع الملابس والمغاسل. القاهرة الكبرى.",
     },
   },
 ];

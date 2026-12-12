@@ -25,6 +25,7 @@ Prefix with locale: `/ar/...` or `/en/...`
 | BMS | لوحة BMS، إدارة المباني | BMS panel Egypt, building management | `/bms/` |
 | Fire | لوحة إنذار حريق، مكافحة حريق | fire alarm panel, firefighting panel | `/fire/` |
 | PFC | تحسين معامل القدرة، بنوك مكثفات | power factor correction panel | `/pfc/` |
+| Steam iron & boiler | مكاوي بخار صناعية، غلايات بخار، مصانع ملابس، مغاسل | industrial steam iron Egypt, steam boiler control panel Cairo | `/steam-iron/` |
 | Solutions index | حلول اللوحات الكهربائية | electrical panel solutions | `/solutions/` |
 | Products catalog | كتالوج لوحات | panel catalog prices | `/products/` |
 | Industries | قطاعات لوحات كهربائية | industries panel builders Egypt | `/industries/` |

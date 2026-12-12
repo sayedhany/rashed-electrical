@@ -25,6 +25,15 @@ Not SH builds. Credits are shown on the image (site galleries via `src/lib/photo
 | PFC (gallery) | `public/products/pfc-cabinet.jpg` | [Cos Phi Verbetering](https://commons.wikimedia.org/wiki/File:Cos_Phi_Verbetering.jpg) | SirDauwe | CC BY-SA 4.0 |
 | PFC (gallery) | `public/products/pfc-regulator.jpg` | [Power factor regulator](https://commons.wikimedia.org/wiki/File:Power_factor_regulator.jpg) | Nazmul.t2 | CC BY-SA 4.0 |
 
+## Generated product assets (no external attribution needed)
+
+| Product / solution | File | Description |
+|--------------------|------|-------------|
+| Steam iron & boiler | `public/products/steam-iron.jpg` | Industrial electric steam boiler + steam iron + control box |
+| Steam iron & boiler (gallery) | `public/products/steam-iron-panel.jpg` | Boiler control panel interior (PID, MCB, contactor, numbered wiring) |
+| Steam iron & boiler (gallery) | `public/products/steam-iron-pressing.jpg` | Garment factory steam pressing table + floor boiler unit |
+| Steam iron & boiler (gallery) | `public/products/steam-iron-boiler.jpg` | Multi-iron vertical electric steam boiler & control enclosure |
+
 ## Workshop gallery (`public/workshop/`)
 
 | File | Use |

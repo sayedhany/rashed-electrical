@@ -52,7 +52,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-white text-navy antialiased">{children}</body>
+      <body
+        className="min-h-full bg-white text-navy antialiased"
+        suppressHydrationWarning
+      >
+        {children}
+      </body>
     </html>
   );
 }

@@ -32,7 +32,9 @@ export async function generateMetadata({
   if (!product) return {};
   const copy = productCopy(product, locale);
   const site = getSiteUrl();
-  const og = getOgImage();
+  const og = product.image
+    ? { url: `${site}${product.image}`, alt: copy.title }
+    : getOgImage();
 
   return {
     title: copy.metaTitle,

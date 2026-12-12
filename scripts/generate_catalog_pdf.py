@@ -135,6 +135,14 @@ PRODUCTS = [
         "spec_ar": "بنك مكثفات · واجب معامل القدرة",
         "price": "22,000 – 80,000 EGP",
     },
+    {
+        "image": "products/steam-iron.jpg",
+        "en": "Industrial steam iron & boiler unit",
+        "ar": "مكواة بخار صناعية ووحدة غلاية",
+        "spec_en": "Garment & laundry duty · 2–36 kW heater & steam control",
+        "spec_ar": "مصانع ملابس ومغاسل · تحكم سخان وبخار 2–36 كيلووات",
+        "price": "6,000 – 25,000 EGP",
+    },
 ]
 
 SOLUTIONS = [
@@ -177,6 +185,11 @@ SOLUTIONS = [
         "Power factor correction",
         "تحسين معامل القدرة",
         "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
+    ),
+    (
+        "Industrial steam irons & boilers",
+        "مكاوي البخار الصناعية والغلايات",
+        "Steam irons, electric boiler units (2–36 kW+), and IP54 heating control panels for garment factories and laundries.",
     ),
 ]
 
@@ -379,38 +392,40 @@ def draw_solutions(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         90,
         4.5,
-        "Distribution, motor, ATS, VFD, PLC, BMS, fire, and PFC panels — built, tested, documented.",
+        "Distribution, motor, ATS, VFD, PLC, BMS, fire, PFC, and steam-iron / boiler assemblies — built, tested, documented.",
     )
     pdf.set_xy(110, 40)
     pdf.set_font("NotoAr", "", 9)
     pdf.multi_cell(
         86,
         5,
-        "لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC — تجميع واختبار وتوثيق.",
+        "لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC ومكاوي بخار وغلايات — تجميع واختبار وتوثيق.",
         align=Align.R,
     )
 
-    y = 54
+    y = 52
     col_w = 88
-    row_h = 28
+    row_h = 23
     for i, (en, ar, body) in enumerate(SOLUTIONS):
         col = i % 2
         row = i // 2
+        is_last_full = i == len(SOLUTIONS) - 1 and col == 0
+        w = col_w * 2 + 6 if is_last_full else col_w
         x = 14 + col * (col_w + 6)
         yy = y + row * row_h
         pdf.set_fill_color(*SLATE)
-        pdf.rect(x, yy, col_w, row_h - 2, style="F")
-        pdf.set_xy(x + 3, yy + 2)
-        pdf.set_font("Noto", "B", 9)
+        pdf.rect(x, yy, w, row_h - 2, style="F")
+        pdf.set_xy(x + 3, yy + 1.5)
+        pdf.set_font("Noto", "B", 8.5)
         pdf.set_text_color(*NAVY)
-        pdf.cell(col_w - 6, 4, en)
-        pdf.set_xy(x + 3, yy + 7)
-        pdf.set_font("NotoAr", "B", 8)
-        pdf.cell(col_w - 6, 4, ar, align=Align.R)
-        pdf.set_xy(x + 3, yy + 12)
-        pdf.set_font("Noto", "", 7)
+        pdf.cell(w - 6, 4, en)
+        pdf.set_xy(x + 3, yy + 5.5)
+        pdf.set_font("NotoAr", "B", 7.5)
+        pdf.cell(w - 6, 4, ar, align=Align.R)
+        pdf.set_xy(x + 3, yy + 10)
+        pdf.set_font("Noto", "", 6.8)
         pdf.set_text_color(*MUTED)
-        pdf.multi_cell(col_w - 6, 3.5, body)
+        pdf.multi_cell(w - 6, 3.2, body)
 
     # Pillars
     pdf.set_xy(14, 172)

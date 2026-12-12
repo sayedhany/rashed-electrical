@@ -32,7 +32,9 @@ export async function generateMetadata({
   if (!service) return {};
   const copy = serviceCopy(service, locale);
   const site = getSiteUrl();
-  const og = getOgImage();
+  const og = service.image
+    ? { url: `${site}${service.image}`, alt: copy.title }
+    : getOgImage();
 
   return {
     title: copy.metaTitle,
