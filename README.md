@@ -19,16 +19,19 @@ pnpm catalog   # regenerate public/catalog/sh-product-catalog.pdf
 
 Locales: `/ar` (default) and `/en`. Product catalog PDF downloads from the Products section.
 
-## GitHub Pages
+## Deploy
 
-Static export (`output: "export"`). On push to `main`, Actions deploys to:
+**Production (Vercel):** https://shh-electrical.vercel.app/ar/
 
-`https://<user>.github.io/rashed-electrical/`
+No `NEXT_PUBLIC_BASE_PATH` on Vercel (site is at the domain root). Optional:
 
-Set in the workflow:
+- `NEXT_PUBLIC_SITE_URL=https://shh-electrical.vercel.app` (also inferred from Vercel env)
+- `NEXT_PUBLIC_FORMSPREE_ID=…` and ad pixel IDs as needed
 
-- `NEXT_PUBLIC_BASE_PATH=/rashed-electrical`
-- `NEXT_PUBLIC_SITE_URL=https://<user>.github.io/rashed-electrical`
+Google Search Console HTML verification file: `public/googlee3217a0f9a24ee38.html` →  
+`https://shh-electrical.vercel.app/googlee3217a0f9a24ee38.html`
+
+Legacy GitHub Pages workflow still exists under `.github/workflows/` (needs `NEXT_PUBLIC_BASE_PATH=/rashed-electrical`).
 
 ## Docs
 

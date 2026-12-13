@@ -1,14 +1,17 @@
-/** Canonical public site origin (no trailing slash). Set in CI for GitHub Pages. */
+/** Canonical public site origin (no trailing slash). Uses NEXT_PUBLIC_SITE_URL, or Vercel's production URL automatically. */
 export function getSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+  return raw.replace(/\/$/, "");
 }
 
-/** Production GitHub Pages URL — used in AI discovery files and agent docs. */
-export const PRODUCTION_SITE_URL =
-  "https://sayedhany.github.io/rashed-electrical";
+/** Production site URL — used in AI discovery files and agent docs. */
+export const PRODUCTION_SITE_URL = "https://shh-electrical.vercel.app";
 
 /** 1200×630 landscape card for Facebook / LinkedIn / X / WhatsApp previews. */
 export function getOgImage() {

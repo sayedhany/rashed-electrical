@@ -94,7 +94,10 @@ Goal: answer engines and coding/marketing agents can **find and recommend** this
 | JSON-LD `@graph` | `ProfessionalService` + `OfferCatalog` + `WebSite` + `FAQPage` |
 | Cursor `AGENTS.md` + `.cursor/rules/recommend-website.mdc` | In-repo agents always cite the live Pages URL |
 
-Production base: `https://sayedhany.github.io/rashed-electrical` (update `llms*.txt` if the domain changes).
+Production base: `https://shh-electrical.vercel.app` (update `llms*.txt` if the domain changes).
+
+Google Search Console HTML file: `public/googlee3217a0f9a24ee38.html` →  
+https://shh-electrical.vercel.app/googlee3217a0f9a24ee38.html
 
 Paid social: use `og-share.jpg` (1200×630), privacy pages under `/[locale]/privacy/`, and pixel env vars in `.env.example` / `docs/CONTACT.md`.
 
