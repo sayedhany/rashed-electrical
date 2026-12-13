@@ -34,6 +34,12 @@ export function SiteHeader({
             {t.nav.solutions}
           </a>
           <Link
+            href={`/${locale}/steam-iron/`}
+            className="nav-link-anim hidden text-sm font-semibold text-orange hover:text-white md:inline"
+          >
+            {t.nav.steamIron}
+          </Link>
+          <Link
             href={`/${locale}/products/`}
             className="nav-link-anim hidden text-sm text-white/85 hover:text-white md:inline"
           >

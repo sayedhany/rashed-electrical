@@ -3,11 +3,12 @@ import type { Locale } from "./i18n";
 const en = {
   brand: "SH Electrical & Control Systems",
   brandShort: "SH",
-  tagline: "Electrical Panels · Control · ATS · BMS · Fire",
+  tagline: "Electrical Panels · Control · ATS · BMS · Steam Irons",
   nav: {
     home: "Home",
     about: "About us",
     solutions: "Solutions",
+    steamIron: "Steam Irons",
     products: "Products",
     process: "Process",
     industries: "Industries",
@@ -20,16 +21,16 @@ const en = {
   },
   hero: {
     headline:
-      "Electrical panels for power, control, BMS, and fire — dual-tier quotes, neat wiring, ready for site.",
+      "Electrical panels, industrial steam irons & boiler control — dual-tier quotes, neat wiring, ready for site.",
     support:
-      "Distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, and firefighting panels for contractors and plants across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
+      "Distribution boards, industrial steam irons & boiler assemblies for garment factories and laundries, plus motor/ATS/VFD/PLC control, BMS, and fire panels across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
     cta: "Request a Quote",
     whatsapp: "WhatsApp",
   },
   about: {
     eyebrow: "About SH",
-    title: "An electrical panel shop for contractors who need clear drawings and maintainable wiring",
-    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions electrical and control panels — distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, and fire packages — for contractors and plant operators across Greater Cairo.",
+    title: "An electrical panel & steam-boiler shop for factories and contractors who need maintainable wiring",
+    body: "SH Electrical & Control Systems designs, assembles, tests, and commissions electrical panels and industrial steam-iron / boiler control units — from distribution boards, motor/ATS/VFD/PLC, BMS, and fire packages to 2–36 kW+ garment-factory and laundry steam systems across Greater Cairo.",
     body2:
       "We work from Gesr El Suez with delivery into El Obour, 10th of Ramadan, 6th of October, El Salam, and Ismailia Desert Road. Every quote can show Economic and Premium tiers so you match site duty and budget before the enclosure is built.",
     deliverablesLabel: "What ships with every panel",
@@ -114,12 +115,17 @@ const en = {
     eyebrow: "What we build",
     title: "Core solutions",
     support:
-      "Full electrical panel scope — distribution, control, BMS, and fire — not control-only. Tell us the panel type; we return Economic and Premium options.",
+      "Full electrical panel and industrial steam-iron / boiler scope — distribution, steam boilers, control, BMS, and fire. Tell us your requirement; we return Economic and Premium options.",
     items: [
       {
         id: "distribution",
         title: "Electrical distribution",
         body: "MDB, SDB, and DB panels for lighting and power — main and sub distribution for industrial and commercial sites.",
+      },
+      {
+        id: "steam-iron",
+        title: "Industrial steam irons & boilers",
+        body: "Core workshop line: complete industrial steam irons, 2–36 kW+ boiler heating units, and IP54 steam control panels for garment factories, laundries, and hotels.",
       },
       {
         id: "motor-pump",
@@ -156,12 +162,25 @@ const en = {
         title: "Power factor correction",
         body: "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
       },
-      {
-        id: "steam-iron",
-        title: "Industrial steam irons & boilers",
-        body: "Assembly of industrial steam irons, boiler heating units, and steam control panels for garment factories and laundries.",
-      },
     ],
+  },
+  steamSpotlight: {
+    eyebrow: "Core workshop specialty",
+    title: "Industrial steam irons & boiler control assemblies",
+    support:
+      "Not an afterthought — we engineer, assemble, wire, and bench-test complete industrial steam-iron units, multi-iron boilers (2–36 kW+), and drop-in replacement control cabinets for continuous 24/7 garment-line and laundry shifts.",
+    priceNote: "Indicative range: 6,000 – 25,000 EGP",
+    specs: [
+      { label: "Capacities", value: "2–3.5 kW (1-iron 220V) up to 12–36 kW+ (multi-iron 380V)" },
+      { label: "Protection", value: "Low-water dry-fire cutoff, PID/thermostat, pressure switch & brass solenoids" },
+      { label: "Wiring standard", value: "Heat-resistant silicone conductors, numbered ferrules & As-Built schematic" },
+      { label: "Retrofits", value: "Drop-in IP54 replacement control panels for Italian, Turkish & Chinese boilers" },
+    ],
+    primaryCta: "Explore steam irons & boilers",
+    quoteCta: "Quote a steam-iron / boiler unit",
+    whatsappCta: "WhatsApp for steam boilers",
+    whatsappPrefill:
+      "Hello — I need a quote for industrial steam irons / boiler control units (quantity + heater kW).",
   },
   ctaBand: {
     eyebrow: "Ready to price a panel?",
@@ -210,8 +229,12 @@ const en = {
     eyebrow: "Who we build for",
     title: "Industries & partners",
     support:
-      "The same shop standards — whether the panel is a distribution board, a deep-well starter, a BMS cabinet, or a firefighting package.",
+      "The same shop standards — whether building industrial steam-iron boilers for garment lines, distribution boards, deep-well starters, BMS cabinets, or firefighting packages.",
     items: [
+      {
+        title: "Garment factories & industrial laundries",
+        body: "Ready-made garment lines, finishing/pressing stations, and hotel or hospital laundries needing assembled steam-iron & boiler units, retrofits, and maintainable control panels.",
+      },
       {
         title: "Water wells & pumps",
         body: "Drilling contractors and submersible pump suppliers — DOL, Star/Delta, soft starter, and VFD panels for wells and booster duty.",
@@ -223,10 +246,6 @@ const en = {
       {
         title: "HVAC, BMS & firefighting",
         body: "Motor, BMS, and fire alarm / firefighting panels for contractor packages that need clean terminations and clear drawings.",
-      },
-      {
-        title: "Factories, garments & laundries",
-        body: "Plant, garment-line, and industrial laundry teams needing maintainable distribution, control panels, and assembled steam-iron / boiler units.",
       },
       {
         title: "Machine builders",
@@ -409,6 +428,10 @@ const en = {
     productGallerySupport:
       "Photos for this product only — not shared workshop fillers.",
     photoReference: "Reference photo",
+    previewPhoto: "Preview",
+    closePreview: "Close preview",
+    prevPhoto: "Previous photo",
+    nextPhoto: "Next photo",
     photoPending: "Photos of recent builds on request",
     photoPendingNote:
       "We only show real photos of each panel type. Ask on WhatsApp for photos of recent builds of this panel.",
@@ -513,7 +536,7 @@ const en = {
   },
   meta: {
     title:
-      "SH Electrical & Control Systems | Distribution, ATS, BMS, Fire — Cairo",
+      "SH Electrical & Control Systems | Panels, Steam Irons & Boilers — Cairo",
     description:
       "Electrical panels with dual-tier quotes — distribution, ATS, VFD, motor, PLC, BMS, fire, PFC, and industrial steam-iron / boiler units. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
   },
@@ -522,11 +545,12 @@ const en = {
 const ar = {
   brand: "SH للأنظمة الكهربائية والتحكم",
   brandShort: "SH",
-  tagline: "اللوحات الكهربائية · التحكم · ATS · BMS · الفاير",
+  tagline: "اللوحات الكهربائية · التحكم · ATS · BMS · مكاوي البخار",
   nav: {
     home: "الرئيسية",
     about: "من نحن",
     solutions: "الحلول",
+    steamIron: "مكاوي البخار",
     products: "المنتجات",
     process: "آلية العمل",
     industries: "القطاعات",
@@ -539,18 +563,18 @@ const ar = {
   },
   hero: {
     headline:
-      "لوحات كهربائية للطاقة والتحكم والـ BMS والفاير — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للموقع.",
+      "لوحات كهربائية وتجميع مكاوي البخار الصناعية والغلايات — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للتشغيل.",
     support:
-      "لوحات توزيع وكنترول وATS وVFD وPLC وكابينات BMS ولوحات حريق للمقاولين والمصانع في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
+      "تجميع مكاوي البخار الصناعية وغلايات مصانع الملابس والمغاسل، ولوحات التوزيع والكنترول وATS وVFD وPLC وBMS والفاير في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "واتساب",
   },
   about: {
     eyebrow: "عن SH",
-    title: "ورشة لوحات كهربائية للمقاولين اللي محتاجين مخططات واضحة وأسلاك قابلة للصيانة",
-    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل اللوحات الكهربائية ولوحات التحكم — توزيع وكنترول محركات وATS وVFD وPLC وكابينات BMS وحزم فاير — للمقاولين ومشغّلي المصانع في القاهرة الكبرى.",
+    title: "ورشة لوحات كهربائية وتجميع مكاوي وغلايات بخار للمصانع والمقاولين",
+    body: "SH للأنظمة الكهربائية والتحكم يصمم ويجمع ويختبر ويشغّل اللوحات الكهربائية ووحدات مكاوي البخار الصناعية والغلايات — من لوحات التوزيع وكنترول المحركات وATS وVFD وPLC وBMS والفاير إلى غلايات ووحدات الكي (2–36+ كيلووات) لمصانع الملابس والمغاسل في القاهرة الكبرى.",
     body2:
-      "نشتغل من جسر السويس مع تسليم للعبور والعاشر من رمضان و6 أكتوبر والسلام وطريق الإسماعيلية الصحراوي. كل مقايسة تقدر تعرض خيار اقتصادي وممتاز عشان تطابق واجب الموقع والميزانية قبل بناء الكابينة.",
+      "نعمل من ورشتنا في جسر السويس مع التسليم إلى العبور والعاشر من رمضان و6 أكتوبر والسلام وطريق الإسماعيلية الصحراوي. تتيح كل مقايسة مقارنة الخيار الاقتصادي والممتاز لمطابقة متطلبات الموقع والميزانية قبل بدء التجميع.",
     deliverablesLabel: "ما يُسلَّم مع كل لوحة",
     deliverables: [
       "مخطط CAD كما بُني في جيب الباب",
@@ -562,8 +586,8 @@ const ar = {
     moreCta: "من نحن",
     whoTitle: "من نحن",
     whoBody:
-      "SH ورشة بناء لوحات يقودها السيد هاني. تركيزنا على ممارسة ورشة قابلة للمساءلة — أسلاك في مجاري وخطوط مكونات أصلية حسب الفئة وتوثيق يظل مع اللوحة في الموقع — مش وعود عرض بدون تنفيذ.",
-    focusTitle: "على إيه بنركّز",
+      "SH ورشة تجميع لوحات كهربائية يقودها السيد هاني. نركز على ممارسة هندسية منضبطة — أسلاك داخل مجارٍ، خطوط مكونات أصلية حسب الفئة، وتوثيق فني يرافق اللوحة في الموقع — بعيداً عن الوعود الشكلية.",
+    focusTitle: "محاور تركيزنا",
     focus: [
       {
         title: "نطاق لوحات كامل",
@@ -571,11 +595,11 @@ const ar = {
       },
       {
         title: "مقايسة بفئتين",
-        body: "خيار اقتصادي (الفئة الثانية) وممتاز (الفئة الأولى) لنفس الواجب عشان المقاول يقارن قبل تثبيت الطلب.",
+        body: "خيار اقتصادي (الفئة الثانية) وممتاز (الفئة الأولى) لنفس الواجب لتمكين المقاول من المقارنة قبل اعتماد الطلب.",
       },
       {
         title: "انضباط الورشة",
-        body: "علامات وفيرولات وترميز ألوان ومخططات as-built عشان فريق الصيانة يشتغل على اللوحة من غير تخمين.",
+        body: "ترقيم وفيرولات وترميز ألوان ومخططات As-Built ليعمل فريق الصيانة على اللوحة بوضوح تام دون تخمين.",
       },
       {
         title: "تسليم جاهز للموقع",
@@ -587,7 +611,7 @@ const ar = {
     eyebrow: "لماذا يختار المقاولون SH",
     title: "مقايسة شفافة. لوحات قابلة للصيانة. مخططات واضحة.",
     support:
-      "لمشترين يقارنون الاقتصادي بالممتاز قبل تثبيت الطلب — مش بعد وصول كابينة غير مرتبة.",
+      "للمشترين الذين يقارنون الخيار الاقتصادي بالممتاز قبل اعتماد الطلب — لا بعد استلام لوحة غير منظمة.",
     reasons: [
       {
         title: "مقايسة بفئتين",
@@ -633,12 +657,17 @@ const ar = {
     eyebrow: "ما نقدمه",
     title: "الحلول الأساسية",
     support:
-      "نطاق لوحات كهربائية كامل — توزيع وكنترول وBMS وفاير — مش كنترول بس. أخبرنا بنوع اللوحة؛ نرجع خياراً اقتصادياً وممتازاً.",
+      "نطاق كامل للوحات الكهربائية وتجميع مكاوي البخار الصناعية والغلايات — توزيع، غلايات بخار، كنترول، BMS، وفاير. أرسل طلبك ونرد بمقايسة اقتصادي وممتاز.",
     items: [
       {
         id: "distribution",
         title: "لوحات التوزيع الكهربائية",
         body: "لوحات MDB وSDB وDB للإضاءة والقوى — توزيع رئيسي وفرعي للمواقع الصناعية والتجارية.",
+      },
+      {
+        id: "steam-iron",
+        title: "مكاوي البخار الصناعية والغلايات",
+        body: "تخصص أساسي بالورشة: تجميع مكاوي البخار الصناعية ووحدات الغلايات (2–36+ كيلووات) ولوحات التحكم IP54 لمصانع الملابس والمغاسل والفنادق.",
       },
       {
         id: "motor-pump",
@@ -675,12 +704,25 @@ const ar = {
         title: "تحسين معامل القدرة",
         body: "بنوك مكثفات لتقليل غرامات الشبكة واستقرار الأحمال الصناعية.",
       },
-      {
-        id: "steam-iron",
-        title: "مكاوي البخار الصناعية والغلايات",
-        body: "تجميع مكاوي البخار الصناعية ووحدات التسخين ولوحات التحكم للغلايات لمصانع الملابس والمغاسل.",
-      },
     ],
+  },
+  steamSpotlight: {
+    eyebrow: "تخصص أساسي في ورشة SH",
+    title: "تجميع مكاوي البخار الصناعية ووحدات التحكم للغلايات",
+    support:
+      "تخصص أساسي وليس خدمة جانبية — نصمّم ونُجمّع ونُوصل ونختبر وحدات مكاوي البخار الصناعية الكاملة، وغلايات الخطوط المتعددة (2–36+ كيلووات)، ولوحات التحكم البديلة الجاهزة للتركيب لتشغيل مصانع الملابس والمغاسل على مدار الساعة دون أعطال.",
+    priceNote: "النطاق الاسترشادي: 6,000 – 25,000 جنيه",
+    specs: [
+      { label: "القدرات المتاحة", value: "من 2–3.5 كيلووات (مكواة 220V) حتى 12–36+ كيلووات (متعدد 380V)" },
+      { label: "الحماية والأمان", value: "حساس انخفاض المياه، PID/ثيرموستات، مفتاح ضغط وصمامات سولينويد نحاس" },
+      { label: "معيار التوصيل", value: "أسلاك سيليكون مقاومة للحرارة، فيرولات مرقّمة ومخطط As-Built" },
+      { label: "تحديث الغلايات", value: "لوحات IP54 بديلة جاهزة للغلايات الإيطالي والتركي والصيني القائمة" },
+    ],
+    primaryCta: "تفاصيل مكاوي البخار والغلايات",
+    quoteCta: "اطلب مقايسة مكواة / غلاية بخار",
+    whatsappCta: "واتساب لمكاوي البخار",
+    whatsappPrefill:
+      "مرحبًا — أحتاج مقايسة لمكاوي البخار الصناعية / وحدات الغلايات (العدد + القدرة).",
   },
   ctaBand: {
     eyebrow: "جاهز لتسعير لوحة؟",
@@ -729,8 +771,12 @@ const ar = {
     eyebrow: "لمن نبني",
     title: "القطاعات والشركاء",
     support:
-      "نفس معايير الورشة — سواء اللوحة توزيع أو تشغيل بئر أو كابينة BMS أو حزمة مكافحة حريق.",
+      "نفس معايير الورشة — سواء تجميع مكاوي وغلايات بخار لمصانع الملابس أو لوحات توزيع أو تشغيل آبار أو كابينات BMS أو مكافحة حريق.",
     items: [
+      {
+        title: "مصانع الملابس والمغاسل الصناعية",
+        body: "خطوط الملابس الجاهزة ومحطات الكي والتشطيب ومغاسل الفنادق والمستشفيات التي تحتاج وحدات مكاوي وغلايات بخار مجمّعة وتحديث لوحات قابلة للصيانة.",
+      },
       {
         title: "آبار المياه والطلمبات",
         body: "مقاولو الحفر ومورّدو الطلمبات الغاطسة — لوحات DOL وستار/دلتا وسوفت ستارتر وVFD للآبار ومحطات الرفع.",
@@ -742,10 +788,6 @@ const ar = {
       {
         title: "التكييف وBMS ومكافحة الحريق",
         body: "لوحات محركات وBMS وإنذار / مكافحة حريق لحزم المقاولين التي تحتاج نهايات نظيفة ومخططات واضحة.",
-      },
-      {
-        title: "المصانع والملابس والمغاسل",
-        body: "فرق المصانع وخطوط الملابس والمغاسل الصناعية التي تحتاج لوحات توزيع وتحكم قابلة للصيانة ووحدات مكاوي وغلايات بخار مجمّعة.",
       },
       {
         title: "صانعو الماكينات",
@@ -863,7 +905,7 @@ const ar = {
         a: "نوع اللوحة (توزيع أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC أو مكاوي بخار/غلايات) وقدرة المحرك أو السخان أو ملاحظات الحمل/الأمبير والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
       },
       {
-        q: "هل تشتغلون لوحات تحكم بس؟",
+        q: "هل تعملون في لوحات التحكم فقط؟",
         a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة وتجميع مكاوي البخار الصناعية والغلايات — بنفس معايير الأسلاك والتوثيق.",
       },
       {
@@ -910,25 +952,29 @@ const ar = {
     whatsapp: "إرسال عبر واتساب",
     success: "تم الاستلام. سنتابع معك بخياري الفئتين.",
     successWhatsapp:
-      "اتفتح واتساب ببيانات طلبك — اضغط «إرسال» في واتساب عشان يوصلنا.",
+      "تم فتح واتساب ببيانات طلبك — اضغط «إرسال» في واتساب ليصلنا الطلب فوراً.",
     sending: "جارٍ الإرسال…",
     error:
-      "تعذّر إرسال النموذج. استخدم زر واتساب — بياناتك متعبّية جاهزة.",
+      "تعذّر إرسال النموذج. استخدم زر واتساب — بياناتك مُعبّأة وجاهزة للإرسال.",
     required: "مطلوب",
   },
   pages: {
     serviceEyebrow: "الحل",
     applicationsLabel: "تطبيقات شائعة",
     galleryLabel: "صور اللوحات",
-    gallerySupport: "صور لعائلة الحل دي.",
+    gallerySupport: "صور توضيحية لهذه الفئة من الحلول.",
     productEyebrow: "منتج",
     productGalleryLabel: "صور المنتج",
     productGallerySupport:
-      "صور خاصة بهذا المنتج فقط — مش صور ورشة عامة مشتركة.",
+      "صور خاصة بهذا المنتج فقط — وليست صور ورشة عامة مكررة.",
     photoReference: "صورة مرجعية",
+    previewPhoto: "معاينة",
+    closePreview: "إغلاق المعاينة",
+    prevPhoto: "الصورة السابقة",
+    nextPhoto: "الصورة التالية",
     photoPending: "صور أعمال حديثة عند الطلب",
     photoPendingNote:
-      "بنعرض صور حقيقية لكل نوع لوحة بس. اطلب على واتساب صور أعمال حديثة من النوع ده.",
+      "نعرض صوراً حقيقية خاصة بكل نوع لوحة فقط. اطلب عبر واتساب صوراً لأعمال حديثة من هذا النوع.",
     photoPendingCta: "اطلب الصور على واتساب",
     quoteThis: "اطلب مقايسة لهذا النوع",
     specsLabel: "المواصفات الفنية",
@@ -1028,7 +1074,7 @@ const ar = {
   },
   meta: {
     title:
-      "SH للأنظمة الكهربائية والتحكم | توزيع وATS وBMS وفاير — القاهرة",
+      "SH للأنظمة الكهربائية والتحكم | لوحات كهربائية ومكاوي بخار صناعية — القاهرة",
     description:
       "اطلب لوحات كهربائية بمقايسة بفئتين — توزيع وATS وVFD ومحركات وPLC وBMS وفاير وPFC ومكاوي بخار صناعية وغلايات. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
   },

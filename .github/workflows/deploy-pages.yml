@@ -35,6 +35,11 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Typecheck & lint
+        run: |
+          pnpm typecheck
+          pnpm lint
+
       - name: Build static site
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}

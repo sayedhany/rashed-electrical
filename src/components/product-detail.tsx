@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PhotoCreditBadge } from "@/components/photo-credit";
+import { PreviewableGalleryGrid } from "@/components/image-preview";
 import { PhotoPending } from "@/components/photo-pending";
 import { RichDetailSections } from "@/components/rich-detail-sections";
 import { whatsappUrl } from "@/lib/contact";
@@ -184,39 +184,22 @@ export function ProductDetail({
               </a>
             </div>
           ) : null}
-          <div
-            className={`mt-8 grid gap-3 ${
-              gallery.length === 1
-                ? "max-w-3xl"
-                : "sm:grid-cols-2 lg:grid-cols-3"
-            }`}
-          >
-            {gallery.map((src, index) => (
-              <div
-                key={`${src}-${index}`}
-                className={`group relative overflow-hidden bg-navy ${
-                  gallery.length === 1
-                    ? "aspect-[16/10]"
-                    : index === 0
-                      ? "aspect-[16/10] sm:col-span-2 lg:col-span-2"
-                      : "aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={assetPath(src)}
-                  alt={`${copy.title} — ${index + 1}`}
-                  fill
-                  sizes={
-                    gallery.length === 1 || index === 0
-                      ? "(max-width: 640px) 100vw, 66vw"
-                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  }
-                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <PhotoCreditBadge src={src} label={t.pages.photoReference} />
-              </div>
-            ))}
-          </div>
+          <PreviewableGalleryGrid
+            items={gallery.map((src, index) => ({
+              src,
+              alt: `${copy.title} — ${index + 1}`,
+              caption: copy.title,
+            }))}
+            locale={locale}
+            singleMaxWidth
+            labels={{
+              preview: t.pages.previewPhoto,
+              close: t.pages.closePreview,
+              prev: t.pages.prevPhoto,
+              next: t.pages.nextPhoto,
+              reference: t.pages.photoReference,
+            }}
+          />
         </div>
       </section>
 

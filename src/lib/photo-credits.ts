@@ -6,22 +6,10 @@ export type PhotoCredit = {
 
 /** Third-party reference photos (Wikimedia Commons). CC BY / BY-SA require visible attribution. */
 export const photoCredits: Record<string, PhotoCredit> = {
-  "/products/bms.jpg": {
-    author: "iSys.PL",
-    license: "Attribution",
-    source:
-      "https://commons.wikimedia.org/wiki/File:EHouse_PRO_Building_Management_System_for_Central-switchboard.jpg",
-  },
   "/products/fire-alarm.jpg": {
     author: "Valenzuela400",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Fire_alarm_control_panelB.jpg",
-  },
-  "/products/fire-alarm-2.jpg": {
-    author: "Connor C.",
-    license: "CC0",
-    source:
-      "https://commons.wikimedia.org/wiki/File:SMS_Senator_Fire_Alarm_Control_Panel.jpg",
   },
   "/products/firefighting.jpg": {
     author: "Kgbo",

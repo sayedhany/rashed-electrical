@@ -78,7 +78,7 @@ export default async function LocaleLayout({
         url: pageUrl,
         telephone: contact.phoneTel,
         email: contact.email,
-        image: `${site}/hero.jpg`,
+        image: `${site}/hero-web.jpg`,
         description: t.meta.description,
         priceRange: "$$",
         areaServed: [

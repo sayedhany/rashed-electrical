@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import json
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -25,124 +26,14 @@ MUTED = (90, 107, 125)
 WHITE = (255, 255, 255)
 LINE = (216, 222, 230)
 
-# Image paths relative to public/
+# Loaded from single-source catalog data shared with Next.js (src/data/catalog-prices.json)
+_CATALOG_RAW = json.loads((ROOT / "src" / "data" / "catalog-prices.json").read_text(encoding="utf-8"))
 PRODUCTS = [
     {
-        "image": "products/dol.jpg",
-        "en": "DOL motor panel",
-        "ar": "لوحة تشغيل مباشر (DOL)",
-        "spec_en": "Typical 5.5–15 kW · contactor + protection",
-        "spec_ar": "عادة 5.5–15 كيلووات · كونتاكتور وحمايات",
-        "price": "8,000 – 18,000 EGP",
-    },
-    {
-        "image": "products/star-delta.jpg",
-        "en": "Star/Delta starter panel",
-        "ar": "لوحة ستار/دلتا",
-        "spec_en": "Typical 15–37 kW · reduced-voltage start",
-        "spec_ar": "عادة 15–37 كيلووات · تشغيل بجهد مخفّض",
-        "price": "15,000 – 35,000 EGP",
-    },
-    {
-        "image": "products/soft-starter.jpg",
-        "en": "Soft starter panel",
-        "ar": "لوحة سوفت ستارتر",
-        "spec_en": "Electronic soft start · pumps & conveyors",
-        "spec_ar": "تشغيل ناعم إلكتروني · مضخات وسيور",
-        "price": "25,000 – 55,000 EGP",
-    },
-    {
-        "image": "products/vfd.jpg",
-        "en": "VFD / inverter panel",
-        "ar": "لوحة محول تردد (VFD)",
-        "spec_en": "Speed control · deep-well & process pumps",
-        "spec_ar": "تحكم في السرعة · آبار ومضخات عمليات",
-        "price": "30,000 – 85,000 EGP",
-    },
-    {
-        "image": "products/abb-vfd.jpg",
-        "en": "VFD panel — Tier 1 drive example",
-        "ar": "لوحة VFD — مثال درايف الفئة الأولى",
-        "spec_en": "ABB-class inverter duty · premium path",
-        "spec_ar": "إنفرتر فئة ممتازة · مسار Premium",
-        "price": "45,000 – 120,000 EGP",
-    },
-    {
-        "image": "products/ats.jpg",
-        "en": "ATS transfer panel",
-        "ar": "لوحة تحويل تلقائي (ATS)",
-        "spec_en": "Typical 100–400 A · grid ↔ generator",
-        "spec_ar": "عادة 100–400 أمبير · شبكة ↔ مولد",
-        "price": "28,000 – 75,000 EGP",
-    },
-    {
-        "image": "products/plc.jpg",
-        "en": "PLC / HMI panel",
-        "ar": "لوحة PLC / HMI",
-        "spec_en": "Machine & irrigation automation — scope-based",
-        "spec_ar": "أتمتة ماكينات وري — حسب نطاق العمل",
-        "price": "45,000 – 140,000 EGP",
-    },
-    {
-        "image": "workshop/switchgear.jpg",
-        "en": "Main distribution board (MDB)",
-        "ar": "لوحة توزيع رئيسية (MDB)",
-        "spec_en": "Incoming supply · main feeders & protection",
-        "spec_ar": "تغذية واردة · مغذيات رئيسية وحماية",
-        "price": "35,000 – 150,000 EGP",
-    },
-    {
-        "image": "products/wiring.jpg",
-        "en": "Sub distribution board (SDB / DB)",
-        "ar": "لوحة توزيع فرعية (SDB / DB)",
-        "spec_en": "Sub feeders · lighting and power circuits",
-        "spec_ar": "مغذيات فرعية · دوائر إضاءة وقوى",
-        "price": "18,000 – 75,000 EGP",
-    },
-    {
-        "image": "products/bms.jpg",
-        "credit": "Reference photo · iSys.PL · Wikimedia Commons",
-        "en": "BMS panel",
-        "ar": "لوحة BMS",
-        "spec_en": "Building management · HVAC & metering I/O",
-        "spec_ar": "إدارة المباني · I/O تكييف وعدّادات",
-        "price": "40,000 – 130,000 EGP",
-    },
-    {
-        "image": "products/fire-alarm-2.jpg",
-        "credit": "Reference photo · Connor C. · CC0 · Wikimedia Commons",
-        "en": "Fire alarm interface panel",
-        "ar": "لوحة إنذار حريق",
-        "spec_en": "Fire alarm interface · contractor packages",
-        "spec_ar": "واجهة إنذار حريق · حزم المقاولين",
-        "price": "25,000 – 90,000 EGP",
-    },
-    {
-        "image": "products/firefighting.jpg",
-        "credit": "Reference photo · Kgbo · CC BY-SA 4.0 · Commons",
-        "en": "Firefighting pump / zone panel",
-        "ar": "لوحة طلمبات / مناطق مكافحة حريق",
-        "spec_en": "Fire pumps & zones · contractor packages",
-        "spec_ar": "طلمبات ومناطق حريق · حزم المقاولين",
-        "price": "30,000 – 110,000 EGP",
-    },
-    {
-        "image": "products/pfc.jpg",
-        "credit": "Reference photo · Diegopd · Public domain · Wikimedia Commons",
-        "en": "Power factor correction panel",
-        "ar": "لوحة تحسين معامل القدرة",
-        "spec_en": "Capacitor bank · utility PF duty",
-        "spec_ar": "بنك مكثفات · واجب معامل القدرة",
-        "price": "22,000 – 80,000 EGP",
-    },
-    {
-        "image": "products/steam-iron.jpg",
-        "en": "Industrial steam iron & boiler unit",
-        "ar": "مكواة بخار صناعية ووحدة غلاية",
-        "spec_en": "Garment & laundry duty · 2–36 kW heater & steam control",
-        "spec_ar": "مصانع ملابس ومغاسل · تحكم سخان وبخار 2–36 كيلووات",
-        "price": "6,000 – 25,000 EGP",
-    },
+        **item,
+        "price": f"{item['priceMin']:,} – {item['priceMax']:,} EGP",
+    }
+    for item in _CATALOG_RAW
 ]
 
 SOLUTIONS = [
@@ -150,6 +41,11 @@ SOLUTIONS = [
         "Electrical distribution",
         "لوحات التوزيع الكهربائية",
         "MDB, SDB, and DB panels for lighting and power — industrial and commercial sites.",
+    ),
+    (
+        "Industrial steam irons & boilers",
+        "مكاوي البخار الصناعية والغلايات",
+        "Core workshop line: steam irons, 2–36 kW+ electric boilers, and IP54 heating control panels for garment factories & laundries.",
     ),
     (
         "Motor & pump control",
@@ -185,11 +81,6 @@ SOLUTIONS = [
         "Power factor correction",
         "تحسين معامل القدرة",
         "Capacitor bank panels to cut utility penalties and stabilize industrial loads.",
-    ),
-    (
-        "Industrial steam irons & boilers",
-        "مكاوي البخار الصناعية والغلايات",
-        "Steam irons, electric boiler units (2–36 kW+), and IP54 heating control panels for garment factories and laundries.",
     ),
 ]
 
@@ -322,9 +213,10 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         5.5,
-        "Electrical and control panels — distribution, motor/ATS/VFD/PLC, BMS, "
-        "and fire — for contractors across Greater Cairo. Neat wiring, genuine "
-        "components, dual-tier quotes.",
+        "Electrical panels & industrial steam-iron / boiler assemblies — "
+        "distribution, steam boilers, motor/ATS/VFD/PLC, BMS, and fire — "
+        "for factories and contractors across Greater Cairo. Neat wiring, "
+        "genuine components, dual-tier quotes.",
     )
 
     pdf.set_xy(18, 132)
@@ -332,8 +224,9 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         6,
-        "لوحات كهربائية وتحكم — توزيع وكنترول وATS وVFD وPLC وBMS وفاير — "
-        "للمقاولين في القاهرة الكبرى. توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.",
+        "لوحات كهربائية وتجميع مكاوي البخار الصناعية والغلايات — توزيع وغلايات بخار "
+        "وكنترول وATS وVFD وPLC وBMS وفاير — للمصانع والمقاولين في القاهرة الكبرى. "
+        "توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.",
         align=Align.R,
     )
 

@@ -3,10 +3,10 @@
 ## 1. Brand Identity & Overview
 - **Company Name:** SH Electrical & Control Systems
 - **Arabic Name:** SH للأنظمة الكهربائية والتحكم
-- **Tagline:** Electrical Panels • Control • ATS • BMS • Fire
+- **Tagline:** Electrical Panels • Control • ATS • BMS • Steam Irons
 - **Founder:** El-Sayed Hany Mohamed El-Sayed Rashed
 - **Location / Market:** Greater Cairo & Industrial Zones, Egypt (El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, Ismailia Desert Road).
-- **Business Model:** Electrical & control panel building — distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, fire alarm & firefighting panels — plus design, assembly, testing, and commissioning.
+- **Business Model:** Electrical & control panel building + industrial steam iron & boiler assembly — distribution boards, industrial steam irons & 2–36 kW+ boilers for garment factories and laundries, motor/ATS/VFD/PLC control, BMS cabinets, fire alarm & firefighting panels — plus design, assembly, testing, and commissioning.
 - **Brand Color Palette:**
   - Primary Color: Deep Navy Blue (`#0F233C`) — conveys engineering trust, stability, and precision.
   - Accent Color: Industrial Safety Orange (`#F26522`) — conveys power, energy, and control.

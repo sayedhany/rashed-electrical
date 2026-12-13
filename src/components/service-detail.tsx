@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PhotoCreditBadge } from "@/components/photo-credit";
+import { PreviewableGalleryGrid } from "@/components/image-preview";
 import { RichDetailSections } from "@/components/rich-detail-sections";
+import { SteamBoilerEstimator } from "@/components/steam-boiler-estimator";
 import { whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -121,6 +122,10 @@ export function ServiceDetail({
 
       <RichDetailSections copy={copy} t={t} />
 
+      {service.slug === "steam-iron" ? (
+        <SteamBoilerEstimator locale={locale} />
+      ) : null}
+
       {service.gallery.length > 0 ? (
         <section className="border-t border-[color:var(--color-line)] bg-slate">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -128,31 +133,21 @@ export function ServiceDetail({
               {t.pages.galleryLabel}
             </h2>
             <p className="mt-2 max-w-2xl text-muted">{t.pages.gallerySupport}</p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {service.gallery.map((src, index) => (
-                <div
-                  key={`${src}-${index}`}
-                  className={`group relative overflow-hidden bg-navy ${
-                    index === 0
-                      ? "aspect-[16/10] sm:col-span-2 lg:col-span-2"
-                      : "aspect-[4/3]"
-                  }`}
-                >
-                  <Image
-                    src={assetPath(src)}
-                    alt={`${copy.title} — ${index + 1}`}
-                    fill
-                    sizes={
-                      index === 0
-                        ? "(max-width: 640px) 100vw, 66vw"
-                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    }
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <PhotoCreditBadge src={src} label={t.pages.photoReference} />
-                </div>
-              ))}
-            </div>
+            <PreviewableGalleryGrid
+              items={service.gallery.map((src, index) => ({
+                src,
+                alt: `${copy.title} — ${index + 1}`,
+                caption: copy.title,
+              }))}
+              locale={locale}
+              labels={{
+                preview: t.pages.previewPhoto,
+                close: t.pages.closePreview,
+                prev: t.pages.prevPhoto,
+                next: t.pages.nextPhoto,
+                reference: t.pages.photoReference,
+              }}
+            />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={quoteHref} className="btn btn-primary">
                 {t.pages.quoteThis}

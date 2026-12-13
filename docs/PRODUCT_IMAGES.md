@@ -5,11 +5,6 @@ Downloaded for the common-products section after Arabic search terms:
 | Product (AR) | File | Source |
 |--------------|------|--------|
 | لوحة تشغيل مباشر (DOL) | `public/products/dol.jpg` | Wikimedia — Electrical Control Panel (True Logic) |
-| لوحة ستار/دلتا | `public/products/star-delta.jpg` | Wikimedia — Control panel under test (True Logic) |
-| لوحة سوفت ستارتر | `public/products/soft-starter.jpg` | Wikimedia — Motor Control Center 480 V |
-| لوحة محول تردد (VFD) | `public/products/vfd.jpg` | Wikimedia — Siemens VFD |
-| لوحة تحويل تلقائي (ATS) | `public/products/ats.jpg` | Wikimedia — Neat industrial panel wiring |
-| لوحة PLC / HMI | `public/products/plc.jpg` | Wikimedia — PLC Control Panel |
 
 ## Reference photos with required attribution
 
@@ -17,9 +12,7 @@ Not SH builds. Credits are shown on the image (site galleries via `src/lib/photo
 
 | Product / solution | File | Commons file | Author | License |
 |--------------------|------|--------------|--------|---------|
-| BMS | `public/products/bms.jpg` | [EHouse PRO BMS central switchboard](https://commons.wikimedia.org/wiki/File:EHouse_PRO_Building_Management_System_for_Central-switchboard.jpg) | iSys.PL | Attribution |
 | Fire alarm | `public/products/fire-alarm.jpg` | [Fire alarm control panelB](https://commons.wikimedia.org/wiki/File:Fire_alarm_control_panelB.jpg) | Valenzuela400 | CC BY-SA 4.0 |
-| Fire alarm (gallery, PDF) | `public/products/fire-alarm-2.jpg` | [SMS Senator Fire Alarm Control Panel](https://commons.wikimedia.org/wiki/File:SMS_Senator_Fire_Alarm_Control_Panel.jpg) | Connor C. | CC0 |
 | Firefighting pumps | `public/products/firefighting.jpg` | [Fire Pump Room, Brisbane, 2021](https://commons.wikimedia.org/wiki/File:Fire_Pump_Room,_Brisbane,_2021.jpg) | Kgbo | CC BY-SA 4.0 |
 | PFC | `public/products/pfc.jpg` | [Quadrorifasamento](https://commons.wikimedia.org/wiki/File:Quadrorifasamento.JPG) | Diegopd | Public domain |
 | PFC (gallery) | `public/products/pfc-cabinet.jpg` | [Cos Phi Verbetering](https://commons.wikimedia.org/wiki/File:Cos_Phi_Verbetering.jpg) | SirDauwe | CC BY-SA 4.0 |
@@ -29,6 +22,16 @@ Not SH builds. Credits are shown on the image (site galleries via `src/lib/photo
 
 | Product / solution | File | Description |
 |--------------------|------|-------------|
+| Star/Delta starter | `public/products/star-delta.jpg` | Open Star/Delta panel (MCCB, Main/Delta/Star contactors, overload, timer) |
+| Soft starter | `public/products/soft-starter.jpg` | Open electronic soft starter panel with bypass contactor & MCCB |
+| VFD / inverter | `public/products/vfd.jpg` | Open VFD pump/motor control panel with cooling filter & numbered wiring |
+| VFD Tier 1 | `public/products/abb-vfd.jpg` | Floor-standing heavy-duty Tier-1 VFD cabinet in workshop |
+| ATS transfer | `public/products/ats.jpg` | Open 4-pole ATS panel with phase-sleeved copper busbars & ATS controller |
+| PLC / HMI | `public/products/plc.jpg` | Open PLC/HMI automation cabinet with I/O modules & door touchscreen |
+| MDB | `public/workshop/switchgear.jpg` | Open floor-standing MDB switchboard with copper busbars & MCCBs |
+| SDB / DB | `public/products/wiring.jpg` | Open wall-mounted SDB with 4-pole main MCCB, MCB/RCCB rows & brass bars |
+| BMS | `public/products/bms.jpg` | Open BMS/HVAC control cabinet with DDC/BACnet controllers & I/O terminals |
+| Fire alarm (gallery, PDF) | `public/products/fire-alarm-2.jpg` | Clean red steel fire alarm interface cabinet with top cable glands |
 | Steam iron & boiler | `public/products/steam-iron.jpg` | Industrial electric steam boiler + steam iron + control box |
 | Steam iron & boiler (gallery) | `public/products/steam-iron-panel.jpg` | Boiler control panel interior (PID, MCB, contactor, numbered wiring) |
 | Steam iron & boiler (gallery) | `public/products/steam-iron-pressing.jpg` | Garment factory steam pressing table + floor boiler unit |

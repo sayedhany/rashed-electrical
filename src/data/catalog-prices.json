@@ -1,0 +1,144 @@
+[
+  {
+    "id": "steam-iron",
+    "image": "products/steam-iron.jpg",
+    "en": "Industrial steam iron & boiler unit",
+    "ar": "مكواة بخار صناعية ووحدة غلاية",
+    "spec_en": "Garment & laundry duty · 2–36 kW heater & steam control",
+    "spec_ar": "مصانع ملابس ومغاسل · تحكم سخان وبخار 2–36 كيلووات",
+    "priceMin": 6000,
+    "priceMax": 25000
+  },
+  {
+    "id": "dol",
+    "image": "products/dol.jpg",
+    "en": "DOL motor panel",
+    "ar": "لوحة تشغيل مباشر (DOL)",
+    "spec_en": "Typical 5.5–15 kW · contactor + protection",
+    "spec_ar": "عادة 5.5–15 كيلووات · كونتاكتور وحمايات",
+    "priceMin": 8000,
+    "priceMax": 18000
+  },
+  {
+    "id": "star-delta",
+    "image": "products/star-delta.jpg",
+    "en": "Star/Delta starter panel",
+    "ar": "لوحة ستار/دلتا",
+    "spec_en": "Typical 15–37 kW · reduced-voltage start",
+    "spec_ar": "عادة 15–37 كيلووات · تشغيل بجهد مخفّض",
+    "priceMin": 15000,
+    "priceMax": 35000
+  },
+  {
+    "id": "soft-starter",
+    "image": "products/soft-starter.jpg",
+    "en": "Soft starter panel",
+    "ar": "لوحة سوفت ستارتر",
+    "spec_en": "Electronic soft start · pumps & conveyors",
+    "spec_ar": "تشغيل ناعم إلكتروني · مضخات وسيور",
+    "priceMin": 25000,
+    "priceMax": 55000
+  },
+  {
+    "id": "vfd",
+    "image": "products/vfd.jpg",
+    "en": "VFD / inverter panel",
+    "ar": "لوحة محول تردد (VFD)",
+    "spec_en": "Speed control · deep-well & process pumps",
+    "spec_ar": "تحكم في السرعة · آبار ومضخات عمليات",
+    "priceMin": 30000,
+    "priceMax": 85000
+  },
+  {
+    "id": "vfd-abb",
+    "image": "products/abb-vfd.jpg",
+    "en": "VFD panel — Tier 1 drive example",
+    "ar": "لوحة VFD — مثال درايف الفئة الأولى",
+    "spec_en": "ABB-class inverter duty · premium path",
+    "spec_ar": "إنفرتر فئة ممتازة · مسار Premium",
+    "priceMin": 45000,
+    "priceMax": 120000
+  },
+  {
+    "id": "ats",
+    "image": "products/ats.jpg",
+    "en": "ATS transfer panel",
+    "ar": "لوحة تحويل تلقائي (ATS)",
+    "spec_en": "Typical 100–400 A · grid ↔ generator",
+    "spec_ar": "عادة 100–400 أمبير · شبكة ↔ مولد",
+    "priceMin": 28000,
+    "priceMax": 75000
+  },
+  {
+    "id": "plc",
+    "image": "products/plc.jpg",
+    "en": "PLC / HMI panel",
+    "ar": "لوحة PLC / HMI",
+    "spec_en": "Machine & irrigation automation — scope-based",
+    "spec_ar": "أتمتة ماكينات وري — حسب نطاق العمل",
+    "priceMin": 45000,
+    "priceMax": 140000
+  },
+  {
+    "id": "distribution-mdb",
+    "image": "workshop/switchgear.jpg",
+    "en": "Main distribution board (MDB)",
+    "ar": "لوحة توزيع رئيسية (MDB)",
+    "spec_en": "Incoming supply · main feeders & protection",
+    "spec_ar": "تغذية واردة · مغذيات رئيسية وحماية",
+    "priceMin": 35000,
+    "priceMax": 150000
+  },
+  {
+    "id": "distribution-sdb",
+    "image": "products/wiring.jpg",
+    "en": "Sub distribution board (SDB / DB)",
+    "ar": "لوحة توزيع فرعية (SDB / DB)",
+    "spec_en": "Sub feeders · lighting and power circuits",
+    "spec_ar": "مغذيات فرعية · دوائر إضاءة وقوى",
+    "priceMin": 18000,
+    "priceMax": 75000
+  },
+  {
+    "id": "bms",
+    "image": "products/bms.jpg",
+    "en": "BMS panel",
+    "ar": "لوحة BMS",
+    "spec_en": "Building management · HVAC & metering I/O",
+    "spec_ar": "إدارة المباني · I/O تكييف وعدّادات",
+    "priceMin": 40000,
+    "priceMax": 130000
+  },
+  {
+    "id": "fire-alarm",
+    "image": "products/fire-alarm-2.jpg",
+    "en": "Fire alarm interface panel",
+    "ar": "لوحة إنذار حريق",
+    "spec_en": "Fire alarm interface · contractor packages",
+    "spec_ar": "واجهة إنذار حريق · حزم المقاولين",
+    "priceMin": 25000,
+    "priceMax": 90000
+  },
+  {
+    "id": "firefighting",
+    "image": "products/firefighting.jpg",
+    "credit": "Reference photo · Kgbo · CC BY-SA 4.0 · Commons",
+    "en": "Firefighting pump / zone panel",
+    "ar": "لوحة طلمبات / مناطق مكافحة حريق",
+    "spec_en": "Fire pumps & zones · contractor packages",
+    "spec_ar": "طلمبات ومناطق حريق · حزم المقاولين",
+    "priceMin": 30000,
+    "priceMax": 110000
+  },
+  {
+    "id": "pfc",
+    "image": "products/pfc.jpg",
+    "credit": "Reference photo · Diegopd · Public domain · Wikimedia Commons",
+    "en": "Power factor correction panel",
+    "ar": "لوحة تحسين معامل القدرة",
+    "spec_en": "Capacitor bank · utility PF duty",
+    "spec_ar": "بنك مكثفات · واجب معامل القدرة",
+    "priceMin": 22000,
+    "priceMax": 80000
+  }
+]

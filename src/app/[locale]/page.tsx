@@ -9,6 +9,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Solutions } from "@/components/solutions";
+import { SteamIronSpotlight } from "@/components/steam-iron-spotlight";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { Why } from "@/components/why";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -54,6 +55,9 @@ export default async function HomePage({
         </Reveal>
         <Reveal delay={40}>
           <Solutions locale={locale} t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <SteamIronSpotlight locale={locale} t={t} />
         </Reveal>
         <Reveal className="reveal-scale" delay={60}>
           <CtaBand locale={locale} t={t} quoteHref="#quote" />

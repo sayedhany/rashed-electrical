@@ -39,6 +39,12 @@ export function PageHeader({
             {t.nav.solutions}
           </Link>
           <Link
+            href={`${base}/steam-iron/`}
+            className="hidden text-sm font-semibold text-orange hover:text-white md:inline"
+          >
+            {t.nav.steamIron}
+          </Link>
+          <Link
             href={`${base}/products/`}
             className="hidden text-sm text-white/85 hover:text-white md:inline"
           >

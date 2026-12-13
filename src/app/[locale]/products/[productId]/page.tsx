@@ -75,9 +75,85 @@ export default async function ProductPage({
   const product = getProduct(productId);
   if (!product) notFound();
   const t = getMessages(locale);
+  const copy = productCopy(product, locale);
+  const site = getSiteUrl();
+  const pageUrl = `${site}/${locale}/products/${productId}/`;
+  const imageUrl = product.image
+    ? `${site}${product.image}`
+    : `${site}/hero-web.jpg`;
+
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: copy.title,
+      description: copy.body,
+      image: product.gallery.length > 0
+        ? product.gallery.map((src) => `${site}${src}`)
+        : [imageUrl],
+      brand: {
+        "@type": "Brand",
+        name: "SH Electrical & Control Systems",
+      },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: product.currency,
+        lowPrice: product.priceMin,
+        highPrice: product.priceMax,
+        offerCount: 2,
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
+        seller: { "@id": `${site}/#business` },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: t.nav.home,
+          item: `${site}/${locale}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: t.nav.products,
+          item: `${site}/${locale}/products/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: copy.title,
+          item: pageUrl,
+        },
+      ],
+    },
+  ];
+
+  if (copy.faqs && copy.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: copy.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path={`products/${productId}`} />
       <main className="overflow-x-clip">
         <ProductDetail locale={locale} t={t} product={product} />
