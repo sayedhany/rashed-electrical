@@ -59,11 +59,11 @@ export default async function HomePage({
         <Reveal delay={40}>
           <SteamIronSpotlight locale={locale} t={t} />
         </Reveal>
-        <Reveal className="reveal-scale" delay={60}>
-          <CtaBand locale={locale} t={t} quoteHref="#quote" />
-        </Reveal>
         <Reveal delay={40}>
           <PoweredBy t={t} />
+        </Reveal>
+        <Reveal className="reveal-scale" delay={60}>
+          <CtaBand locale={locale} t={t} quoteHref="#quote" />
         </Reveal>
         <Reveal delay={40}>
           <Faq t={t} />

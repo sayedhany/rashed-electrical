@@ -15,24 +15,6 @@ export function Why({ t, locale }: { t: Messages; locale: Locale }) {
           <p className="mt-3 text-muted">{t.why.support}</p>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.why.reasons.map((item, index) => (
-            <Reveal
-              key={item.title}
-              as="li"
-              delay={index * 70}
-              className="border border-[color:var(--color-line)] bg-white p-5"
-            >
-              <h3 className="font-display text-base font-semibold text-navy">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {item.body}
-              </p>
-            </Reveal>
-          ))}
-        </ul>
-
         <div className="mt-10 grid gap-0 overflow-hidden border border-[color:var(--color-line)] bg-white lg:grid-cols-2">
           <Reveal delay={60} className="h-full">
             <article className="h-full border-b border-[color:var(--color-line)] p-6 sm:p-8 lg:border-e lg:border-b-0">

@@ -6,7 +6,7 @@ export function Faq({ t }: { t: Messages }) {
     <section id="faq" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="sheet-index">05 — {t.faq.eyebrow}</p>
+          <p className="sheet-index">06 — {t.faq.eyebrow}</p>
           <h2 className="font-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {t.faq.title}
           </h2>
@@ -15,8 +15,12 @@ export function Faq({ t }: { t: Messages }) {
 
         <div className="mt-10 border border-[color:var(--color-line)] bg-white">
           {t.faq.items.map((item, index) => (
-            <Reveal key={item.q} delay={index * 55}>
-              <details className="group border-b border-[color:var(--color-line)] last:border-b-0">
+            <Reveal
+              key={item.q}
+              delay={index * 55}
+              className="border-b border-[color:var(--color-line)] last:border-b-0"
+            >
+              <details className="group">
                 <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-navy marker:content-none [&::-webkit-details-marker]:hidden sm:px-6">
                   <span className="flex items-start justify-between gap-4">
                     {item.q}

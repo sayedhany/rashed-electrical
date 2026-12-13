@@ -51,7 +51,7 @@ export function SteamIronSpotlight({
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
-              {s.eyebrow}
+              04 — {s.eyebrow}
             </p>
             <h2 className="font-display mt-3 text-2xl font-bold text-balance sm:text-4xl">
               {s.title}

@@ -13,6 +13,8 @@ type SizingOption = {
   labelAr: string;
   kwEn: string;
   kwAr: string;
+  defaultKw: string;
+  defaultVoltage: "220v" | "380v";
   voltageEn: string;
   voltageAr: string;
   protectionsEn: string;
@@ -28,6 +30,8 @@ const OPTIONS: readonly SizingOption[] = [
     labelAr: "مكواة واحدة (غرفة عينات / أتيليه)",
     kwEn: "2 – 3.5 kW",
     kwAr: "2 – 3.5 كيلووات",
+    defaultKw: "3.5",
+    defaultVoltage: "220v",
     voltageEn: "220V 1-Phase",
     voltageAr: "220 فولت — 1 فاز",
     protectionsEn: "MCB, thermostat, pressure switch, safety valve, brass solenoid",
@@ -41,6 +45,8 @@ const OPTIONS: readonly SizingOption[] = [
     labelAr: "مكواتان (خط إنتاج ملابس)",
     kwEn: "4.5 – 6 kW",
     kwAr: "4.5 – 6 كيلووات",
+    defaultKw: "6",
+    defaultVoltage: "380v",
     voltageEn: "380V 3-Phase",
     voltageAr: "380 فولت — 3 فاز",
     protectionsEn: "AC-3 contactor, thermal overload, low-water cutoff, pump auto-fill, dual solenoids",
@@ -54,6 +60,8 @@ const OPTIONS: readonly SizingOption[] = [
     labelAr: "3–4 مكاوٍ (خط متوسط / مغسلة)",
     kwEn: "9 – 12 kW",
     kwAr: "9 – 12 كيلووات",
+    defaultKw: "12",
+    defaultVoltage: "380v",
     voltageEn: "380V 3-Phase (stepped stages)",
     voltageAr: "380 فولت — 3 فاز (مراحل تسخين)",
     protectionsEn: "2-stage contactors, PID temperature controller, low-water relay, phase-sequence protection",
@@ -67,6 +75,8 @@ const OPTIONS: readonly SizingOption[] = [
     labelAr: "5–12+ مكواة (غلاية مركزية / فندق)",
     kwEn: "18 – 36 kW+",
     kwAr: "18 – 36+ كيلووات",
+    defaultKw: "24",
+    defaultVoltage: "380v",
     voltageEn: "380V 3-Phase (multi-stage bank)",
     voltageAr: "380 فولت — 3 فاز (بنك سخانات متعدد)",
     protectionsEn: "Stepped heater bank, MCCB + E-Stop, IP54 floor cabinet, dual pressure/thermal interlocks",
@@ -80,6 +90,8 @@ const OPTIONS: readonly SizingOption[] = [
     labelAr: "لوحة تحكم بديلة فقط (لغلاية قائمة)",
     kwEn: "Custom kW (2–36 kW+)",
     kwAr: "حسب قدرة السخانات (2–36+ كيلووات)",
+    defaultKw: "",
+    defaultVoltage: "380v",
     voltageEn: "220V 1-Phase or 380V 3-Phase",
     voltageAr: "220 فولت 1 فاز أو 380 فولت 3 فاز",
     protectionsEn: "Drop-in IP54 pre-wired cabinet, numbered silicone leads, As-Built schematic for fast reconnection",
@@ -253,7 +265,7 @@ export function SteamBoilerEstimator({ locale }: { locale: Locale }) {
                 {isAr ? "أرسل التوصية على واتساب" : "Send spec on WhatsApp"}
               </a>
               <Link
-                href={`/${locale}/quote/?panel=steam-iron`}
+                href={`/${locale}/quote/?panel=steam-iron${selected.defaultKw ? `&power=${selected.defaultKw}` : ""}&unit=kw&tier=${tier}&voltage=${selected.defaultVoltage}`}
                 className="btn btn-ghost flex-1 text-center"
               >
                 {isAr ? "نموذج المقايسة" : "Quote form"}

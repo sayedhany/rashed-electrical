@@ -21,9 +21,9 @@ const en = {
   },
   hero: {
     headline:
-      "Electrical panels, industrial steam irons & boiler control — dual-tier quotes, neat wiring, ready for site.",
+      "Electrical panels & industrial steam boilers — built neat, quoted two ways.",
     support:
-      "Distribution boards, industrial steam irons & boiler assemblies for garment factories and laundries, plus motor/ATS/VFD/PLC control, BMS, and fire panels across Greater Cairo. Design, assembly, testing, and commissioning with genuine components.",
+      "Distribution boards, industrial steam irons & 2–36 kW+ boilers, motor/ATS/VFD/PLC control, BMS, and fire panels across Greater Cairo.",
     cta: "Request a Quote",
     whatsapp: "WhatsApp",
   },
@@ -183,14 +183,14 @@ const en = {
       "Hello — I need a quote for industrial steam irons / boiler control units (quantity + heater kW).",
   },
   ctaBand: {
-    eyebrow: "Ready to price a panel?",
-    title: "Send panel type and load notes — get Economic + Premium options.",
+    eyebrow: "Ready to price a panel or boiler?",
+    title: "Send your panel or steam-iron brief — get Economic + Premium options.",
     support:
       "WhatsApp for a fast brief, or use the form for a structured dual-tier quote request.",
     cta: "Request a Quote",
     whatsapp: "Message on WhatsApp",
     whatsappPrefill:
-      "Hello — I need a dual-tier electrical panel quote (panel type + load / motor notes).",
+      "Hello — I need a dual-tier quote for electrical panels or industrial steam irons / boilers.",
   },
   coverage: {
     eyebrow: "Service area",
@@ -211,7 +211,7 @@ const en = {
   stickyWhatsapp: {
     label: "WhatsApp quote",
     prefill:
-      "Hello from the SH website — I need an electrical panel quote.",
+      "Hello from the SH website — I need a quote for electrical panels or industrial steam irons / boilers.",
   },
   products: {
     eyebrow: "Catalog",
@@ -355,24 +355,24 @@ const en = {
     support: "Straight answers before you send motor data or a single-line sketch.",
     items: [
       {
+        q: "Do you assemble industrial steam irons and boiler control panels?",
+        a: "Yes — it is a core specialty at SH. We assemble complete 2–36 kW+ steam-iron boiler units for garment factories and commercial laundries, as well as drop-in IP54 replacement control panels with low-water protection and heat-resistant numbered wiring.",
+      },
+      {
         q: "What is Economic vs Premium?",
         a: "Both use genuine industrial brands. Premium (Tier 1) typically Schneider, ABB, Siemens, or Omron. Economic (Tier 2) uses cost-effective industrial lines such as LS, CHINT, Delta, Lovato, Tense, Mean Well, and Elsewedy cables — chosen for the same duty at a tighter budget.",
       },
       {
         q: "What do you need for a quote?",
-        a: "Panel type (distribution, motor, ATS, VFD, PLC, BMS, fire, PFC, or steam-iron / boiler), motor or heater power / load notes, supply voltage, preferred brand tier, and project location. A single-line diagram or datasheet speeds things up.",
+        a: "Panel type (distribution, steam-iron / boiler, motor, ATS, VFD, PLC, BMS, fire, or PFC), motor or heater power / load notes, supply voltage (220V or 380V), preferred brand tier, and project location. A single-line diagram or datasheet speeds things up.",
       },
       {
         q: "Do you only build control panels?",
-        a: "No. We build the full electrical panel scope — distribution boards (MDB/SDB/DB), motor and ATS/VFD/PLC control, BMS cabinets, fire alarm and firefighting panels, power-factor correction, and industrial steam-iron / boiler assemblies — with the same wiring and documentation standards.",
+        a: "No. We build the full electrical panel scope — distribution boards (MDB/SDB/DB), industrial steam-iron / boiler assemblies, motor and ATS/VFD/PLC control, BMS cabinets, fire alarm and firefighting panels, and power-factor correction — with the same wiring and documentation standards.",
       },
       {
         q: "Are the website prices fixed?",
-        a: "No. Catalog ranges are indicative starting bands. Final price depends on enclosure size, amperage, brand tier, and site options. We confirm both Economic and Premium after your brief.",
-      },
-      {
-        q: "How fast can I get a reply?",
-        a: "WhatsApp is the fastest channel for a first reply. Use the form if you want a structured dual-tier request with panel type and motor size on record.",
+        a: "No. Catalog ranges are indicative starting bands. Final price depends on enclosure size, amperage or heater kW, brand tier, and site options. We confirm both Economic and Premium after your brief.",
       },
       {
         q: "What does the 1-year warranty cover?",
@@ -386,10 +386,6 @@ const en = {
         q: "Which areas do you cover?",
         a: "Greater Cairo and industrial zones including El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, and Ismailia Desert Road. Other governorates by arrangement.",
       },
-      {
-        q: "Can I request only Economic or only Premium?",
-        a: "Yes. Prefer one tier and we quote that path. Dual-tier is offered so you can compare before you decide.",
-      },
     ],
   },
   quote: {
@@ -399,18 +395,32 @@ const en = {
       "Share the panel type and load or motor notes — we’ll return Economic and Premium options.",
     panelType: "Panel type",
     power: "Motor / load",
+    powerPlaceholder: "e.g. 15",
     powerUnit: "Unit",
+    unitIrons: "Irons",
+    voltage: "Supply voltage",
+    voltage380: "380V · 3-Phase",
+    voltage220: "220V · 1-Phase",
     brandTier: "Brand tier",
+    tierBoth: "Both — Compare Economic & Premium",
     tier1: "Tier 1 — Premium",
+    tier1Brands: "Schneider / ABB / Siemens / Omron",
     tier2: "Tier 2 — Economic",
+    tier2Brands: "LS / CHINT / Delta / Lovato",
     name: "Name / company",
     phone: "Phone",
     location: "Project location",
+    locationPlaceholder: "e.g. 10th of Ramadan, El Obour, 6th of October",
     notes: "Notes",
+    notesPlaceholder:
+      "Motor/heater specs, number of irons, SLD notes, or target delivery date…",
     submit: "Request a Quote",
     whatsapp: "Send via WhatsApp",
+    callDirectly: "Call directly",
     success:
       "Received. We’ll follow up with Economic and Premium options.",
+    whatsappFallbackHint:
+      "You can also send the summary directly on WhatsApp for a faster reply.",
     successWhatsapp:
       "WhatsApp opened with your request — press Send in WhatsApp so we receive it.",
     sending: "Sending…",
@@ -563,9 +573,9 @@ const ar = {
   },
   hero: {
     headline:
-      "لوحات كهربائية وتجميع مكاوي البخار الصناعية والغلايات — مقايسة بفئتين، أسلاك مرتبة، وجاهزة للتشغيل.",
+      "لوحات كهربائية وغلايات مكاوي البخار — تجميع منظم ومقايسة بفئتين.",
     support:
-      "تجميع مكاوي البخار الصناعية وغلايات مصانع الملابس والمغاسل، ولوحات التوزيع والكنترول وATS وVFD وPLC وBMS والفاير في القاهرة الكبرى. تصميم وتجميع واختبار وتشغيل بمكونات أصلية.",
+      "لوحات التوزيع، ومكاوي البخار الصناعية والغلايات (2–36+ كيلووات)، وكنترول المحركات وATS وVFD وPLC وBMS والفاير في القاهرة الكبرى.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "واتساب",
   },
@@ -725,14 +735,14 @@ const ar = {
       "مرحبًا — أحتاج مقايسة لمكاوي البخار الصناعية / وحدات الغلايات (العدد + القدرة).",
   },
   ctaBand: {
-    eyebrow: "جاهز لتسعير لوحة؟",
-    title: "أرسل نوع اللوحة وملاحظات الحمل — احصل على اقتصادي + ممتاز.",
+    eyebrow: "جاهز لتسعير لوحة أو غلاية بخار؟",
+    title: "أرسل مواصفات اللوحة أو عدد المكاوي — واحصل على خيار اقتصادي + ممتاز.",
     support:
       "واتساب لأسرع ملخص، أو النموذج لطلب مقايسة منظم بالفئتين.",
     cta: "اطلب مقايسة الآن",
     whatsapp: "راسلنا على واتساب",
     whatsappPrefill:
-      "مرحبًا — أحتاج مقايسة لوحة كهربائية بفئتين (نوع اللوحة + ملاحظات الحمل / المحرك).",
+      "مرحبًا — أحتاج مقايسة بفئتين للوحة كهربائية أو مكاوي بخار صناعية / غلاية.",
   },
   coverage: {
     eyebrow: "نطاق الخدمة",
@@ -753,7 +763,7 @@ const ar = {
   stickyWhatsapp: {
     label: "مقايسة واتساب",
     prefill:
-      "مرحبًا من موقع SH — أحتاج مقايسة لوحة كهربائية.",
+      "مرحبًا من موقع SH — أحتاج مقايسة لوحة كهربائية أو مكاوي بخار صناعية / غلاية.",
   },
   products: {
     eyebrow: "الكتالوج",
@@ -897,24 +907,24 @@ const ar = {
     support: "إجابات مباشرة قبل إرسال بيانات المحرك أو مخطط أحادي.",
     items: [
       {
+        q: "هل تجمعون مكاوي البخار الصناعية ولوحات تحكم الغلايات؟",
+        a: "نعم — وهو تخصص أساسي في ورشة SH. نُجمّع وحدات مكاوي بخار وغلايات كاملة بقدرات 2–36+ كيلووات لمصانع الملابس والمغاسل، كما نبني لوحات تحكم IP54 بديلة وجاهزة للتركيب بحماية نقص المياه وأسلاك سيليكون مرقّمة مقاومة للحرارة.",
+      },
+      {
         q: "ما الفرق بين الاقتصادي والممتاز؟",
         a: "الاثنان يستخدمان ماركات صناعية أصلية. الممتاز (الفئة الأولى) عادة شنايدر أو ABB أو سيمنز أو أومرون. الاقتصادي (الفئة الثانية) يستخدم خطوطاً صناعية أوفر تكلفة مثل LS وCHINT ودلتا ولوفاتو وتنس وMean Well وكابلات السويدي — لنفس الواجب بميزانية أضيق.",
       },
       {
         q: "ماذا تحتاجون للمقايسة؟",
-        a: "نوع اللوحة (توزيع أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC أو مكاوي بخار/غلايات) وقدرة المحرك أو السخان أو ملاحظات الحمل/الأمبير والجهد والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
+        a: "نوع اللوحة (توزيع أو مكاوي بخار/غلايات أو محركات أو ATS أو VFD أو PLC أو BMS أو فاير أو PFC) وقدرة المحرك أو السخان والجهد (220 أو 380 فولت) والفئة المفضلة وموقع المشروع. مخطط أحادي أو داتا شيت يسرّع العمل.",
       },
       {
         q: "هل تعملون في لوحات التحكم فقط؟",
-        a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة وتجميع مكاوي البخار الصناعية والغلايات — بنفس معايير الأسلاك والتوثيق.",
+        a: "لا. نبني نطاق اللوحات الكهربائية كامل — توزيع (MDB/SDB/DB) وتجميع مكاوي البخار الصناعية والغلايات وكنترول محركات وATS/VFD/PLC وكابينات BMS ولوحات إنذار ومكافحة حريق وتحسين معامل القدرة — بنفس معايير الأسلاك والتوثيق.",
       },
       {
         q: "هل أسعار الموقع ثابتة؟",
-        a: "لا. نطاقات الكتالوج استرشادية للبداية. السعر النهائي يعتمد على حجم الكابينة والتيار وفئة الماركات وخيارات الموقع. نؤكّد الاقتصادي والممتاز بعد ملخصك.",
-      },
-      {
-        q: "ما أسرع طريقة للرد؟",
-        a: "واتساب أسرع قناة لرد أولي. استخدم النموذج إذا أردت طلباً منظماً بالفئتين مع نوع اللوحة وقدرة المحرك.",
+        a: "لا. نطاقات الكتالوج استرشادية للبداية. السعر النهائي يعتمد على حجم الكابينة والتيار أو قدرة السخان وفئة الماركات وخيارات الموقع. نؤكّد الاقتصادي والممتاز بعد ملخصك.",
       },
       {
         q: "ماذا يغطي ضمان السنة؟",
@@ -928,10 +938,6 @@ const ar = {
         q: "ما نطاق التغطية؟",
         a: "القاهرة الكبرى والمناطق الصناعية بما فيها العبور والعاشر من رمضان و6 أكتوبر وجسر السويس والسلام وطريق الإسماعيلية الصحراوي. محافظات أخرى بالتنسيق.",
       },
-      {
-        q: "هل أطلب اقتصادي فقط أو ممتاز فقط؟",
-        a: "نعم. حدّد فئة واحدة ونسعّر عليها. خيار الفئتين متاح للمقارنة قبل القرار.",
-      },
     ],
   },
   quote: {
@@ -940,17 +946,31 @@ const ar = {
     support: "أرسل نوع اللوحة وملاحظات الحمل أو المحرك — نرد بمقايسة اقتصادي وممتاز.",
     panelType: "نوع اللوحة",
     power: "المحرك / الحمل",
+    powerPlaceholder: "مثال: 15",
     powerUnit: "الوحدة",
+    unitIrons: "مكواة",
+    voltage: "مصدر التغذية",
+    voltage380: "380 فولت · 3 فاز",
+    voltage220: "220 فولت · 1 فاز",
     brandTier: "فئة الماركات",
+    tierBoth: "الاثنان معاً — مقارنة الاقتصادي والممتاز",
     tier1: "الفئة الأولى — ممتاز",
+    tier1Brands: "Schneider / ABB / Siemens / Omron",
     tier2: "الفئة الثانية — اقتصادي",
+    tier2Brands: "LS / CHINT / Delta / Lovato",
     name: "الاسم / الشركة",
     phone: "الهاتف",
     location: "موقع المشروع",
+    locationPlaceholder: "مثال: العاشر من رمضان، العبور، 6 أكتوبر",
     notes: "ملاحظات",
+    notesPlaceholder:
+      "قدرة المحرك أو السخان، عدد المكاوي، ملاحظات المخطط الأحادي، أو موعد التسليم المطلوب…",
     submit: "اطلب مقايسة الآن",
     whatsapp: "إرسال عبر واتساب",
+    callDirectly: "اتصل مباشرة",
     success: "تم الاستلام. سنتابع معك بخياري الفئتين.",
+    whatsappFallbackHint:
+      "يمكنك أيضاً إرسال الملخص مباشرة عبر واتساب لرد أسرع.",
     successWhatsapp:
       "تم فتح واتساب ببيانات طلبك — اضغط «إرسال» في واتساب ليصلنا الطلب فوراً.",
     sending: "جارٍ الإرسال…",

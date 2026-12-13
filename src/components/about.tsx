@@ -94,9 +94,11 @@ export function About({
           <Reveal delay={180}>
             <div className="group relative aspect-square overflow-hidden bg-navy">
               <Image
-                src={assetPath("/workshop/drive.jpg")}
+                src={assetPath("/products/steam-iron.jpg")}
                 alt={
-                  locale === "ar" ? "محول تردد صناعي" : "Industrial VFD hardware"
+                  locale === "ar"
+                    ? "تجميع مكواة بخار صناعية وغلاية كهربائية"
+                    : "Industrial steam iron & electric boiler assembly"
                 }
                 fill
                 sizes="25vw"

@@ -70,8 +70,8 @@ export function PageHeader({
           <a
             href={whatsappUrl(
               locale === "ar"
-                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية."
-                : "Hello — I need an electrical panel quote.",
+                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية أو مكاوي بخار صناعية / غلاية."
+                : "Hello — I need a quote for electrical panels or industrial steam irons / boilers.",
             )}
             target="_blank"
             rel="noopener noreferrer"
