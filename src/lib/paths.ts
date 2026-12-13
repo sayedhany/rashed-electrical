@@ -1,4 +1,4 @@
-/** Prefix public asset paths with GitHub Pages basePath when set. */
+/** Prefix public asset paths with NEXT_PUBLIC_BASE_PATH when set. */
 export function assetPath(path: string): string {
   const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
   const normalized = path.startsWith("/") ? path : `/${path}`;

@@ -31,8 +31,6 @@ No `NEXT_PUBLIC_BASE_PATH` on Vercel (site is at the domain root). Optional:
 Google Search Console HTML verification file: `public/googlee3217a0f9a24ee38.html` →  
 `https://shh-electrical.vercel.app/googlee3217a0f9a24ee38.html`
 
-Legacy GitHub Pages workflow still exists under `.github/workflows/` (needs `NEXT_PUBLIC_BASE_PATH=/rashed-electrical`).
-
 ## Docs
 
 | File | Purpose |
