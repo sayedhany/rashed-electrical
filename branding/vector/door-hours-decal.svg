@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" role="img" aria-labelledby="doorTitle">
+  <title id="doorTitle">SH Electrical &amp; Control Systems — Glass Door Entrance Vinyl Decal (60x84 cm)</title>
+  <rect x="0" y="0" width="600" height="840" fill="#0F233C"/>
+  <rect x="0" y="0" width="600" height="14" fill="#F26522"/>
+  <rect x="0" y="826" width="600" height="14" fill="#F26522"/>
+
+  <!-- Top Emblem -->
+  <g transform="translate(230, 54)">
+    <rect x="0" y="0" width="140" height="140" rx="10" fill="#132B4A" stroke="#F26522" stroke-width="3.5"/>
+    <rect x="12" y="12" width="116" height="116" rx="5" fill="none" stroke="#F26522" stroke-width="2" opacity="0.7"/>
+    <text x="70" y="88" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="52" font-weight="700" fill="#F26522">SH</text>
+    <path d="M22 118 H114" stroke="#F26522" stroke-width="5" stroke-linecap="square"/>
+    <circle cx="114" cy="118" r="7" fill="#F26522"/>
+  </g>
+
+  <text x="300" y="252" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">SH للأنظمة الكهربائية والتحكم</text>
+  <text x="300" y="294" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="1.8" fill="#F26522">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
+
+  <line x1="64" y1="330" x2="536" y2="330" stroke="#FFFFFF" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Scope -->
+  <text x="300" y="382" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">لوحات التوزيع · ATS · VFD · PLC · BMS · الفاير</text>
+  <text x="300" y="422" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#F26522">تجميع مكاوي البخار الصناعية والغلايات (2–36+ ك.و)</text>
+  <text x="300" y="460" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#CBD5E1">Electrical Panels &amp; Industrial Steam Boiler Assemblies</text>
+
+  <!-- Hours box -->
+  <rect x="64" y="500" width="472" height="136" fill="#132B4A" stroke="#F26522" stroke-width="1.5"/>
+  <text x="300" y="544" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#F26522">مواعيد العمل · WORKING HOURS</text>
+  <text x="300" y="582" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">السبت – الخميس: 9:00 صباحاً – 6:00 مساءً</text>
+  <text x="300" y="616" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#CBD5E1">Sat – Thu: 9:00 AM – 6:00 PM</text>
+
+  <!-- Contact -->
+  <text x="300" y="704" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">+20 115 580 4733</text>
+  <text x="300" y="746" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="600" fill="#F26522">shh-electrical.vercel.app</text>
+  <text x="300" y="786" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="18" font-weight="600" fill="#CBD5E1">جسر السويس — القاهرة الكبرى</text>
+</svg>

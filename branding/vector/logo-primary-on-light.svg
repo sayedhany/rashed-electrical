@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" role="img" aria-labelledby="logoLightTitle">
+  <title id="logoLightTitle">SH Electrical &amp; Control Systems — Bilingual Logo (On Light)</title>
+  <g transform="translate(8,8)">
+    <rect x="0" y="0" width="104" height="104" rx="8" fill="#0F233C"/>
+    <rect x="9" y="9" width="86" height="86" rx="4" fill="none" stroke="#F26522" stroke-width="2.5" opacity="0.9"/>
+    <text x="52" y="64" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="38" font-weight="700" fill="#F26522" letter-spacing="-1">SH</text>
+    <path d="M18 87 H84" stroke="#F26522" stroke-width="4" stroke-linecap="square"/>
+    <circle cx="84" cy="87" r="5.5" fill="#F26522"/>
+  </g>
+  <g transform="translate(132, 0)">
+    <text x="0" y="46" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#0F233C" letter-spacing="-0.5">SH <tspan font-size="22" font-weight="600">ELECTRICAL &amp; CONTROL SYSTEMS</tspan></text>
+    <text x="0" y="76" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#0F233C">SH للأنظمة الكهربائية والتحكم ومكاوي البخار</text>
+    <rect x="0" y="90" width="56" height="3" fill="#F26522"/>
+    <text x="68" y="96" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#5A6B7D">PANELS · STEAM BOILERS · ATS · VFD · PLC · BMS</text>
+  </g>
+</svg>

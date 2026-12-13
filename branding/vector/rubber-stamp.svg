@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-labelledby="stampTitle">
+  <title id="stampTitle">SH Electrical &amp; Control Systems — Company Rubber Stamps (Circular 45mm + Rectangular 55x22mm)</title>
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- Left: Circular Stamp (45mm diameter) -->
+  <g transform="translate(260, 260)" fill="none" stroke="#0F233C">
+    <circle cx="0" cy="0" r="210" stroke-width="8"/>
+    <circle cx="0" cy="0" r="192" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="126" stroke-width="2.5"/>
+
+    <defs>
+      <path id="topArc" d="M -154,0 A 154,154 0 1,1 154,0"/>
+      <path id="bottomArc" d="M -166,0 A 166,166 0 0,0 166,0"/>
+    </defs>
+
+    <text font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="22" font-weight="700" letter-spacing="2.2" fill="#0F233C" stroke="none">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">SH ELECTRICAL &amp; CONTROL SYSTEMS</textPath>
+    </text>
+    <text font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#0F233C" stroke="none">
+      <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SH للأنظمة الكهربائية والتحكم</textPath>
+    </text>
+
+    <!-- Center SH Emblem -->
+    <rect x="-56" y="-56" width="112" height="112" rx="8" stroke-width="5"/>
+    <text x="0" y="14" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="46" font-weight="700" fill="#0F233C" stroke="none">SH</text>
+    <path d="M-34 34 H30" stroke="#0F233C" stroke-width="5"/>
+    <circle cx="30" cy="34" r="5" fill="#0F233C" stroke="none"/>
+    <text x="0" y="96" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F233C" stroke="none">0115 580 4733</text>
+  </g>
+
+  <!-- Right: Rectangular Invoice / Schematic Stamp (55x22mm) -->
+  <g transform="translate(520, 145)">
+    <rect x="0" y="0" width="540" height="230" rx="8" fill="none" stroke="#0F233C" stroke-width="7"/>
+    <rect x="10" y="10" width="520" height="210" rx="4" fill="none" stroke="#0F233C" stroke-width="2"/>
+    <text x="270" y="58" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0F233C">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
+    <text x="270" y="98" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="24" font-weight="700" fill="#0F233C">SH للأنظمة الكهربائية والتحكم ومكاوي البخار</text>
+    <line x1="28" y1="120" x2="512" y2="120" stroke="#0F233C" stroke-width="2"/>
+    <text x="270" y="156" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F233C">Tel / WhatsApp: +20 115 580 4733</text>
+    <text x="270" y="194" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="19" font-weight="600" fill="#0F233C">جسر السويس — القاهرة · shh-electrical.vercel.app</text>
+  </g>
+</svg>

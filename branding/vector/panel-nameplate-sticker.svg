@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="nameplateTitle">
+  <title id="nameplateTitle">SH Electrical &amp; Control Systems — Panel &amp; Boiler Nameplate (100x50 mm)</title>
+  <!-- 100x50mm brushed metal / anodized aluminum sticker or riveted plate -->
+  <rect x="4" y="4" width="992" height="492" rx="12" fill="#F4F6F9" stroke="#0F233C" stroke-width="6"/>
+  <!-- Corner rivet guides -->
+  <circle cx="28" cy="28" r="8" fill="#FFFFFF" stroke="#5A6B7D" stroke-width="2"/>
+  <circle cx="972" cy="28" r="8" fill="#FFFFFF" stroke="#5A6B7D" stroke-width="2"/>
+  <circle cx="28" cy="472" r="8" fill="#FFFFFF" stroke="#5A6B7D" stroke-width="2"/>
+  <circle cx="972" cy="472" r="8" fill="#FFFFFF" stroke="#5A6B7D" stroke-width="2"/>
+
+  <!-- Header bar -->
+  <rect x="16" y="16" width="968" height="118" rx="6" fill="#0F233C"/>
+  <rect x="16" y="124" width="968" height="10" fill="#F26522"/>
+
+  <g transform="translate(52, 30)">
+    <rect x="0" y="0" width="84" height="84" rx="6" fill="#132B4A" stroke="#F26522" stroke-width="2.5"/>
+    <text x="42" y="54" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="32" font-weight="700" fill="#F26522">SH</text>
+    <path d="M14 72 H68" stroke="#F26522" stroke-width="3.5" stroke-linecap="square"/>
+    <circle cx="68" cy="72" r="4.5" fill="#F26522"/>
+  </g>
+
+  <text x="156" y="68" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
+  <text x="156" y="102" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#CBD5E1">SH للأنظمة الكهربائية والتحكم ومكاوي البخار</text>
+
+  <!-- Data Table -->
+  <g font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0F233C">
+    <rect x="44" y="154" width="912" height="54" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1.5"/>
+    <line x1="500" y1="154" x2="500" y2="208" stroke="#D8DEE6" stroke-width="1.5"/>
+    <text x="62" y="188">PANEL / UNIT:</text>
+    <text x="518" y="188">RATING (kW / A):</text>
+
+    <rect x="44" y="208" width="912" height="54" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1.5"/>
+    <line x1="500" y1="208" x2="500" y2="262" stroke="#D8DEE6" stroke-width="1.5"/>
+    <text x="62" y="242">VOLTAGE / PHASE:</text>
+    <text x="518" y="242">TIER / SERIAL NO.:</text>
+
+    <rect x="44" y="262" width="912" height="54" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1.5"/>
+    <line x1="500" y1="262" x2="500" y2="316" stroke="#D8DEE6" stroke-width="1.5"/>
+    <text x="62" y="296">TESTED BY:</text>
+    <text x="518" y="296">DATE / WARRANTY: 1 YEAR</text>
+  </g>
+
+  <!-- Bilingual Safety & Service Footer -->
+  <rect x="44" y="336" width="912" height="120" fill="#0F233C" rx="4"/>
+  <text x="68" y="376" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F26522">CAUTION: ISOLATE SUPPLY BEFORE OPENING · AS-BUILT SCHEMATIC INSIDE DOOR</text>
+  <text x="932" y="408" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">تم الاختبار بالورشة — ضمان التجميع سنة · المخطط الهندسي داخل الباب</text>
+  <text x="68" y="438" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">WhatsApp / Service: +20 115 580 4733  ·  shh-electrical.vercel.app</text>
+</svg>

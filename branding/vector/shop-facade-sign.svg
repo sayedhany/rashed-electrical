@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 400" width="1500" height="400" role="img" aria-labelledby="facadeTitle">
+  <title id="facadeTitle">SH Electrical &amp; Control Systems — Storefront Facade Sign (300x80 cm)</title>
+  <!-- Alucobond matte navy base -->
+  <rect x="0" y="0" width="1500" height="400" fill="#0F233C"/>
+  <!-- Top & bottom industrial safety orange architectural stripes -->
+  <rect x="0" y="0" width="1500" height="10" fill="#F26522"/>
+  <rect x="0" y="384" width="1500" height="16" fill="#F26522"/>
+
+  <!-- Left Square Emblem -->
+  <g transform="translate(56, 62)">
+    <rect x="0" y="0" width="260" height="260" rx="14" fill="#132B4A" stroke="#F26522" stroke-width="5"/>
+    <rect x="18" y="18" width="224" height="224" rx="8" fill="none" stroke="#F26522" stroke-width="2.5" opacity="0.75"/>
+    <text x="130" y="160" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="102" font-weight="700" fill="#F26522" letter-spacing="-2">SH</text>
+    <path d="M40 218 H210" stroke="#F26522" stroke-width="8" stroke-linecap="square"/>
+    <circle cx="210" cy="218" r="10" fill="#F26522"/>
+  </g>
+
+  <!-- Center-Right Bilingual Typography -->
+  <text x="1440" y="128" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">SH للأنظمة الكهربائية والتحكم</text>
+  <text x="1440" y="188" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="34" font-weight="700" letter-spacing="2.2" fill="#F26522">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
+
+  <!-- Core Offerings Bar -->
+  <rect x="356" y="216" width="1084" height="2" fill="#FFFFFF" opacity="0.2"/>
+  <text x="1440" y="264" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="29" font-weight="600" fill="#E2E8F0">لوحات التوزيع والتحكم · ATS · VFD · PLC · BMS · الفاير · تجميع مكاوي البخار الصناعية والغلايات</text>
+  <text x="1440" y="304" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#94A3B8">DISTRIBUTION · MOTOR CONTROL · ATS · VFD · PLC · BMS · FIRE · INDUSTRIAL STEAM IRONS &amp; BOILERS</text>
+
+  <!-- Contact Strip -->
+  <g transform="translate(356, 326)">
+    <rect x="0" y="0" width="290" height="40" rx="4" fill="#F26522"/>
+    <text x="145" y="27" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">+20 115 580 4733</text>
+    <text x="316" y="27" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#FFFFFF">shh-electrical.vercel.app</text>
+    <text x="1084" y="27" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="600" fill="#CBD5E1">جسر السويس — القاهرة الكبرى</text>
+  </g>
+</svg>

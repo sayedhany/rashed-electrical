@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 2000" width="850" height="2000" role="img" aria-labelledby="rollupTitle">
+  <title id="rollupTitle">SH Electrical &amp; Control Systems — Workshop &amp; Exhibition Roll-Up Banner (85x200 cm)</title>
+  <rect x="0" y="0" width="850" height="2000" fill="#FFFFFF"/>
+  <!-- Top Navy Header -->
+  <rect x="0" y="0" width="850" height="460" fill="#0F233C"/>
+  <rect x="0" y="446" width="850" height="14" fill="#F26522"/>
+
+  <!-- SH Mark -->
+  <g transform="translate(345, 56)">
+    <rect x="0" y="0" width="160" height="160" rx="12" fill="#132B4A" stroke="#F26522" stroke-width="4"/>
+    <rect x="14" y="14" width="132" height="132" rx="6" fill="none" stroke="#F26522" stroke-width="2" opacity="0.7"/>
+    <text x="80" y="98" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="60" font-weight="700" fill="#F26522">SH</text>
+    <path d="M26 134 H130" stroke="#F26522" stroke-width="6" stroke-linecap="square"/>
+    <circle cx="130" cy="134" r="8" fill="#F26522"/>
+  </g>
+
+  <text x="425" y="286" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">SH للأنظمة الكهربائية والتحكم</text>
+  <text x="425" y="346" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#F26522">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
+  <text x="425" y="404" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="24" font-weight="600" fill="#CBD5E1">أسلاك مرقّمة · مكونات أصلية · مقايسة بفئتين · ضمان سنة</text>
+
+  <!-- Core Offerings -->
+  <text x="425" y="544" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="34" font-weight="700" fill="#0F233C">تخصصاتنا الهندسية</text>
+  <text x="425" y="582" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#F26522">CORE WORKSHOP SOLUTIONS</text>
+
+  <g transform="translate(65, 626)">
+    <rect x="0" y="0" width="720" height="130" fill="#F4F6F9" stroke="#D8DEE6" stroke-width="2"/>
+    <rect x="708" y="0" width="12" height="130" fill="#F26522"/>
+    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#0F233C">1. لوحات التوزيع والتحكم الصناعي</text>
+    <text x="684" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#5A6B7D">MDB · SDB · ATS · VFD · Star/Delta · Soft Starter · PLC/HMI</text>
+    <text x="28" y="114" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#0F233C">Distribution, Motor &amp; Automation Panels</text>
+  </g>
+
+  <g transform="translate(65, 780)">
+    <rect x="0" y="0" width="720" height="145" fill="#0F233C"/>
+    <rect x="708" y="0" width="12" height="145" fill="#F26522"/>
+    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">2. مكاوي البخار الصناعية وغلايات الملابس</text>
+    <text x="684" y="86" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">تجميع وحدات 2–36+ كيلووات، حساسات نقص المياه، ولوحات IP54 للمغاسل</text>
+    <text x="28" y="124" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#F26522">Industrial Steam Irons &amp; Boiler Control Assemblies</text>
+  </g>
+
+  <g transform="translate(65, 950)">
+    <rect x="0" y="0" width="720" height="130" fill="#F4F6F9" stroke="#D8DEE6" stroke-width="2"/>
+    <rect x="708" y="0" width="12" height="130" fill="#0F233C"/>
+    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#0F233C">3. لوحات BMS والفاير وتحسين معامل القدرة</text>
+    <text x="684" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#5A6B7D">كابينات إدارة المباني، طلمبات الحريق، وبنوك المكثفات PFC</text>
+    <text x="28" y="114" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#0F233C">BMS, Fire Packages &amp; Capacitor Banks</text>
+  </g>
+
+  <!-- Dual Tier Comparison -->
+  <g transform="translate(65, 1126)">
+    <rect x="0" y="0" width="348" height="230" fill="#F4F6F9" stroke="#D8DEE6" stroke-width="2"/>
+    <text x="320" y="44" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#F26522">TIER 2 · ECONOMIC</text>
+    <text x="320" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="26" font-weight="700" fill="#0F233C">الفئة الاقتصادية</text>
+    <text x="320" y="130" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#5A6B7D">LS · CHINT · Delta · Lovato</text>
+    <text x="320" y="164" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#5A6B7D">Tense · Mean Well · Elsewedy</text>
+    <text x="320" y="204" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="17" font-weight="600" fill="#0F233C">أداء صناعي موثوق بتكلفة أقل</text>
+
+    <rect x="372" y="0" width="348" height="230" fill="#0F233C"/>
+    <text x="692" y="44" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#F26522">TIER 1 · PREMIUM</text>
+    <text x="692" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">الفئة الممتازة</text>
+    <text x="692" y="130" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#CBD5E1">Schneider Electric · ABB</text>
+    <text x="692" y="164" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#CBD5E1">Siemens · Omron</text>
+    <text x="692" y="204" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="17" font-weight="600" fill="#F26522">مكونات عالمية للتشغيل الشاق 24/7</text>
+  </g>
+
+  <!-- Deliverables -->
+  <g transform="translate(65, 1404)">
+    <rect x="0" y="0" width="720" height="200" fill="#FFFFFF" stroke="#0F233C" stroke-width="2"/>
+    <text x="688" y="46" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="24" font-weight="700" fill="#0F233C">ما تستلمه مع كل لوحة:</text>
+    <text x="688" y="90" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="600" fill="#5A6B7D">✓ مخطط CAD As-Built داخل الباب · أسلاك مرقّمة وفيرولات معزولة</text>
+    <text x="688" y="130" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="600" fill="#5A6B7D">✓ فحص عزل (Megger) واختبار تشغيل بالورشة قبل التسليم</text>
+    <text x="688" y="170" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#F26522">✓ ضمان تجميع لمدة سنة كاملة</text>
+  </g>
+
+  <!-- Bottom Contact Footer -->
+  <rect x="0" y="1660" width="850" height="340" fill="#0F233C"/>
+  <rect x="0" y="1660" width="850" height="12" fill="#F26522"/>
+  <text x="425" y="1742" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">اطلب مقايسة الآن عبر واتساب</text>
+  <rect x="195" y="1772" width="460" height="68" rx="6" fill="#F26522"/>
+  <text x="425" y="1818" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">+20 115 580 4733</text>
+  <text x="425" y="1890" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#CBD5E1">https://shh-electrical.vercel.app</text>
+  <text x="425" y="1936" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="600" fill="#94A3B8">جسر السويس — القاهرة الكبرى · العبور · العاشر من رمضان · 6 أكتوبر</text>
+</svg>

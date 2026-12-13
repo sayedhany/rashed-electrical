@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="ogTitle">
+  <title id="ogTitle">SH Electrical &amp; Control Systems — Open Graph Share</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700&amp;family=Outfit:wght@600;700&amp;display=swap');
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0F233C"/>
+  <rect x="0" y="622" width="1200" height="8" fill="#F26522"/>
+
+  <!-- Mark -->
+  <g transform="translate(210, 165)">
+    <rect x="0" y="0" width="220" height="220" rx="18" fill="#0F233C"/>
+    <rect x="18" y="18" width="184" height="184" rx="10" fill="none" stroke="#F26522" stroke-width="5" opacity="0.92"/>
+    <text
+      x="110"
+      y="138"
+      text-anchor="middle"
+      font-family="Outfit, Manrope, 'Segoe UI', Arial, sans-serif"
+      font-size="88"
+      font-weight="700"
+      fill="#F26522"
+      letter-spacing="-2"
+    >SH</text>
+    <path d="M38 178 H174" stroke="#F26522" stroke-width="9" stroke-linecap="square"/>
+    <circle cx="174" cy="178" r="11" fill="#F26522"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(470, 210)">
+    <text
+      x="0"
+      y="52"
+      font-family="Outfit, Manrope, 'Segoe UI', Arial, sans-serif"
+      font-size="64"
+      font-weight="700"
+      fill="#0F233C"
+      letter-spacing="-1"
+    >SH</text>
+    <text
+      x="0"
+      y="100"
+      font-family="Outfit, Manrope, 'Segoe UI', Arial, sans-serif"
+      font-size="26"
+      font-weight="600"
+      fill="#5A6B7D"
+      letter-spacing="1.4"
+    >ELECTRICAL &amp; CONTROL SYSTEMS</text>
+    <text
+      x="0"
+      y="148"
+      font-family="Cairo, Tajawal, 'Noto Sans Arabic', 'Segoe UI', sans-serif"
+      font-size="28"
+      font-weight="700"
+      fill="#0F233C"
+    >SH للأنظمة الكهربائية والتحكم</text>
+    <rect x="0" y="168" width="72" height="5" fill="#F26522"/>
+    <text
+      x="0"
+      y="208"
+      font-family="Outfit, Manrope, 'Segoe UI', Arial, sans-serif"
+      font-size="16"
+      font-weight="600"
+      fill="#5A6B7D"
+      letter-spacing="2"
+    >PANELS · ATS · VFD · PLC · BMS · FIRE</text>
+  </g>
+</svg>
