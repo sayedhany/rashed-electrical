@@ -550,6 +550,15 @@ const en = {
     description:
       "Electrical panels with dual-tier quotes — distribution, ATS, VFD, motor, PLC, BMS, fire, PFC, and industrial steam-iron / boiler units. Neat wiring, as-built drawings, WhatsApp quote. Greater Cairo & industrial zones.",
   },
+  introVideo: {
+    eyebrow: "Company overview",
+    title: "Watch who we are and what we build (1 min)",
+    body: "A narrated walkthrough of our Gesr El Suez workshop — distribution boards, ATS, motor & VFD panels, PLC/BMS/fire cabinets, 2–36+ kW industrial steam irons & boilers, wiring standards, and dual-tier quoting.",
+    playLabel: "Play overview video",
+    duration: "01:15 · Arabic narration",
+    openExternal: "Open video directly on Google Drive",
+    quoteCta: "Request a Quote",
+  },
 } as const;
 
 const ar = {
@@ -1097,6 +1106,15 @@ const ar = {
       "SH للأنظمة الكهربائية والتحكم | لوحات كهربائية ومكاوي بخار صناعية — القاهرة",
     description:
       "اطلب لوحات كهربائية بمقايسة بفئتين — توزيع وATS وVFD ومحركات وPLC وBMS وفاير وPFC ومكاوي بخار صناعية وغلايات. أسلاك مرتبة ومخططات as-built وواتساب. القاهرة الكبرى والمناطق الصناعية.",
+  },
+  introVideo: {
+    eyebrow: "فيديو تعريفي",
+    title: "شاهد في دقيقة: من نحن وماذا ننفّذ في SH",
+    body: "جولة سريعة بالشرح الصوتي داخل نطاق عمل ورشتنا في جسر السويس — لوحات التوزيع والتحويل التلقائي ATS والمحركات وVFD والأتمتة وBMS والفاير ومكاوي البخار والغلايات (2–36+ كيلووات)، معيار التجميع المرقّم، ونظام المقايسة بفئتين.",
+    playLabel: "تشغيل الفيديو التعريفي",
+    duration: "01:15 · شرح صوتي بالعربية",
+    openExternal: "فتح الفيديو مباشرة على Google Drive",
+    quoteCta: "اطلب مقايسة الآن",
   },
 } as const;
 

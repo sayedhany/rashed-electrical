@@ -2,6 +2,7 @@ import { About } from "@/components/about";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
+import { IntroVideo } from "@/components/intro-video";
 import { PoweredBy } from "@/components/powered-by";
 import { QuoteForm } from "@/components/quote-form";
 import { Reveal } from "@/components/reveal";
@@ -49,6 +50,9 @@ export default async function HomePage({
         <Hero locale={locale} t={t} />
         <Reveal>
           <About locale={locale} t={t} />
+        </Reveal>
+        <Reveal delay={40}>
+          <IntroVideo locale={locale} t={t} quoteHref="#quote" />
         </Reveal>
         <Reveal className="reveal-scale" delay={40}>
           <Why t={t} locale={locale} />

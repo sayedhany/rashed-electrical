@@ -1,5 +1,6 @@
 import { CtaBand } from "@/components/cta-band";
 import { Gallery } from "@/components/gallery";
+import { IntroVideo } from "@/components/intro-video";
 import { PageHeader } from "@/components/page-header";
 import { Quality } from "@/components/quality";
 import { SiteFooter } from "@/components/site-footer";
@@ -86,6 +87,7 @@ export default async function WorkshopPage({
           </div>
         </div>
         <Quality locale={locale} t={t} />
+        <IntroVideo locale={locale} t={t} />
         <Gallery locale={locale} t={t} />
         <CtaBand locale={locale} t={t} />
       </main>

@@ -1,6 +1,7 @@
 import { About } from "@/components/about";
 import { AboutFocus } from "@/components/about-focus";
 import { CtaBand } from "@/components/cta-band";
+import { IntroVideo } from "@/components/intro-video";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
@@ -84,6 +85,7 @@ export default async function AboutPage({
           </div>
         </div>
         <About locale={locale} t={t} showMoreLink={false} />
+        <IntroVideo locale={locale} t={t} />
         <AboutFocus t={t} />
         <CtaBand locale={locale} t={t} />
       </main>

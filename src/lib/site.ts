@@ -13,6 +13,17 @@ export function getSiteUrl() {
 /** Production site URL — used in AI discovery files and agent docs. */
 export const PRODUCTION_SITE_URL = "https://shh-electrical.vercel.app";
 
+/** Google Drive file ID for the 16:9 narrated company overview video. */
+export const INTRO_VIDEO_DRIVE_ID = "1Qtx0gFVVLEDZn29M9FE5DlQppJTWuM3G";
+
+export function getIntroVideoEmbedUrl() {
+  return `https://drive.google.com/file/d/${INTRO_VIDEO_DRIVE_ID}/preview`;
+}
+
+export function getIntroVideoWatchUrl() {
+  return `https://drive.google.com/file/d/${INTRO_VIDEO_DRIVE_ID}/view`;
+}
+
 /** 1200×630 landscape card for Facebook / LinkedIn / X / WhatsApp previews. */
 export function getOgImage() {
   const site = getSiteUrl();
