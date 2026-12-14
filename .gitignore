@@ -12,7 +12,7 @@
 SH-Products-Engineering-Learning-Guide-AR.pdf
 # testing
 /coverage
-/branding
+/branding/reels/*.mp4
 
 # next.js
 /.next/
