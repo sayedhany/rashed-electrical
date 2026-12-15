@@ -15,6 +15,7 @@ import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { Why } from "@/components/why";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
+import { buildVideoJsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 import { notFound } from "next/navigation";
 
@@ -27,22 +28,28 @@ export default async function HomePage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const faqJsonLd = {
+  const site = getSiteUrl();
+  const pageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${getSiteUrl()}/${locale}/#faq`,
-    mainEntity: t.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${site}/${locale}/#faq`,
+        mainEntity: t.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+      buildVideoJsonLd({ locale, site }),
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
       <ScrollProgress />
       <SiteHeader locale={locale} t={t} />

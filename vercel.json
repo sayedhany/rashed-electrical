@@ -1,8 +1,31 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/ar/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/googlee3217a0f9a24ee38.html",
       "destination": "/googlee3217a0f9a24ee38/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "index, follow" }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "index, follow" }
+      ]
     }
   ]
 }

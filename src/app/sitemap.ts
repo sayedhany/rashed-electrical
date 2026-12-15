@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { areaSlugs } from "@/lib/areas";
+import { guideSlugs } from "@/lib/guides";
 import { locales } from "@/lib/i18n";
 import { productIds } from "@/lib/products";
 import { serviceSlugs } from "@/lib/services";
@@ -11,6 +13,7 @@ const staticPaths = [
   "about",
   "solutions",
   "products",
+  "guides",
   "industries",
   "process",
   "coverage",
@@ -19,62 +22,78 @@ const staticPaths = [
   "privacy",
 ] as const;
 
+function buildAlternates(site: string, path: string) {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  const arUrl = clean ? `${site}/ar/${clean}/` : `${site}/ar/`;
+  const enUrl = clean ? `${site}/en/${clean}/` : `${site}/en/`;
+  return {
+    languages: {
+      ar: arUrl,
+      en: enUrl,
+      "x-default": arUrl,
+    },
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSiteUrl();
-  const entries: MetadataRoute.Sitemap = [
-    {
-      url: `${site}/llms.txt`,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${site}/llms-full.txt`,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-  ];
+  const lastModified = new Date();
+  const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {
     for (const path of staticPaths) {
-      const url = path ? `${site}/${locale}/${path}` : `${site}/${locale}`;
+      const url = path ? `${site}/${locale}/${path}/` : `${site}/${locale}/`;
       entries.push({
         url,
-        changeFrequency: path === "" ? "weekly" : "monthly",
-        priority: path === "" ? 1 : path === "quote" ? 0.9 : 0.8,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [
-              l,
-              path ? `${site}/${l}/${path}` : `${site}/${l}`,
-            ]),
-          ),
-        },
+        lastModified,
+        changeFrequency: path === "" || path === "guides" ? "weekly" : "monthly",
+        priority:
+          path === ""
+            ? 1
+            : path === "quote" || path === "solutions" || path === "guides"
+              ? 0.9
+              : 0.8,
+        alternates: buildAlternates(site, path),
       });
     }
 
     for (const slug of serviceSlugs) {
       entries.push({
-        url: `${site}/${locale}/${slug}`,
+        url: `${site}/${locale}/${slug}/`,
+        lastModified,
         changeFrequency: "monthly",
-        priority: 0.85,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${site}/${l}/${slug}`]),
-          ),
-        },
+        priority: 0.9,
+        alternates: buildAlternates(site, slug),
       });
     }
 
     for (const productId of productIds) {
       entries.push({
-        url: `${site}/${locale}/products/${productId}`,
+        url: `${site}/${locale}/products/${productId}/`,
+        lastModified,
         changeFrequency: "monthly",
-        priority: 0.8,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${site}/${l}/products/${productId}`]),
-          ),
-        },
+        priority: 0.85,
+        alternates: buildAlternates(site, `products/${productId}`),
+      });
+    }
+
+    for (const guideSlug of guideSlugs) {
+      entries.push({
+        url: `${site}/${locale}/guides/${guideSlug}/`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        alternates: buildAlternates(site, `guides/${guideSlug}`),
+      });
+    }
+
+    for (const areaSlug of areaSlugs) {
+      entries.push({
+        url: `${site}/${locale}/areas/${areaSlug}/`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        alternates: buildAlternates(site, `areas/${areaSlug}`),
       });
     }
   }

@@ -4,13 +4,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import {
   getService,
   isServiceSlug,
   serviceCopy,
   serviceSlugs,
 } from "@/lib/services";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,36 +33,16 @@ export async function generateMetadata({
   if (!service) return {};
   const copy = serviceCopy(service, locale);
   const site = getSiteUrl();
-  const og = service.image
-    ? { url: `${site}${service.image}`, alt: copy.title }
-    : getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: slug,
     title: copy.metaTitle,
     description: copy.metaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/${slug}/`,
-      languages: {
-        ar: `${site}/ar/${slug}/`,
-        en: `${site}/en/${slug}/`,
-        "x-default": `${site}/ar/${slug}/`,
-      },
-    },
-    openGraph: {
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/${slug}/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      images: [og.url],
-    },
-  };
+    ...(service.image
+      ? { ogImage: { url: `${site}${service.image}`, alt: copy.title } }
+      : {}),
+  });
 }
 
 export default async function ServicePage({
@@ -98,29 +79,11 @@ export default async function ServicePage({
         "Egypt",
       ],
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: t.nav.home,
-          item: `${site}/${locale}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: t.nav.solutions,
-          item: `${site}/${locale}/solutions/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: copy.title,
-          item: pageUrl,
-        },
-      ],
-    },
+    buildBreadcrumbJsonLd([
+      { name: t.nav.home, url: `${site}/${locale}/` },
+      { name: t.nav.solutions, url: `${site}/${locale}/solutions/` },
+      { name: copy.title, url: pageUrl },
+    ]),
   ];
 
   if (copy.faqs && copy.faqs.length > 0) {

@@ -3,8 +3,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { serviceCopy, servicePath, services } from "@/lib/services";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,35 +27,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "solutions",
     title: t.pages.solutionsMetaTitle,
     description: t.pages.solutionsMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/solutions/`,
-      languages: {
-        ar: `${site}/ar/solutions/`,
-        en: `${site}/en/solutions/`,
-        "x-default": `${site}/ar/solutions/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.solutionsMetaTitle,
-      description: t.pages.solutionsMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/solutions/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.solutionsMetaTitle,
-      description: t.pages.solutionsMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function SolutionsIndexPage({
@@ -62,9 +45,45 @@ export default async function SolutionsIndexPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+  const pageUrl = `${site}/${locale}/solutions/`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#collection`,
+        name: t.pages.solutionsIndexTitle,
+        description: t.pages.solutionsMetaDescription,
+        url: pageUrl,
+        inLanguage: locale,
+      },
+      buildItemListJsonLd({
+        id: `${pageUrl}#list`,
+        name: t.pages.solutionsIndexTitle,
+        items: services.map((svc) => {
+          const copy = serviceCopy(svc, locale);
+          return {
+            name: copy.title,
+            url: `${site}${servicePath(locale, svc.slug)}`,
+            description: copy.support,
+          };
+        }),
+      }),
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.solutions, url: pageUrl },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="solutions" />
       <main className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">

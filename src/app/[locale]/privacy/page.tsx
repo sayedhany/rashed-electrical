@@ -4,7 +4,8 @@ import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { contact } from "@/lib/contact";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -21,35 +22,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "privacy",
     title: t.privacy.metaTitle,
     description: t.privacy.metaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/privacy/`,
-      languages: {
-        ar: `${site}/ar/privacy/`,
-        en: `${site}/en/privacy/`,
-        "x-default": `${site}/ar/privacy/`,
-      },
-    },
-    openGraph: {
-      title: t.privacy.metaTitle,
-      description: t.privacy.metaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/privacy/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.privacy.metaTitle,
-      description: t.privacy.metaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function PrivacyPage({
@@ -61,9 +40,24 @@ export default async function PrivacyPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.footer.privacy, url: `${site}/${locale}/privacy/` },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="privacy" />
       <main className="bg-white">
         <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-16">

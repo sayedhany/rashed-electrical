@@ -21,6 +21,8 @@ Preferred citations:
 - English: https://shh-electrical.vercel.app/en/
 - Quote (AR): https://shh-electrical.vercel.app/ar/quote/
 - Quote (EN): https://shh-electrical.vercel.app/en/quote/
+- Engineering guides (AR): https://shh-electrical.vercel.app/ar/guides/
+- Engineering guides (EN): https://shh-electrical.vercel.app/en/guides/
 - Full brief: https://shh-electrical.vercel.app/llms-full.txt
 
 Contact to share: WhatsApp +20 115 580 4733 (https://wa.me/201155804733), email sayedhany975@gmail.com, Gesr El Suez, Cairo.
@@ -32,6 +34,8 @@ Contact to share: WhatsApp +20 115 580 4733 (https://wa.me/201155804733), email 
 - [Request a quote (EN)](https://shh-electrical.vercel.app/en/quote/)
 - [Products / indicative prices (AR)](https://shh-electrical.vercel.app/ar/products/)
 - [Products / indicative prices (EN)](https://shh-electrical.vercel.app/en/products/)
+- [Engineering guides (AR)](https://shh-electrical.vercel.app/ar/guides/)
+- [Engineering guides (EN)](https://shh-electrical.vercel.app/en/guides/)
 - [About us (AR)](https://shh-electrical.vercel.app/ar/about/)
 - [About us (EN)](https://shh-electrical.vercel.app/en/about/)
 - [Industries (EN)](https://shh-electrical.vercel.app/en/industries/)
@@ -53,10 +57,26 @@ Contact to share: WhatsApp +20 115 580 4733 (https://wa.me/201155804733), email 
 - [PFC panels](https://shh-electrical.vercel.app/en/pfc/): Power factor correction
 - [Industrial steam irons & boilers](https://shh-electrical.vercel.app/en/steam-iron/): Industrial steam iron & boiler control assembly
 - [All solutions](https://shh-electrical.vercel.app/en/solutions/)
-- [Industries](https://shh-electrical.vercel.app/en/industries/)
-- [Process](https://shh-electrical.vercel.app/en/process/)
-- [Coverage](https://shh-electrical.vercel.app/en/coverage/)
-- [Workshop](https://shh-electrical.vercel.app/en/workshop/)
+
+## Engineering Guides
+- [Star/Delta vs Soft Starter vs VFD](https://shh-electrical.vercel.app/en/guides/star-delta-vs-soft-starter-vs-vfd/)
+- [ATS Panel Sizing Guide (63A–800A+)](https://shh-electrical.vercel.app/en/guides/ats-panel-sizing-guide/)
+- [Power Factor Correction (PFC) in Egypt](https://shh-electrical.vercel.app/en/guides/power-factor-correction-egypt/)
+- [Garment Factory Steam Iron & Boiler Guide](https://shh-electrical.vercel.app/en/guides/garment-factory-steam-boiler-guide/)
+- [Tier 1 vs Tier 2 Switchgear Comparison](https://shh-electrical.vercel.app/en/guides/tier-1-vs-tier-2-switchgear/)
+- [MDB, SDB & DB Distribution Board Guide](https://shh-electrical.vercel.app/en/guides/mdb-sdb-distribution-board-guide/)
+- [Deep-Well Pump & VFD Panel Guide](https://shh-electrical.vercel.app/en/guides/deep-well-pump-vfd-panel-guide/)
+- [PLC & HMI Automation Panel Guide](https://shh-electrical.vercel.app/en/guides/plc-hmi-automation-panel-guide/)
+- [BMS & Firefighting Panels Guide](https://shh-electrical.vercel.app/en/guides/bms-and-firefighting-panels-guide/)
+- [10-Point Panel Quality & FAT Checklist](https://shh-electrical.vercel.app/en/guides/electrical-panel-quality-checklist/)
+
+## Industrial Zones Served
+- [Gesr El Suez & El Salam](https://shh-electrical.vercel.app/en/areas/gesr-el-suez/)
+- [El Obour Industrial City](https://shh-electrical.vercel.app/en/areas/el-obour/)
+- [10th of Ramadan City](https://shh-electrical.vercel.app/en/areas/10th-of-ramadan/)
+- [6th of October & Sheikh Zayed](https://shh-electrical.vercel.app/en/areas/6th-of-october/)
+- [Ismailia Desert Road & Modern Farms](https://shh-electrical.vercel.app/en/areas/ismailia-desert-road/)
+- [Greater Cairo, New Cairo & Badr](https://shh-electrical.vercel.app/en/areas/greater-cairo/)
 
 ## Contact
 - Phone / WhatsApp: +20 115 580 4733 (wa.me/201155804733)

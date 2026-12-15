@@ -51,6 +51,12 @@ export function PageHeader({
             {t.nav.products}
           </Link>
           <Link
+            href={`${base}/guides/`}
+            className="hidden text-sm text-white/85 hover:text-white lg:inline"
+          >
+            {t.nav.guides}
+          </Link>
+          <Link
             href={`${base}/workshop/`}
             className="hidden text-sm text-white/85 hover:text-white lg:inline"
           >

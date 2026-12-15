@@ -27,6 +27,7 @@ export function MobileNav({
     { href: `${base}/solutions/`, label: t.nav.solutions },
     { href: `${base}/steam-iron/`, label: t.nav.steamIron },
     { href: `${base}/products/`, label: t.nav.products },
+    { href: `${base}/guides/`, label: t.nav.guides },
     { href: `${base}/industries/`, label: t.nav.industries },
     { href: `${base}/process/`, label: t.nav.process },
     { href: `${base}/workshop/`, label: t.nav.workshop },

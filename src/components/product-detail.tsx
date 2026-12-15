@@ -4,6 +4,7 @@ import { PreviewableGalleryGrid } from "@/components/image-preview";
 import { PhotoPending } from "@/components/photo-pending";
 import { RichDetailSections } from "@/components/rich-detail-sections";
 import { whatsappUrl } from "@/lib/contact";
+import { getGuidesForProduct, guideCopy, guidePath } from "@/lib/guides";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
@@ -14,6 +15,7 @@ import {
   productPath,
   type CommonProduct,
 } from "@/lib/products";
+import { getService, serviceCopy, servicePath } from "@/lib/services";
 
 export function ProductDetail({
   locale,
@@ -35,6 +37,11 @@ export function ProductDetail({
   const related = commonProducts
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
+  const parentService = getService(product.serviceSlug);
+  const parentServiceCopy = parentService
+    ? serviceCopy(parentService, locale)
+    : null;
+  const matchingGuides = getGuidesForProduct(product.id);
   const gallery =
     product.gallery.length > 0
       ? product.gallery
@@ -146,6 +153,14 @@ export function ProductDetail({
             >
               {t.hero.whatsapp}
             </a>
+            {parentService && parentServiceCopy ? (
+              <Link
+                href={servicePath(locale, parentService.slug)}
+                className="mt-4 block border-t border-[color:var(--color-line)] pt-4 text-sm font-semibold text-navy hover:text-orange"
+              >
+                {t.pages.viewServiceSpecs}: {parentServiceCopy.title} →
+              </Link>
+            ) : null}
           </aside>
         </div>
       </section>
@@ -187,7 +202,10 @@ export function ProductDetail({
           <PreviewableGalleryGrid
             items={gallery.map((src, index) => ({
               src,
-              alt: `${copy.title} — ${index + 1}`,
+              alt:
+                locale === "ar"
+                  ? `${copy.title} — صورة رقم ${index + 1} من ورشة SH`
+                  : `${copy.title} — SH workshop photo ${index + 1}`,
               caption: copy.title,
             }))}
             locale={locale}
@@ -204,10 +222,38 @@ export function ProductDetail({
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-display text-2xl font-bold text-navy">
-            {t.pages.relatedProductsTitle}
-          </h2>
+        <div className="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6">
+          {matchingGuides.length > 0 ? (
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">
+                {t.pages.relatedGuidesTitle}
+              </h2>
+              <div className="mt-6 grid border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
+                {matchingGuides.map((g) => {
+                  const gCopy = guideCopy(g, locale);
+                  return (
+                    <Link
+                      key={g.slug}
+                      href={guidePath(locale, g.slug)}
+                      className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-b-0"
+                    >
+                      <p className="text-[0.68rem] font-semibold tracking-[0.12em] text-orange uppercase">
+                        {gCopy.category}
+                      </p>
+                      <h3 className="font-display mt-2 text-base font-semibold text-navy">
+                        {gCopy.title}
+                      </h3>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          <div>
+            <h2 className="font-display text-2xl font-bold text-navy">
+              {t.pages.relatedProductsTitle}
+            </h2>
           <div className="mt-8 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-4">
             {related.map((item) => {
               const relatedCopy = productCopy(item, locale);
@@ -254,6 +300,7 @@ export function ProductDetail({
               {t.pages.backHome}
             </Link>
           </p>
+          </div>
         </div>
       </section>
     </article>

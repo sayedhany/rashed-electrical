@@ -4,7 +4,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { commonProducts, productCopy, productPath } from "@/lib/products";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,35 +28,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "products",
     title: t.pages.productsMetaTitle,
     description: t.pages.productsMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/products/`,
-      languages: {
-        ar: `${site}/ar/products/`,
-        en: `${site}/en/products/`,
-        "x-default": `${site}/ar/products/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.productsMetaTitle,
-      description: t.pages.productsMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/products/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.productsMetaTitle,
-      description: t.pages.productsMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function ProductsPage({
@@ -62,9 +46,45 @@ export default async function ProductsPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+  const pageUrl = `${site}/${locale}/products/`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#collection`,
+        name: t.pages.productsTitle,
+        description: t.pages.productsMetaDescription,
+        url: pageUrl,
+        inLanguage: locale,
+      },
+      buildItemListJsonLd({
+        id: `${pageUrl}#list`,
+        name: t.pages.productsTitle,
+        items: commonProducts.map((p) => {
+          const copy = productCopy(p, locale);
+          return {
+            name: copy.title,
+            url: `${site}${productPath(locale, p.id)}`,
+            description: copy.spec,
+          };
+        }),
+      }),
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.products, url: pageUrl },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="products" />
       <main>
         <div className="border-b border-[color:var(--color-line)] bg-white">

@@ -66,6 +66,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     const unit = params.get("unit") as PowerUnit | null;
     const tier = params.get("tier") as BrandTier | null;
     const voltage = params.get("voltage") as SupplyVoltage | null;
+    const loc = params.get("location");
     return {
       panel:
         panel && t.solutions.items.some((i) => i.id === panel) ? panel : null,
@@ -73,6 +74,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
       unit: unit && VALID_UNITS.has(unit) ? unit : null,
       tier: tier && VALID_TIERS.has(tier) ? tier : null,
       voltage: voltage && VALID_VOLTAGES.has(voltage) ? voltage : null,
+      location: loc ?? null,
     };
   }, [search, t.solutions.items]);
 
@@ -83,7 +85,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
   const [pickedVoltage, setPickedVoltage] = useState<SupplyVoltage | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState("");
+  const [pickedLocation, setPickedLocation] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "whatsapp" | "error"
@@ -98,6 +100,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     defaultUnitForPanel(panelType);
   const tier = pickedTier ?? urlDefaults.tier ?? "both";
   const voltage = pickedVoltage ?? urlDefaults.voltage ?? "380v";
+  const location = pickedLocation ?? urlDefaults.location ?? "";
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -384,7 +387,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
                 className="field"
                 value={location}
                 onChange={(e) => {
-                  setLocation(e.target.value);
+                  setPickedLocation(e.target.value);
                   setStatus("idle");
                 }}
                 placeholder={t.quote.locationPlaceholder}

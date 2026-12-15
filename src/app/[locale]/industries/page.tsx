@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,35 +24,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "industries",
     title: t.pages.industriesMetaTitle,
     description: t.pages.industriesMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/industries/`,
-      languages: {
-        ar: `${site}/ar/industries/`,
-        en: `${site}/en/industries/`,
-        "x-default": `${site}/ar/industries/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.industriesMetaTitle,
-      description: t.pages.industriesMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/industries/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.industriesMetaTitle,
-      description: t.pages.industriesMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function IndustriesPage({
@@ -63,9 +42,24 @@ export default async function IndustriesPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.industries, url: `${site}/${locale}/industries/` },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="industries" />
       <main className="overflow-x-clip">
         <div className="border-b border-[color:var(--color-line)] bg-white">

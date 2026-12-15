@@ -1,4 +1,7 @@
-/** Canonical public site origin (no trailing slash). Uses NEXT_PUBLIC_SITE_URL, or Vercel's production URL automatically. */
+/** Production site URL — used in AI discovery files and agent docs. */
+export const PRODUCTION_SITE_URL = "https://shh-electrical.vercel.app";
+
+/** Canonical public site origin (no trailing slash). Uses NEXT_PUBLIC_SITE_URL, Vercel's URL, or PRODUCTION_SITE_URL in production builds. */
 export function getSiteUrl() {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -6,12 +9,11 @@ export function getSiteUrl() {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
-        : "http://localhost:3000");
+        : process.env.NODE_ENV === "production"
+          ? PRODUCTION_SITE_URL
+          : "http://localhost:3000");
   return raw.replace(/\/$/, "");
 }
-
-/** Production site URL — used in AI discovery files and agent docs. */
-export const PRODUCTION_SITE_URL = "https://shh-electrical.vercel.app";
 
 /** Google Drive file ID for the 16:9 narrated company overview video. */
 export const INTRO_VIDEO_DRIVE_ID = "1Qtx0gFVVLEDZn29M9FE5DlQppJTWuM3G";

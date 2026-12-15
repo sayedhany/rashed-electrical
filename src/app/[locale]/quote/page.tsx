@@ -4,7 +4,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -21,35 +22,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "quote",
     title: t.pages.quoteMetaTitle,
     description: t.pages.quoteMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/quote/`,
-      languages: {
-        ar: `${site}/ar/quote/`,
-        en: `${site}/en/quote/`,
-        "x-default": `${site}/ar/quote/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.quoteMetaTitle,
-      description: t.pages.quoteMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/quote/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.quoteMetaTitle,
-      description: t.pages.quoteMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function QuotePage({
@@ -61,9 +40,24 @@ export default async function QuotePage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.quote, url: `${site}/${locale}/quote/` },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="quote" />
       <main className="bg-slate">
         <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">

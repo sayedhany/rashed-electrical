@@ -10,6 +10,7 @@ const en = {
     solutions: "Solutions",
     steamIron: "Steam Irons",
     products: "Products",
+    guides: "Guides",
     process: "Process",
     industries: "Industries",
     coverage: "Coverage",
@@ -453,6 +454,22 @@ const en = {
     faqLabel: "Frequently asked questions",
     relatedTitle: "Related solutions",
     relatedProductsTitle: "Related products",
+    matchingProductsTitle: "Matching products & indicative prices",
+    relatedGuidesTitle: "Engineering guides",
+    viewServiceSpecs: "View engineering specs & design guide",
+    guidesEyebrow: "Engineering knowledge",
+    guidesIndexTitle: "Engineering & sizing guides",
+    guidesIndexSupport:
+      "Practical technical guides for contractors, maintenance engineers, and garment factories in Egypt — panel sizing, protection standards, and dual-tier selection.",
+    guidesMetaTitle:
+      "Electrical Panel Engineering Guides Egypt | ATS, VFD, PFC, Steam — SH",
+    guidesMetaDescription:
+      "Bilingual engineering guides for Egyptian contractors and factories: Star/Delta vs Soft Starter vs VFD, ATS kVA sizing, PFC banks, MDB/SDB, and steam boilers.",
+    readGuide: "Read guide →",
+    minutesRead: "min read",
+    keyTakeawaysLabel: "Key engineering takeaways",
+    tocLabel: "In this guide",
+    areasOtherTitle: "Other industrial zones we serve",
     backHome: "← Back to home",
     productsTitle: "Common products",
     productsSupport:
@@ -510,6 +527,9 @@ const en = {
     rights: "All rights reserved.",
     privacy: "Privacy",
     explore: "Explore",
+    solutions: "Panel solutions",
+    areas: "Industrial zones",
+    resources: "Resources",
   },
   privacy: {
     eyebrow: "Legal",
@@ -571,6 +591,7 @@ const ar = {
     solutions: "الحلول",
     steamIron: "مكاوي البخار",
     products: "المنتجات",
+    guides: "الأدلة الهندسية",
     process: "آلية العمل",
     industries: "القطاعات",
     coverage: "التغطية",
@@ -1012,6 +1033,22 @@ const ar = {
     faqLabel: "أسئلة شائعة",
     relatedTitle: "حلول ذات صلة",
     relatedProductsTitle: "منتجات ذات صلة",
+    matchingProductsTitle: "منتجات وأسعار استرشادية مطابقة",
+    relatedGuidesTitle: "أدلة هندسية ذات صلة",
+    viewServiceSpecs: "عرض المواصفات الهندسية ودليل التصميم",
+    guidesEyebrow: "مكتبة هندسية",
+    guidesIndexTitle: "الأدلة الهندسية وحساب اللوحات",
+    guidesIndexSupport:
+      "أدلة فنية عملية للمقاولين ومهندسي الصيانة ومصانع الملابس في مصر — حساب السعات، معايير الحماية، والمقارنة بين الفئة الأولى والثانية.",
+    guidesMetaTitle:
+      "أدلة هندسية للوحات الكهربائية في مصر | ATS وVFD وPFC وغلايات — SH",
+    guidesMetaDescription:
+      "أدلة هندسية شاملة في مصر: الفرق بين ستار/دلتا والسوفت ستارتر وVFD، حساب لوحة ATS، تحسين معامل القدرة PFC، لوحات MDB، وغلايات البخار.",
+    readGuide: "اقرأ الدليل ←",
+    minutesRead: "دقائق قراءة",
+    keyTakeawaysLabel: "أهم النقاط الهندسية",
+    tocLabel: "محتويات الدليل",
+    areasOtherTitle: "مناطق صناعية أخرى نخدمها",
     backHome: "→ العودة للرئيسية",
     productsTitle: "منتجات شائعة",
     productsSupport:
@@ -1067,6 +1104,9 @@ const ar = {
     rights: "جميع الحقوق محفوظة.",
     privacy: "الخصوصية",
     explore: "استكشف",
+    solutions: "حلول اللوحات",
+    areas: "المناطق الصناعية",
+    resources: "الأدلة والمصادر",
   },
   privacy: {
     eyebrow: "قانوني",

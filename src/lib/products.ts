@@ -5,6 +5,8 @@
  */
 import catalogPrices from "@/data/catalog-prices.json";
 import type { Locale } from "./i18n";
+import { productRichData } from "./product-rich-data";
+import type { ServiceSlug } from "./services";
 
 const priceMap = new Map(
   catalogPrices.map((p) => [p.id, { priceMin: p.priceMin, priceMax: p.priceMax }]),
@@ -32,6 +34,8 @@ export type CommonProduct = {
   id: string;
   /** Maps to quote-form panel type */
   panelId: string;
+  /** Parent engineering service page slug */
+  serviceSlug: ServiceSlug;
   /** Catalog card cover — null until a real photo of this panel type exists */
   image: string | null;
   /** Detail-page gallery — product-specific assets only (no shared workshop fillers) */
@@ -47,6 +51,7 @@ const rawCommonProducts: CommonProduct[] = [
   {
     id: "steam-iron",
     panelId: "steam-iron",
+    serviceSlug: "steam-iron",
     image: "/products/steam-iron.jpg",
     gallery: [
       "/products/steam-iron.jpg",
@@ -123,9 +128,9 @@ const rawCommonProducts: CommonProduct[] = [
           a: "Standard single/dual-iron assemblies and retrofit control panels ship in 2–4 working days from our Gesr El Suez workshop across Greater Cairo, El Obour, 10th of Ramadan, and 6th of October.",
         },
       ],
-      metaTitle: "Industrial Steam Iron & Boiler Unit | Prices — SH Cairo",
+      metaTitle: "Industrial Steam Iron & Boiler Price Egypt | 2–36 kW — SH",
       metaDescription:
-        "Industrial steam irons and boiler control assembly with indicative EGP ranges for garment factories and laundries. Greater Cairo.",
+        "Indicative EGP prices for 2–36 kW industrial steam irons and boiler control units for garment factories & laundries in Egypt. Dual-tier quotes.",
     },
     ar: {
       title: "مكواة بخار صناعية ووحدة غلاية",
@@ -193,14 +198,15 @@ const rawCommonProducts: CommonProduct[] = [
           a: "الوحدات القياسية ولوحات التحكم البديلة يتم تجهيزها خلال 2 إلى 4 أيام عمل في ورشتنا بجسر السويس مع التوصيل للقاهرة الكبرى والعبور والعاشر من رمضان و6 أكتوبر.",
         },
       ],
-      metaTitle: "مكواة بخار صناعية ووحدة غلاية | أسعار — SH القاهرة",
+      metaTitle: "سعر مكواة بخار صناعية وغلاية في مصر | 2–36 كيلووات — SH",
       metaDescription:
-        "تجميع مكاوي بخار صناعية ووحدات غلايات بنطاقات سعر استرشادية لمصانع الملابس والمغاسل. القاهرة الكبرى.",
+        "أسعار استرشادية لمكاوي البخار الصناعية ووحدات الغلايات (2–36 كيلووات) لمصانع الملابس والمغاسل في مصر مع مقايسة بفئتين من SH.",
     },
   },
   {
     id: "dol",
     panelId: "motor-pump",
+    serviceSlug: "motor-panels",
     image: "/products/dol.jpg",
     gallery: ["/products/dol.jpg"],
     priceMin: 8_000,
@@ -216,9 +222,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Numbered wiring and ferrules on terminations",
         "As-built schematic with the panel",
       ],
-      metaTitle: "DOL Motor Panel | Prices — SH Electrical Cairo",
+      metaTitle: "DOL Motor Starter Panel Price Egypt | 1–10 HP — SH",
       metaDescription:
-        "DOL motor starter panels with indicative EGP ranges. Dual-tier quotes, neat wiring. Greater Cairo.",
+        "Indicative EGP prices for DOL motor starter panels (1–10 HP) with Tier 1 & Tier 2 switchgear in Greater Cairo, Egypt. Request a quote.",
     },
     ar: {
       title: "لوحة تشغيل مباشر (DOL)",
@@ -230,14 +236,15 @@ const rawCommonProducts: CommonProduct[] = [
         "أسلاك مرقّمة وفيرولات على النهايات",
         "مخطط as-built مع اللوحة",
       ],
-      metaTitle: "لوحة DOL | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة DOL لتشغيل المحركات في مصر | 1–10 حصان — SH",
       metaDescription:
-        "لوحات تشغيل مباشر DOL بنطاقات سعر استرشادية. مقايسة بفئتين وأسلاك مرتبة. القاهرة الكبرى.",
+        "نطاقات سعر استرشادية للوحات التشغيل المباشر DOL من 1 إلى 10 حصان في مصر بمكونات اقتصادية أو ممتازة. اطلب مقايسة من SH.",
     },
   },
   {
     id: "star-delta",
     panelId: "motor-pump",
+    serviceSlug: "motor-panels",
     image: "/products/star-delta.jpg",
     gallery: ["/products/star-delta.jpg", "/workshop/star-delta.jpg"],
     priceMin: 15_000,
@@ -253,9 +260,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Economic or Premium contactor lines",
         "Pre-delivery checks and 1-year assembly warranty",
       ],
-      metaTitle: "Star/Delta Panel | Prices — SH Electrical Cairo",
+      metaTitle: "Star/Delta Starter Panel Price Egypt | 10–100 HP — SH",
       metaDescription:
-        "Star/Delta starter panels with indicative EGP ranges. Dual-tier quotes for pumps and motors. Greater Cairo.",
+        "Indicative EGP price ranges for Star/Delta motor and pump starter panels (10–100 HP) in Egypt. Economic & Premium quotes from SH.",
     },
     ar: {
       title: "لوحة ستار/دلتا",
@@ -267,14 +274,15 @@ const rawCommonProducts: CommonProduct[] = [
         "خطوط كونتاكتور اقتصادية أو ممتازة",
         "فحوص قبل التسليم وضمان تجميع لسنة",
       ],
-      metaTitle: "لوحة ستار/دلتا | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة ستار دلتا في مصر | 10–100 حصان — SH",
       metaDescription:
-        "لوحات ستار/دلتا بنطاقات سعر استرشادية. مقايسة بفئتين للمضخات والمحركات. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات ستار/دلتا لتشغيل المحركات والطلمبات في مصر مع إنترلوك وحماية فازات. مقايسة فئتين من SH.",
     },
   },
   {
     id: "soft-starter",
     panelId: "motor-pump",
+    serviceSlug: "motor-panels",
     image: "/products/soft-starter.jpg",
     gallery: ["/products/soft-starter.jpg"],
     priceMin: 25_000,
@@ -290,9 +298,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Tier 1 or Tier 2 soft-starter lines by budget",
         "As-built drawings in the door pocket",
       ],
-      metaTitle: "Soft Starter Panel | Prices — SH Electrical Cairo",
+      metaTitle: "Soft Starter Panel Price Egypt | Pumps & Motors — SH",
       metaDescription:
-        "Soft starter panels with indicative EGP ranges. Dual-tier quotes, neat wiring. Greater Cairo.",
+        "Indicative EGP prices for Soft Starter control panels (15–150 HP) for deep-well pumps & industrial conveyors in Egypt. Dual-tier quote.",
     },
     ar: {
       title: "لوحة سوفت ستارتر",
@@ -304,14 +312,15 @@ const rawCommonProducts: CommonProduct[] = [
         "سوفت ستارتر من الفئة الأولى أو الثانية حسب الميزانية",
         "مخططات as-built في جيب الباب",
       ],
-      metaTitle: "لوحة سوفت ستارتر | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة سوفت ستارتر في مصر | طلمبات ومحركات — SH",
       metaDescription:
-        "لوحات سوفت ستارتر بنطاقات سعر استرشادية. مقايسة بفئتين وأسلاك مرتبة. القاهرة الكبرى.",
+        "نطاقات سعر لوحات سوفت ستارتر (15–150 حصان) لحماية طلمبات المياه والمصانع في مصر مع مقايسة بفئتين من ورشة SH.",
     },
   },
   {
     id: "vfd",
     panelId: "vfd",
+    serviceSlug: "vfd",
     image: "/products/vfd.jpg",
     gallery: ["/products/vfd.jpg", "/workshop/vfd-panel.jpg"],
     priceMin: 30_000,
@@ -327,9 +336,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Economic or Premium inverter brands",
         "Tested before the panel leaves the shop",
       ],
-      metaTitle: "VFD Inverter Panel | Prices — SH Electrical Cairo",
+      metaTitle: "VFD Inverter Panel Price Egypt | Delta & LS Pumps — SH",
       metaDescription:
-        "VFD / inverter panels with indicative EGP ranges. Dual-tier quotes for pumps. Greater Cairo.",
+        "Indicative EGP prices for Delta & LS VFD inverter panels for water wells, booster pumps & factory motors in Egypt. Dual-tier quotes.",
     },
     ar: {
       title: "لوحة محول تردد (VFD)",
@@ -341,14 +350,15 @@ const rawCommonProducts: CommonProduct[] = [
         "إنفرتر اقتصادي أو ممتاز",
         "اختبار قبل خروج اللوحة من الورشة",
       ],
-      metaTitle: "لوحة VFD | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة محول تردد VFD في مصر | Delta وLS — SH",
       metaDescription:
-        "لوحات محول تردد VFD بنطاقات سعر استرشادية. مقايسة بفئتين للمضخات. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات إنفرتر VFD من دلتا وLS لطلمبات الآبار والمصانع في مصر مع تبريد IP54 ومقايسة بفئتين.",
     },
   },
   {
     id: "vfd-abb",
     panelId: "vfd",
+    serviceSlug: "vfd",
     image: "/products/abb-vfd.jpg",
     gallery: ["/products/abb-vfd.jpg", "/workshop/drive.jpg"],
     priceMin: 45_000,
@@ -364,9 +374,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Same numbering, ferrules, and as-built handover",
         "Quoted after motor size and duty notes",
       ],
-      metaTitle: "Tier 1 VFD Panel | Prices — SH Electrical Cairo",
+      metaTitle: "Tier 1 ABB / Schneider VFD Panel Price Egypt — SH",
       metaDescription:
-        "Premium-path VFD panels with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for Tier 1 ABB, Schneider & Siemens VFD drive panels with Modbus/BACnet & heavy-duty switchgear in Egypt.",
     },
     ar: {
       title: "لوحة VFD — مثال درايف الفئة الأولى",
@@ -378,14 +388,15 @@ const rawCommonProducts: CommonProduct[] = [
         "نفس الترقيم والفيرولات وas-built",
         "تُسعَّر بعد القدرة وملاحظات الواجب",
       ],
-      metaTitle: "لوحة VFD ممتاز | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة VFD فئة أولى ABB وشنايدر في مصر — SH",
       metaDescription:
-        "لوحات VFD بالمسار الممتاز بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "نطاقات سعر لوحات إنفرتر الفئة الأولى (ABB / Schneider / Siemens) للمصانع ومحطات التكييف والطلمبات في مصر.",
     },
   },
   {
     id: "ats",
     panelId: "ats",
+    serviceSlug: "ats",
     image: "/products/ats.jpg",
     gallery: ["/products/ats.jpg", "/workshop/ats-panel.jpg"],
     priceMin: 28_000,
@@ -401,9 +412,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Sized to amperage and site notes",
         "As-built schematic in the door pocket",
       ],
-      metaTitle: "ATS Transfer Panel | Prices — SH Electrical Cairo",
+      metaTitle: "ATS Panel Price Egypt | 63A–800A Generator Transfer — SH",
       metaDescription:
-        "ATS panels with indicative EGP ranges. Dual-tier quotes for generator changeover. Greater Cairo.",
+        "Indicative EGP prices for 63A–800A Automatic Transfer Switch (ATS) panels in Egypt with dual interlocks & generator start. Dual-tier quote.",
     },
     ar: {
       title: "لوحة تحويل تلقائي (ATS)",
@@ -415,14 +426,15 @@ const rawCommonProducts: CommonProduct[] = [
         "تُحدَّد حسب الأمبير وملاحظات الموقع",
         "مخطط as-built في جيب الباب",
       ],
-      metaTitle: "لوحة ATS | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة ATS في مصر | تحويل تلقائي 63–800 أمبير — SH",
       metaDescription:
-        "لوحات ATS بنطاقات سعر استرشادية. مقايسة بفئتين لتحويل المولدات. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات التحويل التلقائي ATS للمولدات في مصر (63–800+ أمبير) بإنترلوك مزدوج ومقايسة بفئتين من SH.",
     },
   },
   {
     id: "plc",
     panelId: "plc",
+    serviceSlug: "plc",
     image: "/products/plc.jpg",
     gallery: ["/products/plc.jpg", "/workshop/plc-panel.jpg"],
     priceMin: 45_000,
@@ -438,9 +450,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Delta, Omron, Siemens, and other lines by tier",
         "Scope-based quote after your sequence brief",
       ],
-      metaTitle: "PLC HMI Panel | Prices — SH Electrical Cairo",
+      metaTitle: "PLC & HMI Automation Panel Price Egypt | Custom I/O — SH",
       metaDescription:
-        "PLC / HMI automation panels with indicative EGP ranges. Dual-tier brands. Greater Cairo.",
+        "Indicative EGP prices for Siemens, Schneider, Omron & Delta PLC/HMI automation panels for machines & irrigation in Greater Cairo.",
     },
     ar: {
       title: "لوحة PLC / HMI",
@@ -452,14 +464,15 @@ const rawCommonProducts: CommonProduct[] = [
         "دلتا وأومرون وسيمنز وغيرها حسب الفئة",
         "مقايسة حسب النطاق بعد ملخص التسلسل",
       ],
-      metaTitle: "لوحة PLC وHMI | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة PLC وHMI في مصر | أتمتة خطوط وماكينات — SH",
       metaDescription:
-        "لوحات PLC وHMI بنطاقات سعر استرشادية. ماركات بفئتين. القاهرة الكبرى.",
+        "نطاقات سعر استرشادية للوحات الأتمتة PLC وشاشات HMI (Siemens / Delta / Omron) للماكينات وخطوط الإنتاج والري في مصر.",
     },
   },
   {
     id: "distribution-mdb",
     panelId: "distribution",
+    serviceSlug: "distribution",
     image: "/workshop/switchgear.jpg",
     gallery: ["/workshop/switchgear.jpg", "/products/wiring.jpg"],
     priceMin: 35_000,
@@ -475,9 +488,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Economic or Premium switchgear paths",
         "As-built drawings with the board",
       ],
-      metaTitle: "MDB Main Distribution Board | Prices — SH Cairo",
+      metaTitle: "MDB Main Distribution Board Price Egypt | 250–1600A — SH",
       metaDescription:
-        "Main distribution boards (MDB) with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for Main Distribution Boards (MDB) 250A–1600A+ with copper busbars & SLD build in Cairo, Egypt.",
     },
     ar: {
       title: "لوحة توزيع رئيسية (MDB)",
@@ -489,14 +502,15 @@ const rawCommonProducts: CommonProduct[] = [
         "مسار قواطع اقتصادي أو ممتاز",
         "مخططات as-built مع اللوحة",
       ],
-      metaTitle: "لوحة توزيع رئيسية MDB | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة توزيع رئيسية MDB في مصر | 250–1600 أمبير — SH",
       metaDescription:
-        "لوحات توزيع رئيسية MDB بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات التوزيع الرئيسية MDB ببارات نحاس وقواطع اقتصادية أو ممتازة في القاهرة والمناطق الصناعية.",
     },
   },
   {
     id: "distribution-sdb",
     panelId: "distribution",
+    serviceSlug: "distribution",
     image: "/products/wiring.jpg",
     gallery: ["/products/wiring.jpg", "/workshop/switchgear.jpg"],
     priceMin: 18_000,
@@ -512,9 +526,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Tier 1 or Tier 2 breakers by budget",
         "Pre-delivery checks and as-built drawings",
       ],
-      metaTitle: "SDB DB Sub Distribution | Prices — SH Cairo",
+      metaTitle: "SDB & DB Distribution Panel Price Egypt | 12–48 Ways — SH",
       metaDescription:
-        "Sub distribution boards (SDB / DB) with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for Sub-Distribution Boards (SDB / DB) 63A–250A for lighting & power circuits across Greater Cairo.",
     },
     ar: {
       title: "لوحة توزيع فرعية (SDB / DB)",
@@ -526,14 +540,15 @@ const rawCommonProducts: CommonProduct[] = [
         "قواطع الفئة الأولى أو الثانية حسب الميزانية",
         "فحوص قبل التسليم ومخططات as-built",
       ],
-      metaTitle: "لوحة توزيع فرعية SDB DB | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة توزيع فرعية SDB وDB في مصر | 12–48 خط — SH",
       metaDescription:
-        "لوحات توزيع فرعية SDB وDB بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "نطاقات سعر لوحات التوزيع الفرعية SDB وDB من 63 إلى 250 أمبير للإضاءة والقوى في مصر بمقايسة فئتين من SH.",
     },
   },
   {
     id: "bms",
     panelId: "bms",
+    serviceSlug: "bms",
     image: "/products/bms.jpg",
     gallery: ["/products/bms.jpg"],
     priceMin: 40_000,
@@ -549,9 +564,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Tier 1 or Tier 2 components by budget",
         "As-built drawings with every cabinet",
       ],
-      metaTitle: "BMS Panel | Building Management — SH Cairo",
+      metaTitle: "BMS Control Cabinet Price Egypt | DDC & HVAC I/O — SH",
       metaDescription:
-        "BMS panels with indicative EGP ranges. Dual-tier quotes for HVAC and building automation. Greater Cairo.",
+        "Indicative EGP prices for BMS marshalling & DDC control panels for HVAC chillers, AHUs & metering in Greater Cairo.",
     },
     ar: {
       title: "لوحة BMS",
@@ -563,14 +578,15 @@ const rawCommonProducts: CommonProduct[] = [
         "مكونات الفئة الأولى أو الثانية حسب الميزانية",
         "مخططات as-built مع كل كابينة",
       ],
-      metaTitle: "لوحة BMS | إدارة المباني — SH القاهرة",
+      metaTitle: "سعر لوحة BMS لإدارة المباني في مصر | DDC وتكييف — SH",
       metaDescription:
-        "لوحات BMS بنطاقات سعر استرشادية. مقايسة بفئتين للتكييف وأتمتة المباني. القاهرة الكبرى.",
+        "أسعار استرشادية لكابينات BMS وربط وحدات DDC للتكييف المركزي والعدادات في مصر بترقيم نقاط كامل من SH.",
     },
   },
   {
     id: "fire-alarm",
     panelId: "fire",
+    serviceSlug: "fire",
     image: "/products/fire-alarm.jpg",
     gallery: ["/products/fire-alarm.jpg", "/products/fire-alarm-2.jpg"],
     priceMin: 25_000,
@@ -586,9 +602,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Economic or Premium switchgear paths",
         "As-built schematic and pre-delivery checks",
       ],
-      metaTitle: "Fire Alarm Panel | Prices — SH Electrical Cairo",
+      metaTitle: "Fire Alarm Interface Panel Price Egypt | MEP Aux — SH",
       metaDescription:
-        "Fire alarm interface panels with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for fire alarm interface & HVAC shutdown relay panels in RAL 3000 enclosures across Greater Cairo.",
     },
     ar: {
       title: "لوحة إنذار حريق",
@@ -600,14 +616,15 @@ const rawCommonProducts: CommonProduct[] = [
         "مسار قواطع اقتصادي أو ممتاز",
         "مخطط as-built وفحوص قبل التسليم",
       ],
-      metaTitle: "لوحة إنذار حريق | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة واجهة إنذار الحريق في مصر | ربط MEP — SH",
       metaDescription:
-        "لوحات إنذار حريق بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "نطاقات سعر لوحات واجهة إنذار الحريق وفصل التكييف ومخمدات الدخان في مصر بكابينة حمراء RAL 3000 ومقايسة فئتين.",
     },
   },
   {
     id: "firefighting",
     panelId: "fire",
+    serviceSlug: "fire",
     image: "/products/firefighting.jpg",
     gallery: ["/products/firefighting.jpg"],
     priceMin: 30_000,
@@ -623,9 +640,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Dual-tier contactors and protection",
         "As-built drawings with the panel",
       ],
-      metaTitle: "Firefighting Pump Panel | Prices — SH Cairo",
+      metaTitle: "Firefighting Pump Panel Price Egypt | Jockey & Main — SH",
       metaDescription:
-        "Firefighting pump and zone panels with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for firefighting Jockey, Main Electric & Diesel interface pump panels in Greater Cairo, Egypt.",
     },
     ar: {
       title: "لوحة طلمبات / مناطق مكافحة حريق",
@@ -637,14 +654,15 @@ const rawCommonProducts: CommonProduct[] = [
         "كونتاكتورات وحمايات بفئتين",
         "مخططات as-built مع اللوحة",
       ],
-      metaTitle: "لوحة مكافحة حريق | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة طلمبات مكافحة الحريق في مصر | جوكي ورئيسي — SH",
       metaDescription:
-        "لوحات طلمبات ومناطق مكافحة حريق بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات طلمبات مكافحة الحريق (جوكي + كهرباء رئيسي + ديزل) بكابينة RAL 3000 في القاهرة ومصر.",
     },
   },
   {
     id: "pfc",
     panelId: "pfc",
+    serviceSlug: "pfc",
     image: "/products/pfc.jpg",
     gallery: ["/products/pfc.jpg", "/products/pfc-cabinet.jpg", "/products/pfc-regulator.jpg"],
     priceMin: 22_000,
@@ -660,9 +678,9 @@ const rawCommonProducts: CommonProduct[] = [
         "Protection and switching sized to the bank",
         "Economic or Premium component paths",
       ],
-      metaTitle: "PFC Capacitor Bank Panel | Prices — SH Cairo",
+      metaTitle: "PFC Capacitor Bank Panel Price Egypt | 25–300 kVAR — SH",
       metaDescription:
-        "Power factor correction panels with indicative EGP ranges. Dual-tier quotes. Greater Cairo.",
+        "Indicative EGP prices for automatic Power Factor Correction (PFC) capacitor bank panels (25–300+ kVAR) to cut factory utility penalties.",
     },
     ar: {
       title: "لوحة تحسين معامل القدرة",
@@ -674,9 +692,9 @@ const rawCommonProducts: CommonProduct[] = [
         "حماية وتبديل بحجم البنك",
         "مسار مكونات اقتصادي أو ممتاز",
       ],
-      metaTitle: "لوحة تحسين معامل القدرة | أسعار — SH القاهرة",
+      metaTitle: "سعر لوحة تحسين معامل القدرة في مصر | مكثفات 25–300 kVAR — SH",
       metaDescription:
-        "لوحات بنوك مكثفات بنطاقات سعر استرشادية. مقايسة بفئتين. القاهرة الكبرى.",
+        "أسعار استرشادية للوحات بنوك المكثفات وتحسين معامل القدرة PFC في مصر لإلغاء غرامات الكهرباء في المصانع.",
     },
   },
 ];
@@ -699,7 +717,17 @@ export function getProduct(id: string): CommonProduct | undefined {
 }
 
 export function productCopy(product: CommonProduct, locale: Locale): ProductLocaleCopy {
-  return locale === "ar" ? product.ar : product.en;
+  const base = locale === "ar" ? product.ar : product.en;
+  const rich = productRichData[product.id]?.[locale];
+  if (!rich) return base;
+  return {
+    ...base,
+    overviewParagraphs: base.overviewParagraphs ?? rich.overviewParagraphs,
+    technicalSpecs: base.technicalSpecs ?? rich.technicalSpecs,
+    configurations: base.configurations ?? rich.configurations,
+    safetyStandards: base.safetyStandards ?? rich.safetyStandards,
+    faqs: base.faqs ?? rich.faqs,
+  };
 }
 
 export function productPath(locale: Locale, id: string): string {

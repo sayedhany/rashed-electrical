@@ -7,7 +7,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildVideoJsonLd,
+} from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,35 +30,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "workshop",
     title: t.pages.workshopMetaTitle,
     description: t.pages.workshopMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/workshop/`,
-      languages: {
-        ar: `${site}/ar/workshop/`,
-        en: `${site}/en/workshop/`,
-        "x-default": `${site}/ar/workshop/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.workshopMetaTitle,
-      description: t.pages.workshopMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/workshop/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.workshopMetaTitle,
-      description: t.pages.workshopMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function WorkshopPage({
@@ -65,9 +48,25 @@ export default async function WorkshopPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.workshop, url: `${site}/${locale}/workshop/` },
+      ]),
+      buildVideoJsonLd({ locale, site }),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="workshop" />
       <main className="overflow-x-clip">
         <div className="border-b border-[color:var(--color-line)] bg-white">

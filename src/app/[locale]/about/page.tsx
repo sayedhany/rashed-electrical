@@ -7,7 +7,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildVideoJsonLd,
+} from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,35 +30,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "about",
     title: t.pages.aboutMetaTitle,
     description: t.pages.aboutMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/about/`,
-      languages: {
-        ar: `${site}/ar/about/`,
-        en: `${site}/en/about/`,
-        "x-default": `${site}/ar/about/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.aboutMetaTitle,
-      description: t.pages.aboutMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/about/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.aboutMetaTitle,
-      description: t.pages.aboutMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function AboutPage({
@@ -65,9 +48,33 @@ export default async function AboutPage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${site}/${locale}/about/#about`,
+        name: t.pages.aboutTitle,
+        description: t.pages.aboutMetaDescription,
+        url: `${site}/${locale}/about/`,
+        mainEntity: { "@id": `${site}/#business` },
+      },
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.about, url: `${site}/${locale}/about/` },
+      ]),
+      buildVideoJsonLd({ locale, site }),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="about" />
       <main className="overflow-x-clip">
         <div className="border-b border-[color:var(--color-line)] bg-white">

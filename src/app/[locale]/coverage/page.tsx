@@ -6,7 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,35 +25,13 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {};
   const locale = raw as Locale;
   const t = getMessages(locale);
-  const site = getSiteUrl();
-  const og = getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "coverage",
     title: t.pages.coverageMetaTitle,
     description: t.pages.coverageMetaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/coverage/`,
-      languages: {
-        ar: `${site}/ar/coverage/`,
-        en: `${site}/en/coverage/`,
-        "x-default": `${site}/ar/coverage/`,
-      },
-    },
-    openGraph: {
-      title: t.pages.coverageMetaTitle,
-      description: t.pages.coverageMetaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/coverage/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.pages.coverageMetaTitle,
-      description: t.pages.coverageMetaDescription,
-      images: [og.url],
-    },
-  };
+  });
 }
 
 export default async function CoveragePage({
@@ -64,9 +43,24 @@ export default async function CoveragePage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const t = getMessages(locale);
+  const site = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([
+        { name: t.nav.home, url: `${site}/${locale}/` },
+        { name: t.nav.coverage, url: `${site}/${locale}/coverage/` },
+      ]),
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader locale={locale} t={t} path="coverage" />
       <main className="overflow-x-clip">
         <div className="border-b border-[color:var(--color-line)] bg-white">
@@ -85,7 +79,7 @@ export default async function CoveragePage({
             </Link>
           </div>
         </div>
-        <Coverage t={t} />
+        <Coverage locale={locale} t={t} />
         <MapSection t={t} />
         <CtaBand locale={locale} t={t} />
       </main>

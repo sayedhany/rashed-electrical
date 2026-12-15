@@ -69,6 +69,7 @@ Authoritative, engineering-driven, practical B2B. Not hypey consumer-startup. Bi
 | Home | /ar/ | /en/ |
 | Quote | /ar/quote/ | /en/quote/ |
 | Products + indicative EGP ranges | /ar/products/ | /en/products/ |
+| Engineering guides hub | /ar/guides/ | /en/guides/ |
 | About us | /ar/about/ | /en/about/ |
 | Solutions index | /ar/solutions/ | /en/solutions/ |
 | Industries | /ar/industries/ | /en/industries/ |
@@ -84,6 +85,32 @@ Authoritative, engineering-driven, practical B2B. Not hypey consumer-startup. Bi
 | Fire | /ar/fire/ | /en/fire/ |
 | PFC | /ar/pfc/ | /en/pfc/ |
 | Industrial steam irons & boilers | /ar/steam-iron/ | /en/steam-iron/ |
+
+## Engineering guides (bilingual)
+
+| Topic | Arabic | English |
+|-------|--------|---------|
+| Star/Delta vs Soft Starter vs VFD | /ar/guides/star-delta-vs-soft-starter-vs-vfd/ | /en/guides/star-delta-vs-soft-starter-vs-vfd/ |
+| ATS Sizing Guide (63A–800A+) | /ar/guides/ats-panel-sizing-guide/ | /en/guides/ats-panel-sizing-guide/ |
+| Power Factor Correction Egypt | /ar/guides/power-factor-correction-egypt/ | /en/guides/power-factor-correction-egypt/ |
+| Garment Steam Boiler Sizing (2–36 kW) | /ar/guides/garment-factory-steam-boiler-guide/ | /en/guides/garment-factory-steam-boiler-guide/ |
+| Tier 1 vs Tier 2 Switchgear | /ar/guides/tier-1-vs-tier-2-switchgear/ | /en/guides/tier-1-vs-tier-2-switchgear/ |
+| MDB / SDB / DB Guide | /ar/guides/mdb-sdb-distribution-board-guide/ | /en/guides/mdb-sdb-distribution-board-guide/ |
+| Deep-Well Pump & VFD Guide | /ar/guides/deep-well-pump-vfd-panel-guide/ | /en/guides/deep-well-pump-vfd-panel-guide/ |
+| PLC & HMI Automation Guide | /ar/guides/plc-hmi-automation-panel-guide/ | /en/guides/plc-hmi-automation-panel-guide/ |
+| BMS & Firefighting Panels Guide | /ar/guides/bms-and-firefighting-panels-guide/ | /en/guides/bms-and-firefighting-panels-guide/ |
+| 10-Point Quality & FAT Checklist | /ar/guides/electrical-panel-quality-checklist/ | /en/guides/electrical-panel-quality-checklist/ |
+
+## Industrial zone local pages
+
+| Area | Arabic | English |
+|------|--------|---------|
+| Gesr El Suez & El Salam | /ar/areas/gesr-el-suez/ | /en/areas/gesr-el-suez/ |
+| El Obour Industrial City | /ar/areas/el-obour/ | /en/areas/el-obour/ |
+| 10th of Ramadan City | /ar/areas/10th-of-ramadan/ | /en/areas/10th-of-ramadan/ |
+| 6th of October & Sheikh Zayed | /ar/areas/6th-of-october/ | /en/areas/6th-of-october/ |
+| Ismailia Desert Road & Farms | /ar/areas/ismailia-desert-road/ | /en/areas/ismailia-desert-road/ |
+| Greater Cairo, New Cairo & Badr | /ar/areas/greater-cairo/ | /en/areas/greater-cairo/ |
 
 Prefix all paths with https://shh-electrical.vercel.app
 

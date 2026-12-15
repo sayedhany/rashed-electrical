@@ -72,9 +72,9 @@ export const services: ServiceDef[] = [
         "Commercial buildings and compounds",
         "Pump stations and industrial packages",
       ],
-      metaTitle: "Electrical Distribution Panels Egypt | MDB DB — SH",
+      metaTitle: "Custom Distribution Boards Builder Egypt | MDB SDB — SH",
       metaDescription:
-        "MDB, SDB, and DB electrical distribution panels. Dual-tier quotes, neat wiring, as-built drawings. Greater Cairo.",
+        "Custom MDB, SDB, and DB electrical distribution panels built to your SLD with copper busbars, numbered feeders & As-Built CAD in Greater Cairo.",
       ctaPrefill:
         "Hello — I need a distribution panel quote (MDB/SDB/DB + amps).",
     },
@@ -96,9 +96,9 @@ export const services: ServiceDef[] = [
         "المباني التجارية والكمبوندات",
         "محطات الطلمبات والحزم الصناعية",
       ],
-      metaTitle: "لوحة توزيع كهربائية مصر | MDB وDB — SH",
+      metaTitle: "تصميم وتجميع لوحات التوزيع الكهربائية في مصر | MDB وDB — SH",
       metaDescription:
-        "لوحات توزيع MDB وSDB وDB. مقايسة بفئتين وأسلاك مرتبة ومخططات. القاهرة الكبرى.",
+        "تصميم وتجميع لوحات التوزيع الرئيسية MDB والفرعية SDB وDB ببارات نحاس ومخططات As-Built مطابقة للرسومات في القاهرة والمناطق الصناعية.",
       ctaPrefill:
         "مرحبًا — أحتاج مقايسة لوحة توزيع (MDB/SDB/DB + الأمبير).",
     },
@@ -201,9 +201,9 @@ export const services: ServiceDef[] = [
           a: "Standard single/dual-iron assemblies and retrofit control panels ship in 2–4 working days from our Gesr El Suez workshop, with delivery and support across Greater Cairo, El Obour, 10th of Ramadan, and 6th of October.",
         },
       ],
-      metaTitle: "Industrial Steam Irons & Boiler Units Egypt — SH Electrical",
+      metaTitle: "Industrial Steam Irons & Boiler Control Builder Egypt — SH",
       metaDescription:
-        "Assembly of industrial steam irons, boiler units, and heating control panels for garment factories and laundries in Greater Cairo.",
+        "Custom assembly of industrial steam irons, 2–36 kW+ steam boilers & IP54 heating control panels for garment factories & laundries in Greater Cairo.",
       ctaPrefill:
         "Hello — I need a quote for industrial steam irons / boiler control units (quantity + heater kW).",
     },
@@ -295,9 +295,9 @@ export const services: ServiceDef[] = [
           a: "الوحدات القياسية ولوحات التحكم البديلة يتم تجهيزها واختبارها خلال 2 إلى 4 أيام عمل في ورشتنا بجسر السويس، مع التوصيل والدعم لمصانع القاهرة الكبرى والعبور والعاشر من رمضان و6 أكتوبر.",
         },
       ],
-      metaTitle: "تجميع مكاوي البخار الصناعية والغلايات مصر — SH",
+      metaTitle: "تصنيع وتجميع مكاوي البخار الصناعية وغلايات الملابس في مصر — SH",
       metaDescription:
-        "تجميع مكاوي البخار الصناعية ووحدات غلايات البخار ولوحات التحكم لمصانع الملابس والمغاسل في القاهرة الكبرى.",
+        "تجميع مكاوي البخار الصناعية وغلايات 2–36+ كيلووات ولوحات التحكم المقاومة للحرارة لمصانع الملابس والمغاسل والفنادق في مصر.",
       ctaPrefill:
         "مرحبًا — أحتاج مقايسة لمكاوي البخار الصناعية / وحدات الغلايات (العدد + القدرة).",
     },
@@ -325,9 +325,9 @@ export const services: ServiceDef[] = [
         "Factories and commercial buildings",
         "Water stations and farms with standby gensets",
       ],
-      metaTitle: "ATS Panels Egypt | Generator Transfer — SH Electrical",
+      metaTitle: "Custom ATS Panel Builder Egypt | Generator Changeover — SH",
       metaDescription:
-        "ATS control panels for safe grid-to-generator transfer. Dual-tier quotes, neat wiring, as-built drawings. Greater Cairo & industrial zones.",
+        "Engineering and assembly of 63A–800A+ ATS automatic transfer switch panels with mechanical & electrical interlocks for generators in Egypt.",
       ctaPrefill: "Hello — I need an ATS panel quote (amps / site notes).",
     },
     ar: {
@@ -348,9 +348,9 @@ export const services: ServiceDef[] = [
         "المصانع والمباني التجارية",
         "محطات المياه والمزارع بمولد احتياطي",
       ],
-      metaTitle: "لوحة ATS مصر | تحويل تلقائي للمولدات — SH",
+      metaTitle: "تصميم وتجميع لوحات التحويل التلقائي ATS للمولدات في مصر — SH",
       metaDescription:
-        "لوحات تحويل تلقائي ATS لنقل آمن بين الشبكة والمولد. مقايسة بفئتين وأسلاك مرتبة ومخططات. القاهرة الكبرى والمناطق الصناعية.",
+        "تصميم وتجميع لوحات ATS للمولدات من 63 إلى 800+ أمبير بإنترلوك مزدوج وحماية فازات واختبار نقل الحمل في ورشة SH بالقاهرة.",
       ctaPrefill: "مرحبًا — أحتاج مقايسة لوحة ATS (الأمبير / ملاحظات الموقع).",
     },
   },
@@ -382,9 +382,9 @@ export const services: ServiceDef[] = [
         "HVAC fans and process conveyors",
         "Factory motors needing speed trim",
       ],
-      metaTitle: "VFD Panels Cairo | Inverter Pump Control — SH Electrical",
+      metaTitle: "Custom VFD Panel Builder Egypt | Deep-Well & Pump Drives — SH",
       metaDescription:
-        "VFD / inverter panels for pumps and process motors. Dual-tier quotes, neat wiring, Greater Cairo delivery.",
+        "VFD inverter control panels engineered for deep-well pumps, HVAC fans & factory motors with IP54 cooling & PID control in Greater Cairo.",
       ctaPrefill: "Hello — I need a VFD panel quote (kW/HP + pump duty).",
     },
     ar: {
@@ -405,9 +405,9 @@ export const services: ServiceDef[] = [
         "مراوح التكييف وسيور العمليات",
         "محركات المصانع التي تحتاج ضبط سرعة",
       ],
-      metaTitle: "لوحة VFD القاهرة | إنفرتر مضخات — SH",
+      metaTitle: "تجميع لوحات محول التردد VFD للطلمبات والآبار في مصر — SH",
       metaDescription:
-        "لوحات محول تردد VFD للمضخات ومحركات العمليات. مقايسة بفئتين وأسلاك مرتبة وتغطية القاهرة الكبرى.",
+        "تصميم وتجميع لوحات إنفرتر VFD لطلمبات الآبار العميقة والمصانع مع تبريد IP54 وضبط PID وحماية الفازات في القاهرة الكبرى.",
       ctaPrefill: "مرحبًا — أحتاج مقايسة لوحة VFD (القدرة + واجب المضخة).",
     },
   },
@@ -439,9 +439,9 @@ export const services: ServiceDef[] = [
         "Submersible pump suppliers",
         "Factory maintenance teams",
       ],
-      metaTitle: "Motor & Star/Delta Panels Egypt — SH Electrical",
+      metaTitle: "Motor & Pump Control Panel Builder Egypt | DOL Star/Delta — SH",
       metaDescription:
-        "DOL, Star/Delta, and soft-starter panels for pumps and motors. Dual-tier quotes, neat wiring, Greater Cairo.",
+        "Custom DOL, Star/Delta, and Soft Starter panels for submersible water-well pumps, compressors & industrial motors in Egypt.",
       ctaPrefill: "Hello — I need a motor/pump panel quote (kW/HP + start type).",
     },
     ar: {
@@ -462,9 +462,9 @@ export const services: ServiceDef[] = [
         "مورّدو الطلمبات الغاطسة",
         "فرق صيانة المصانع",
       ],
-      metaTitle: "لوحة محركات وستار دلتا مصر — SH",
+      metaTitle: "تجميع لوحات المحركات والطلمبات في مصر | DOL وستار دلتا — SH",
       metaDescription:
-        "لوحات DOL وستار/دلتا وسوفت ستارتر للمضخات والمحركات. مقايسة بفئتين وأسلاك مرتبة والقاهرة الكبرى.",
+        "تصميم وتجميع لوحات تشغيل المحركات والطلمبات (DOL وستار/دلتا وسوفت ستارتر) لمقاولي الآبار والمصانع مع أسلاك مرقّمة ومخطط As-Built.",
       ctaPrefill:
         "مرحبًا — أحتاج مقايسة لوحة محرك/مضخة (القدرة + نوع التشغيل).",
     },
@@ -492,9 +492,9 @@ export const services: ServiceDef[] = [
         "Machine builders / OEMs",
         "Irrigation and fertigation automation",
       ],
-      metaTitle: "PLC HMI Panels Egypt | Industrial Automation — SH",
+      metaTitle: "PLC & HMI Automation Panel Builder Egypt | Custom Lines — SH",
       metaDescription:
-        "Custom PLC and HMI control panels for machines and irrigation. Dual-tier brands, neat wiring, Greater Cairo.",
+        "Industrial PLC & HMI automation panels for packaging lines, mixers, OEMs & smart irrigation systems built in Greater Cairo, Egypt.",
       ctaPrefill: "Hello — I need a PLC/HMI panel quote (I/O notes / machine type).",
     },
     ar: {
@@ -515,9 +515,9 @@ export const services: ServiceDef[] = [
         "صانعو الماكينات / OEM",
         "أتمتة الري والتسميد",
       ],
-      metaTitle: "لوحة PLC وHMI مصر | أتمتة صناعية — SH",
+      metaTitle: "تصميم وبرمجة لوحات الأتمتة PLC وHMI للمصانع والري في مصر — SH",
       metaDescription:
-        "لوحات PLC وHMI مخصصة للماكينات والري. ماركات بفئتين وأسلاك مرتبة والقاهرة الكبرى.",
+        "تصميم وتجميع وبرمجة لوحات PLC وشاشات HMI لخطوط الإنتاج والتعبئة وأنظمة الري الذكي بماركات الفئة الأولى أو دلتا في القاهرة الكبرى.",
       ctaPrefill: "مرحبًا — أحتاج مقايسة لوحة PLC/HMI (ملاحظات I/O / نوع الماكينة).",
     },
   },
@@ -544,9 +544,9 @@ export const services: ServiceDef[] = [
         "HVAC & BMS contractors",
         "Factories adding building automation",
       ],
-      metaTitle: "BMS Panels Egypt | Building Management Cabinets — SH",
+      metaTitle: "BMS Panel Builder Egypt | DDC & HVAC Control Cabinets — SH",
       metaDescription:
-        "BMS interface and control cabinets for HVAC and building automation. Dual-tier quotes, neat wiring, Greater Cairo.",
+        "Custom BMS marshalling and DDC interface cabinets for HVAC contractors, chillers & building metering across Greater Cairo, Egypt.",
       ctaPrefill: "Hello — I need a BMS panel quote (I/O / HVAC notes).",
     },
     ar: {
@@ -567,9 +567,9 @@ export const services: ServiceDef[] = [
         "مقاولو التكييف وBMS",
         "مصانع تضيف أتمتة مباني",
       ],
-      metaTitle: "لوحة BMS مصر | كابينات إدارة المباني — SH",
+      metaTitle: "تصميم وتجميع لوحات إدارة المباني BMS في مصر | مقاولي التكييف — SH",
       metaDescription:
-        "كابينات واجهة وتحكم BMS للتكييف وأتمتة المباني. مقايسة بفئتين وأسلاك مرتبة والقاهرة الكبرى.",
+        "تجميع كابينات BMS وربط وحدات DDC للتكييف المركزي والعدادات لمقاولي المباني بترقيم نقاط كامل ومخططات As-Built في مصر.",
       ctaPrefill: "مرحبًا — أحتاج مقايسة لوحة BMS (ملاحظات I/O / التكييف).",
     },
   },
@@ -596,9 +596,9 @@ export const services: ServiceDef[] = [
         "Commercial and industrial buildings",
         "Pump rooms and firefighting packages",
       ],
-      metaTitle: "Fire Alarm & Firefighting Panels Egypt — SH Electrical",
+      metaTitle: "Fire Alarm & Firefighting Pump Panel Builder Egypt — SH",
       metaDescription:
-        "Fire alarm interface and firefighting pump panels for contractor packages. Dual-tier quotes, neat wiring, Greater Cairo.",
+        "Custom firefighting pump panels (Jockey/Electric/Diesel) and fire alarm HVAC shutdown interface cabinets for MEP contractors in Egypt.",
       ctaPrefill:
         "Hello — I need a fire alarm / firefighting panel quote (pump / zone notes).",
     },
@@ -620,9 +620,9 @@ export const services: ServiceDef[] = [
         "المباني التجارية والصناعية",
         "غرف الطلمبات وحزم مكافحة الحريق",
       ],
-      metaTitle: "لوحة إنذار ومكافحة حريق مصر — SH",
+      metaTitle: "تجميع لوحات إنذار ومكافحة الحريق للمقاولين في مصر — SH",
       metaDescription:
-        "كابينات إنذار حريق ولوحات طلمبات مكافحة حريق لحزم المقاولين. مقايسة بفئتين وأسلاك مرتبة والقاهرة الكبرى.",
+        "تصميم وتجميع لوحات طلمبات مكافحة الحريق (جوكي وكهرباء وديزل) وكابينات ربط إنذار الحريق مع التكييف والمصاعد في القاهرة الكبرى.",
       ctaPrefill:
         "مرحبًا — أحتاج مقايسة لوحة إنذار / مكافحة حريق (طلمبة / مناطق).",
     },
@@ -650,9 +650,9 @@ export const services: ServiceDef[] = [
         "Commercial buildings on utility metering",
         "Plants under PF penalty pressure",
       ],
-      metaTitle: "Power Factor Correction Panels Egypt — SH Electrical",
+      metaTitle: "Power Factor Correction (PFC) Panel Builder Egypt — SH",
       metaDescription:
-        "PFC / capacitor bank panels to stabilize loads and cut utility penalties. Dual-tier quotes, Greater Cairo.",
+        "Custom automatic capacitor bank (PFC) panels and detuned harmonic banks engineered to eliminate factory utility penalties in Egypt.",
       ctaPrefill: "Hello — I need a PFC / capacitor bank panel quote (load notes).",
     },
     ar: {
@@ -673,9 +673,9 @@ export const services: ServiceDef[] = [
         "مبانٍ تجارية على عداد الشبكة",
         "مصانع تحت ضغط غرامات معامل القدرة",
       ],
-      metaTitle: "لوحة تحسين معامل القدرة مصر — SH",
+      metaTitle: "تصميم وتجميع لوحات تحسين معامل القدرة PFC في مصر — SH",
       metaDescription:
-        "لوحات بنوك مكثفات لتحسين معامل القدرة وتقليل الغرامات. مقايسة بفئتين والقاهرة الكبرى.",
+        "تصميم وتجميع لوحات بنوك المكثفات وتحسين معامل القدرة PFC لإلغاء غرامات الكهرباء بالمصانع والمباني في مصر مع خيار ملفات التوافقيات.",
       ctaPrefill: "مرحبًا — أحتاج مقايسة لوحة تحسين معامل القدرة (ملاحظات الحمل).",
     },
   },

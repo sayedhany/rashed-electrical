@@ -4,9 +4,16 @@ import { PreviewableGalleryGrid } from "@/components/image-preview";
 import { RichDetailSections } from "@/components/rich-detail-sections";
 import { SteamBoilerEstimator } from "@/components/steam-boiler-estimator";
 import { whatsappUrl } from "@/lib/contact";
+import { getGuidesForService, guideCopy, guidePath } from "@/lib/guides";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
 import { assetPath } from "@/lib/paths";
+import {
+  commonProducts,
+  formatPriceRange,
+  productCopy,
+  productPath,
+} from "@/lib/products";
 import {
   serviceCopy,
   servicePath,
@@ -25,6 +32,10 @@ export function ServiceDetail({
 }) {
   const copy = serviceCopy(service, locale);
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 4);
+  const matchingProducts = commonProducts.filter(
+    (p) => p.serviceSlug === service.slug,
+  );
+  const matchingGuides = getGuidesForService(service.slug);
   const quoteHref = `/${locale}/quote/?panel=${service.panelId}`;
 
   return (
@@ -166,37 +177,107 @@ export function ServiceDetail({
       ) : null}
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-display text-2xl font-bold text-navy">
-            {t.pages.relatedTitle}
-          </h2>
-          <div className="mt-8 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => {
-              const relatedCopy = serviceCopy(item, locale);
-              return (
-                <Link
-                  key={item.slug}
-                  href={servicePath(locale, item.slug)}
-                  className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
-                >
-                  <h3 className="font-display text-base font-semibold text-navy">
-                    {relatedCopy.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted line-clamp-2">
-                    {relatedCopy.support}
-                  </p>
-                </Link>
-              );
-            })}
+        <div className="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6">
+          {matchingProducts.length > 0 ? (
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">
+                {t.pages.matchingProductsTitle}
+              </h2>
+              <div className="mt-6 grid border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
+                {matchingProducts.map((prod) => {
+                  const pCopy = productCopy(prod, locale);
+                  const price = formatPriceRange(
+                    prod.priceMin,
+                    prod.priceMax,
+                    prod.currency,
+                    locale,
+                  );
+                  return (
+                    <Link
+                      key={prod.id}
+                      href={productPath(locale, prod.id)}
+                      className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-b-0"
+                    >
+                      <h3 className="font-display text-base font-semibold text-navy">
+                        {pCopy.title}
+                      </h3>
+                      <p
+                        className="mt-2 text-sm font-bold tabular-nums text-orange"
+                        dir="ltr"
+                      >
+                        <span className="text-navy">{t.products.from}</span>{" "}
+                        {price}
+                      </p>
+                      <p className="mt-1 text-xs text-muted">{pCopy.spec}</p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {matchingGuides.length > 0 ? (
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">
+                {t.pages.relatedGuidesTitle}
+              </h2>
+              <div className="mt-6 grid border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
+                {matchingGuides.map((g) => {
+                  const gCopy = guideCopy(g, locale);
+                  return (
+                    <Link
+                      key={g.slug}
+                      href={guidePath(locale, g.slug)}
+                      className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0 lg:border-b-0"
+                    >
+                      <p className="text-[0.68rem] font-semibold tracking-[0.12em] text-orange uppercase">
+                        {gCopy.category}
+                      </p>
+                      <h3 className="font-display mt-2 text-base font-semibold text-navy">
+                        {gCopy.title}
+                      </h3>
+                      <p className="mt-2 text-xs text-muted line-clamp-2">
+                        {gCopy.excerpt}
+                      </p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          <div>
+            <h2 className="font-display text-2xl font-bold text-navy">
+              {t.pages.relatedTitle}
+            </h2>
+            <div className="mt-8 grid gap-0 border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((item) => {
+                const relatedCopy = serviceCopy(item, locale);
+                return (
+                  <Link
+                    key={item.slug}
+                    href={servicePath(locale, item.slug)}
+                    className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
+                  >
+                    <h3 className="font-display text-base font-semibold text-navy">
+                      {relatedCopy.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted line-clamp-2">
+                      {relatedCopy.support}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="mt-8">
+              <Link
+                href={`/${locale}/`}
+                className="text-sm font-semibold text-orange hover:underline"
+              >
+                {t.pages.backHome}
+              </Link>
+            </p>
           </div>
-          <p className="mt-8">
-            <Link
-              href={`/${locale}/`}
-              className="text-sm font-semibold text-orange hover:underline"
-            >
-              {t.pages.backHome}
-            </Link>
-          </p>
         </div>
       </section>
     </article>

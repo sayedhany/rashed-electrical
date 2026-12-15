@@ -10,7 +10,8 @@ import {
   productCopy,
   productIds,
 } from "@/lib/products";
-import { getOgImage, getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,36 +33,16 @@ export async function generateMetadata({
   if (!product) return {};
   const copy = productCopy(product, locale);
   const site = getSiteUrl();
-  const og = product.image
-    ? { url: `${site}${product.image}`, alt: copy.title }
-    : getOgImage();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `products/${productId}`,
     title: copy.metaTitle,
     description: copy.metaDescription,
-    alternates: {
-      canonical: `${site}/${locale}/products/${productId}/`,
-      languages: {
-        ar: `${site}/ar/products/${productId}/`,
-        en: `${site}/en/products/${productId}/`,
-        "x-default": `${site}/ar/products/${productId}/`,
-      },
-    },
-    openGraph: {
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `${site}/${locale}/products/${productId}/`,
-      images: [og],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      images: [og.url],
-    },
-  };
+    ...(product.image
+      ? { ogImage: { url: `${site}${product.image}`, alt: copy.title } }
+      : {}),
+  });
 }
 
 export default async function ProductPage({
@@ -87,14 +68,30 @@ export default async function ProductPage({
       "@type": "Product",
       "@id": `${pageUrl}#product`,
       name: copy.title,
+      sku: `SH-${product.id.toUpperCase()}`,
+      category:
+        locale === "ar"
+          ? "لوحات كهربائية ولوحات تحكم صناعية"
+          : "Industrial Electrical & Control Panels",
       description: copy.body,
-      image: product.gallery.length > 0
-        ? product.gallery.map((src) => `${site}${src}`)
-        : [imageUrl],
+      url: pageUrl,
+      image:
+        product.gallery.length > 0
+          ? product.gallery.map((src) => `${site}${src}`)
+          : [imageUrl],
       brand: {
         "@type": "Brand",
         name: "SH Electrical & Control Systems",
       },
+      ...(copy.technicalSpecs && copy.technicalSpecs.length > 0
+        ? {
+            additionalProperty: copy.technicalSpecs.map((spec) => ({
+              "@type": "PropertyValue",
+              name: spec.label,
+              value: spec.value,
+            })),
+          }
+        : {}),
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: product.currency,
@@ -106,29 +103,11 @@ export default async function ProductPage({
         seller: { "@id": `${site}/#business` },
       },
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: t.nav.home,
-          item: `${site}/${locale}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: t.nav.products,
-          item: `${site}/${locale}/products/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: copy.title,
-          item: pageUrl,
-        },
-      ],
-    },
+    buildBreadcrumbJsonLd([
+      { name: t.nav.home, url: `${site}/${locale}/` },
+      { name: t.nav.products, url: `${site}/${locale}/products/` },
+      { name: copy.title, url: pageUrl },
+    ]),
   ];
 
   if (copy.faqs && copy.faqs.length > 0) {
