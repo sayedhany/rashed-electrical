@@ -17,6 +17,7 @@ const staticPaths = [
   "industries",
   "process",
   "coverage",
+  "areas",
   "workshop",
   "quote",
   "privacy",

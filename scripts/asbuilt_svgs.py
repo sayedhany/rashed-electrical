@@ -620,7 +620,7 @@ def render_iec_legend_svg() -> str:
         ("محول تيار (CT)", "قياس S1-S2 للعداد/PFC", sym_ct),
         ("إنترلوك ميكانيكي (◬)", "منع دخول كونتاكتورين معاً", sym_int),
         ("محرك 3 فاز (M 3~)", "أطراف U1-V1-W1 + PE", sym_motor),
-        ("سخان غلاية (R1)", "عنصر تسخين أومي", sym_heater),
+        ("عنصر تسخين (R1)", "عنصر تسخين أومي", sym_heater),
         ("روزتة أطراف (X1 / X2)", "نقطة ربط الورشة بالموقع", sym_term),
         ("تأريض وقائي (PE)", "ربط جسم اللوحة والباب", sym_pe),
     ]
@@ -661,141 +661,11 @@ def render_iec_legend_svg() -> str:
 
 
 # ---------------------------------------------------------------------------
-# 14 Bespoke As-Built Product Sheets (SH-AB-01 .. SH-AB-14)
+# 13 Bespoke As-Built Product Sheets (SH-AB-01 .. SH-AB-13)
 # ---------------------------------------------------------------------------
 
-def _ab_steam_iron() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحدة الغلاية والمكواة البخارية (2–36 kW)", "DWG: SH-AB-01 · POWER & SAFETY CONTROL", NAVY)
-    # Power left (x=10..365)
-    inner += _txt(188, 30, "دائرة القوى (Power Circuit — 380V / 220V)", size=8.0, color=NAVY, bold=True, rtl=True)
-    rails, ym = _bus_rails_3ph(12, 360, y_top=38, include_n=True, include_pe=True, gap=9)
-    inner += rails
-    px = [105, 130, 155]
-    pcols = [L1_COL, L2_COL, L3_COL]
-    for i, x in enumerate(px):
-        ry = ym[["L1", "L2", "L3"][i]]
-        inner += _dot(x, ry, pcols[i])
-        inner += _wire(x, ry, x, 92, pcols[i], 1.4)
-    inner += _iec_breaker_poles(px, 92, 134, "Q1+RCD", "16–63A", pcols)
-    inner += _iec_contactor_poles(px, 134, 178, "KM1/2", "AC-1/3", pcols)
-    for i, x in enumerate(px):
-        inner += _wire(x, 178, x, 206, pcols[i], 1.4)
-    inner += _wire_tag(130, 194, "H1-3 (Si)", RED)
-    inner += _iec_terminal_row(px, 214, "X1", 1, ["X1:1", "X1:2", "X1:3"])
-    inner += _iec_heater_bank(px, 224, "سخانات الغلاية", "2–36 kW")
-
-    # Branch to Feed Pump Q2 & Hand Iron Q3
-    inner += _dot(px[0], 90, L1_COL)
-    inner += _wire(px[0], 90, 232, 90, L1_COL, 1.3)
-    inner += _wire(232, 90, 232, 108, L1_COL, 1.3)
-    inner += _dot(232, ym["N"], N_COL)
-    inner += _wire(232, ym["N"], 258, ym["N"], N_COL, 1.3)
-    inner += _wire(258, ym["N"], 258, 108, N_COL, 1.3)
-    inner += _iec_breaker_poles([232, 258], 108, 146, "Q2", "10A", [L1_COL, N_COL])
-    inner += _iec_contactor_poles([232, 258], 146, 184, "KM-P", "Pump", [L1_COL, N_COL])
-    inner += _iec_terminal_row([232, 258], 210, "X1", 4, ["X1:4", "X1:5"])
-    inner += _iec_device_box(208, 234, 72, 46, "M-PUMP", "طلمبة تغذية", "220V 1~", "#F0FDF4", GREEN)
-    inner += _wire(232, 184, 232, 234, L1_COL, 1.2)
-    inner += _wire(258, 184, 258, 234, N_COL, 1.2)
-
-    # Hand Iron + Steam Solenoid branch
-    inner += _wire(232, 90, 314, 90, L1_COL, 1.3)
-    inner += _wire(314, 90, 314, 108, L1_COL, 1.3)
-    inner += _wire(258, ym["N"], 342, ym["N"], N_COL, 1.3)
-    inner += _wire(342, ym["N"], 342, 108, N_COL, 1.3)
-    inner += _iec_breaker_poles([314, 342], 108, 146, "Q3", "10A", [L1_COL, N_COL])
-    inner += _wire(314, 146, 314, 234, L1_COL, 1.3)
-    inner += _wire(342, 146, 342, 234, N_COL, 1.3)
-    inner += _iec_terminal_row([314, 342], 210, "X1", 6, ["X1:6", "X1:7"])
-    inner += _iec_device_box(292, 234, 70, 46, "IRON+YV1", "مكواة + سولينويد", "نحاس 220V", "#EEF2FF", BLUE)
-
-    # PE note at bottom of power side
-    inner += _wire(28, ym["PE"], 28, 290, PE_COL, 1.4, dash="3,2")
-    inner += _iec_device_box(16, 292, 346, 46, "SILICONE & EARTH STANDARD", "كابلات سيليكون حرارية للسخانات + تأريض PE إلزامي على جسم الغلاية والمكواة", "صمام أمان ميكانيكي + مانوميتر ضغط (3–5.5 bar)", "#F0FDF4", GREEN)
-
-    # Divider
-    inner += _wire(376, 26, 376, 405, LINE, 1.2, dash="4,3")
-
-    # Control right (x=384..750)
-    inner += _txt(568, 30, "دائرة التحكم وسلسلة أمان الجفاف (220VAC Control & Dry-Fire Chain)", size=7.8, color=ORANGE, bold=True, rtl=True)
-    # Control top bus L_ctrl (y=48) and bottom N bus (y=385)
-    inner += _wire(392, 48, 742, 48, CTRL_COL, 1.5)
-    inner += _txt(390, 50, "L-C", size=7.0, color=CTRL_COL, anchor="end", bold=True, mono=True)
-    inner += _wire(392, 385, 742, 385, N_COL, 1.5)
-    inner += _txt(390, 387, "N", size=7.0, color=N_COL, anchor="end", bold=True, mono=True)
-
-    # Series safety chain along y=86
-    inner += _wire(415, 48, 415, 86, CTRL_COL, 1.3)
-    inner += _iec_fuse_v(415, 48, 86, "FU", "6A")
-    inner += _wire_tag(432, 86, "C1", CTRL_COL)
-    inner += _iec_pb_h(442, 490, 86, "S0", ("11", "12"), kind="estop")
-    inner += _wire_tag(504, 86, "C2", CTRL_COL)
-    inner += _iec_contact_h(516, 578, 86, "WLR", ("11", "14"), nc=False, sub="فصل نقص مياه")
-    inner += _wire_tag(592, 86, "C3", CTRL_COL)
-    inner += _iec_contact_h(604, 668, 86, "PS-1", ("1", "2"), nc=True, sub="مفتاح الضغط")
-    inner += _wire_tag(682, 86, "C4", CTRL_COL)
-    inner += _iec_contact_h(692, 738, 86, "PID", ("3", "4"), nc=False, sub="خرج الحرارة")
-
-    # Heater Coil KM1 + Lamp H1
-    inner += _wire(738, 86, 738, 160, CTRL_COL, 1.3)
-    inner += _wire(738, 160, 680, 160, CTRL_COL, 1.3)
-    inner += _wire(680, 160, 680, 260, CTRL_COL, 1.3)
-    inner += _iec_coil(680, 272, "KM1", "سخان", ORANGE)
-    inner += _wire(680, 280, 680, 385, N_COL, 1.3)
-    inner += _wire(680, 210, 608, 210, CTRL_COL, 1.2)
-    inner += _iec_lamp(608, 232, "H1", ORANGE, "تسخين")
-    inner += _wire(608, 210, 608, 223, CTRL_COL, 1.2)
-    inner += _wire(608, 241, 608, 385, N_COL, 1.2)
-
-    # WLR + PID modules & field probes X2
-    inner += _iec_device_box(392, 130, 168, 56, "WLR (3 Probes)", "ريليه منسوب المياه (X2:1-3)", "Low / High / Com بالخزان", "#FEF2F2", RED)
-    inner += _iec_device_box(392, 200, 168, 56, "PID + PT100", "متحكم حرارة رقمي (X2:4-5)", "حساس PT100 (3-wire)", "#EEF2FF", BLUE)
-    inner += _iec_terminal_row([415, 445, 475, 510, 540], 282, "X2", 1, ["X2:1", "X2:2", "X2:3", "X2:4", "X2:5"])
-
-    # Auto-Fill Pump Rung & Low-Water Alarm
-    inner += _wire(460, 186, 460, 318, GREEN, 1.3)
-    inner += _iec_coil(460, 330, "KM-P", "تعبئة", GREEN)
-    inner += _wire(460, 338, 460, 385, N_COL, 1.3)
-    inner += _wire(548, 186, 548, 326, RED, 1.2)
-    inner += _iec_lamp(548, 338, "H2", RED, "نقص مياه")
-    inner += _wire(548, 347, 548, 385, N_COL, 1.2)
-
-    # Hand iron switch + solenoid note
-    inner += _iec_device_box(16, 350, 346, 46, "STEAM IRON TRIGGER", "سويتش يد المكواة (X1:8-9) → يغذي ملف صمام السولينويد (YV1) عبر فيوز 2A معزول", "ضغط تشغيل 3.5–4.5 bar", "#FFF7ED", ORANGE)
-
-    ga = _ga_panel_layout(
-        [[("Q1+RCD", 28, BLUE), ("Q2", 16, NAVY), ("Q3", 16, NAVY), ("FU", 14, RED)],
-         [("KM1", 28, ORANGE), ("KM2", 24, ORANGE), ("KM-P", 22, GREEN)],
-         [("WLR", 28, RED), ("PID", 28, BLUE), ("Relay", 20, NAVY)]],
-        [("PID Disp", BLUE), ("E-Stop", RED), ("H1 Heat", ORANGE), ("H2 LowW", RED), ("Main SW", NAVY), ("Pump SW", GREEN)],
-        "IP54 · 400×500×200 mm",
-    )
-    return {
-        "dwg_no": "SH-AB-01",
-        "title_ar": "مكواة البخار الصناعية ووحدة الغلاية (2–36 kW)",
-        "title_en": "Steam Iron & Boiler Control Unit",
-        "supply_spec": "380V 3Ph+N+PE or 220V 1Ph",
-        "ctrl_spec": "220VAC · Sil. Wires + WLR",
-        "enclosure_spec": "IP54 · 400×500×200 mm",
-        "schematic_svg": _svg_wrap(inner, 760, 408),
-        "ga_svg": ga,
-        "terminals": [
-            ("X1:1–3", "H1–H3", "خرج KM1/KM2", "سخانات الغلاية (أسلاك سيليكون)"),
-            ("X1:4–5", "P1 / N", "خرج KM-P (Q2)", "طلمبة تغذية المياه 220V"),
-            ("X1:6–9", "IR1–4", "خرج Q3 + سويتش اليد", "سخان المكواة + سولينويد YV1"),
-            ("X2:1–3", "WL1–3", "ريليه المنسوب WLR", "3 مجسّات ستانلس (Com/Low/High)"),
-            ("X2:4–5", "PT1–2", "دخل متحكم PID", "حساس الحرارة PT100 بجسم الغلاية"),
-        ],
-        "trace_steps": [
-            ("مسار السخان (Power)", "L1/L2/L3 ← Q1+RCD ← KM1/KM2 ← X1:1–3 ← سخانات الغلاية R1–R3"),
-            ("سلسلة الأمان (Dry-Fire)", "L-C ← FU(6A) [C1] ← E-Stop [C2] ← WLR [C3] ← PS ضغط [C4] ← PID ← بوبينة KM1"),
-            ("التعبئة والمكواة", "نقص المنسوب X2:1–3 يشغل KM-P · ضغط زر يد المكواة يفتح صمام البخار YV1"),
-        ],
-    }
-
-
 def _ab_dol() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التشغيل المباشر للمحركات (DOL)", "DWG: SH-AB-02 · DIRECT-ON-LINE MOTOR STARTER", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التشغيل المباشر للمحركات (DOL)", "DWG: SH-AB-01 · DIRECT-ON-LINE MOTOR STARTER", NAVY)
     # Power left (x=10..330)
     inner += _txt(170, 30, "دائرة القوى (Power Circuit — 380V 3-Phase)", size=8.0, color=NAVY, bold=True, rtl=True)
     rails, ym = _bus_rails_3ph(12, 325, y_top=40, include_n=True, include_pe=True, gap=9)
@@ -886,7 +756,7 @@ def _ab_dol() -> dict:
         "IP54 · 300×400×200 mm",
     )
     return {
-        "dwg_no": "SH-AB-02",
+        "dwg_no": "SH-AB-01",
         "title_ar": "لوحة التشغيل المباشر للمحركات (DOL)",
         "title_en": "Direct-On-Line (DOL) Motor Starter",
         "supply_spec": "380V 3Ph+N+PE 50Hz",
@@ -909,7 +779,7 @@ def _ab_dol() -> dict:
 
 
 def _ab_star_delta() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة ستار / دلتا (Star / Delta — 6 Leads)", "DWG: SH-AB-03 · STAR-DELTA REDUCED-VOLTAGE", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة ستار / دلتا (Star / Delta — 6 Leads)", "DWG: SH-AB-02 · STAR-DELTA REDUCED-VOLTAGE", NAVY)
     # Power left (x=10..390)
     inner += _sec_sub_rtl(12, 22, 375, "دائرة القوى (0.58×FLA Main/Delta + 0.33×FLA Star)", NAVY)
     rails, ym = _bus_rails_3ph(12, 385, y_top=38, include_n=True, include_pe=True, gap=8.5)
@@ -1013,7 +883,7 @@ def _ab_star_delta() -> dict:
         "IP54 · 400×600×250 mm",
     )
     return {
-        "dwg_no": "SH-AB-03",
+        "dwg_no": "SH-AB-02",
         "title_ar": "لوحة تشغيل ستار / دلتا (Star / Delta)",
         "title_en": "Star / Delta Motor Starter",
         "supply_spec": "380V 3Ph+N+PE 50Hz",
@@ -1036,7 +906,7 @@ def _ab_star_delta() -> dict:
 
 
 def _ab_soft_starter() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة السوفت ستارتر الإلكتروني (Soft Starter + Bypass)", "DWG: SH-AB-04 · ELECTRONIC SOFT STARTER PANEL", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة السوفت ستارتر الإلكتروني (Soft Starter + Bypass)", "DWG: SH-AB-03 · ELECTRONIC SOFT STARTER PANEL", NAVY)
     inner += _txt(180, 30, "دائرة القوى (Soft Starter + External/Internal Bypass)", size=7.8, color=NAVY, bold=True, rtl=True)
     rails, ym = _bus_rails_3ph(12, 355, y_top=38, include_n=True, include_pe=True, gap=9)
     inner += rails
@@ -1111,7 +981,7 @@ def _ab_soft_starter() -> dict:
         "IP54 · 500×700×250 mm",
     )
     return {
-        "dwg_no": "SH-AB-04",
+        "dwg_no": "SH-AB-03",
         "title_ar": "لوحة السوفت ستارتر الإلكتروني (Soft Starter)",
         "title_en": "Electronic Soft Starter Panel",
         "supply_spec": "380V 3Ph+N+PE 50Hz",
@@ -1134,7 +1004,7 @@ def _ab_soft_starter() -> dict:
 
 
 def _ab_vfd() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة محول التردد (VFD + EMC + PID 4–20mA)", "DWG: SH-AB-05 · VARIABLE FREQUENCY DRIVE PANEL", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة محول التردد (VFD + EMC + PID 4–20mA)", "DWG: SH-AB-04 · VARIABLE FREQUENCY DRIVE PANEL", NAVY)
     inner += _txt(178, 30, "دائرة القوى (EMC Separated — R/S/T → U/V/W)", size=7.8, color=NAVY, bold=True, rtl=True)
     rails, ym = _bus_rails_3ph(12, 350, y_top=38, include_n=True, include_pe=True, gap=9)
     inner += rails
@@ -1184,7 +1054,7 @@ def _ab_vfd() -> dict:
         "IP54 · 600×800×300 mm",
     )
     return {
-        "dwg_no": "SH-AB-05",
+        "dwg_no": "SH-AB-04",
         "title_ar": "لوحة محول التردد (VFD / Inverter Panel)",
         "title_en": "Variable Frequency Drive (VFD) Panel",
         "supply_spec": "380V 3Ph+PE (4–20mA PID)",
@@ -1207,7 +1077,7 @@ def _ab_vfd() -> dict:
 
 
 def _ab_vfd_tier1() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة VFD الفئة الأولى + مسار طوارئ Bypass", "DWG: SH-AB-06 · TIER-1 VFD + INTERLOCKED BYPASS", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة VFD الفئة الأولى + مسار طوارئ Bypass", "DWG: SH-AB-05 · TIER-1 VFD + INTERLOCKED BYPASS", NAVY)
     inner += _txt(205, 30, "دائرة القوى (Drive Path // Interlocked Bypass Path)", size=7.8, color=NAVY, bold=True, rtl=True)
     rails, ym = _bus_rails_3ph(12, 396, y_top=38, include_n=True, include_pe=True, gap=8.5)
     inner += rails
@@ -1296,7 +1166,7 @@ def _ab_vfd_tier1() -> dict:
         "IP54 · 600×1000×300 mm",
     )
     return {
-        "dwg_no": "SH-AB-06",
+        "dwg_no": "SH-AB-05",
         "title_ar": "لوحة VFD الفئة الأولى الممتازة (Tier 1 + Bypass)",
         "title_en": "Tier-1 VFD Panel with Interlocked Bypass",
         "supply_spec": "380V 3Ph+PE · Dual Path",
@@ -1319,7 +1189,7 @@ def _ab_vfd_tier1() -> dict:
 
 
 def _ab_ats() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التحويل التلقائي (ATS — 4-Pole Grid / Generator)", "DWG: SH-AB-07 · AUTOMATIC TRANSFER SWITCH", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التحويل التلقائي (ATS — 4-Pole Grid / Generator)", "DWG: SH-AB-06 · AUTOMATIC TRANSFER SWITCH", NAVY)
     inner += _sec_sub_rtl(12, 22, 365, "دائرة القوى (4-Pole Mains ↔ Generator + Mechanical Interlock)", NAVY)
     # Two independent 4P sources at top
     inner += _iec_device_box(22, 40, 152, 28, "MAINS (الشبكة)", "L1-L2-L3-N (380/220V)", "", "#EEF2FF", BLUE)
@@ -1404,7 +1274,7 @@ def _ab_ats() -> dict:
         "IP54 · 600×800×300 mm",
     )
     return {
-        "dwg_no": "SH-AB-07",
+        "dwg_no": "SH-AB-06",
         "title_ar": "لوحة التحويل التلقائي (ATS Transfer Panel)",
         "title_en": "Automatic Transfer Switch (ATS)",
         "supply_spec": "Mains + Gen (4P 380/220V)",
@@ -1427,7 +1297,7 @@ def _ab_ats() -> dict:
 
 
 def _ab_plc() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة الأتمتة والتحكم المنطقي (PLC / HMI + 24VDC)", "DWG: SH-AB-08 · INDUSTRIAL PLC & HMI PANEL", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة الأتمتة والتحكم المنطقي (PLC / HMI + 24VDC)", "DWG: SH-AB-07 · INDUSTRIAL PLC & HMI PANEL", NAVY)
     # Top row: Power Distribution 220VAC -> SMPS 24VDC -> 24V Fuses -> Safety Relay E-Stop
     inner += _txt(380, 30, "1. تغذية 24VDC ودائرة إيقاف الطوارئ السلكية (24VDC Power + Hardwired Safety E-Stop)", size=7.8, color=NAVY, bold=True, rtl=True)
     inner += _iec_device_box(16, 42, 86, 44, "Q1 (6A)", "220VAC دخل", "L / N / PE", "#FEF2F2", RED)
@@ -1480,7 +1350,7 @@ def _ab_plc() -> dict:
         "IP54 · 600×800×250 mm",
     )
     return {
-        "dwg_no": "SH-AB-08",
+        "dwg_no": "SH-AB-07",
         "title_ar": "لوحة الأتمتة والتحكم المنطقي (PLC / HMI)",
         "title_en": "Industrial PLC & HMI Panel",
         "supply_spec": "220VAC → 24VDC SMPS",
@@ -1503,7 +1373,7 @@ def _ab_plc() -> dict:
 
 
 def _ab_mdb() -> dict:
-    inner = _cad_header_band(6, 4, 748, "المخطط الأحادي As-Built للوحة التوزيع الرئيسية (MDB Single-Line)", "DWG: SH-AB-09 · MAIN DISTRIBUTION BOARD (MDB)", NAVY)
+    inner = _cad_header_band(6, 4, 748, "المخطط الأحادي As-Built للوحة التوزيع الرئيسية (MDB Single-Line)", "DWG: SH-AB-08 · MAIN DISTRIBUTION BOARD (MDB)", NAVY)
     inner += _txt(380, 30, "مخطط التوزيع الأحادي والقياس والحماية (400V 3Ph+N+PE · 250A–1600A)", size=7.8, color=NAVY, bold=True, rtl=True)
 
     # Top incoming transformer feeder
@@ -1532,7 +1402,7 @@ def _ab_mdb() -> dict:
         ("Q1", "MCCB 160–400A", "لوحة التوزيع SDB", "X1:1", BLUE),
         ("Q2", "MCCB 100–250A", "لوحة المحركات / VFD", "X1:2", ORANGE),
         ("Q3", "MCCB 63–160A", "لوحة مكثفات PFC", "X1:3", GREEN),
-        ("Q4", "MCCB 63–160A", "التكييف والغلايات", "X1:4", NAVY),
+        ("Q4", "MCCB 63–160A", "التكييف والخدمات", "X1:4", NAVY),
         ("Q5", "SPARE 20%", "توسع مستقبلي", "X1:5", MUTED),
     ]
     for idx, (qtag, qrate, qdest, qterm, qcol) in enumerate(feeders):
@@ -1554,7 +1424,7 @@ def _ab_mdb() -> dict:
         "IP54 · 800×1800×400 mm",
     )
     return {
-        "dwg_no": "SH-AB-09",
+        "dwg_no": "SH-AB-08",
         "title_ar": "لوحة التوزيع الرئيسية (MDB)",
         "title_en": "Main Distribution Board (MDB)",
         "supply_spec": "400V 3Ph+N+PE (250–1600A)",
@@ -1565,7 +1435,7 @@ def _ab_mdb() -> dict:
         "terminals": [
             ("IN-BUS", "400V 3Ph+N", "دخل القاطع الرئيسي Q0", "كابل المحول / لوحة ATS الرئيسية"),
             ("X1:1–2", "Q1 / Q2", "مغذيات MCCB الرئيسية", "لوحة SDB الإنتاج + لوحة المحركات"),
-            ("X1:3–4", "Q3 / Q4", "مغذيات فرعية عالية", "لوحة PFC المكثفات + التكييف/الغلايات"),
+            ("X1:3–4", "Q3 / Q4", "مغذيات فرعية عالية", "لوحة PFC المكثفات + التكييف والخدمات"),
             ("CT-BLK", "S1 / S2", "محولات التيار 3×CT", "روزتة اختبار القصر → محلل الطاقة"),
         ],
         "trace_steps": [
@@ -1577,7 +1447,7 @@ def _ab_mdb() -> dict:
 
 
 def _ab_sdb() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التوزيع الفرعية وموازنة الفازات (SDB / DB)", "DWG: SH-AB-10 · SUB-DISTRIBUTION BOARD (SDB/DB)", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة التوزيع الفرعية وموازنة الفازات (SDB / DB)", "DWG: SH-AB-09 · SUB-DISTRIBUTION BOARD (SDB/DB)", NAVY)
     inner += _txt(380, 30, "موازنة الأحمال بين الفازات L1 / L2 / L3 + حماية التسريب الأرضي (RCCB 30mA / 300mA)", size=7.6, color=NAVY, bold=True, rtl=True)
 
     # Top bus from MDB -> Q0 Main 4P -> Distribution Bars
@@ -1614,7 +1484,7 @@ def _ab_sdb() -> dict:
         "IP42/54 · 400×600×180 mm",
     )
     return {
-        "dwg_no": "SH-AB-10",
+        "dwg_no": "SH-AB-09",
         "title_ar": "لوحة التوزيع الفرعية (SDB / DB)",
         "title_en": "Sub-Distribution Board (SDB/DB)",
         "supply_spec": "380/220V 3Ph+N+PE (63–250A)",
@@ -1637,7 +1507,7 @@ def _ab_sdb() -> dict:
 
 
 def _ab_bms() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة إدارة المباني (BMS / DDC Interface Cabinet)", "DWG: SH-AB-11 · BUILDING MANAGEMENT SYSTEM (BMS)", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة إدارة المباني (BMS / DDC Interface Cabinet)", "DWG: SH-AB-10 · BUILDING MANAGEMENT SYSTEM (BMS)", NAVY)
     inner += _txt(380, 30, "فصل الجهد المنخفض (24VAC / 24VDC) عن 230VAC + ترقيم جدول النقاط (Point Schedule)", size=7.6, color=NAVY, bold=True, rtl=True)
 
     # Top power & controller row
@@ -1673,7 +1543,7 @@ def _ab_bms() -> dict:
         "IP54 · 500×700×200 mm",
     )
     return {
-        "dwg_no": "SH-AB-11",
+        "dwg_no": "SH-AB-10",
         "title_ar": "لوحة إدارة المباني (BMS / DDC)",
         "title_en": "Building Management System (BMS)",
         "supply_spec": "230VAC → 24VAC + 24VDC",
@@ -1696,7 +1566,7 @@ def _ab_bms() -> dict:
 
 
 def _ab_fire_alarm() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة واجهة إنذار الحريق (Cause & Effect Matrix)", "DWG: SH-AB-12 · FIRE ALARM INTERFACE CABINET", RED)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة واجهة إنذار الحريق (Cause & Effect Matrix)", "DWG: SH-AB-11 · FIRE ALARM INTERFACE CABINET", RED)
     inner += _txt(380, 30, "استقبال إشارة لوحة إنذار الحريق (FACP) وتشغيل مصفوفة ريليهات العزل (24VDC + Battery Backup)", size=7.5, color=RED, bold=True, rtl=True)
 
     # Top row: FACP Input + PSU/Batteries + Monitoring
@@ -1736,7 +1606,7 @@ def _ab_fire_alarm() -> dict:
         "IP54 RAL3000 · 400×500×200",
     )
     return {
-        "dwg_no": "SH-AB-12",
+        "dwg_no": "SH-AB-11",
         "title_ar": "لوحة واجهة إنذار الحريق (Fire Alarm Interface)",
         "title_en": "Fire Alarm Interface Cabinet",
         "supply_spec": "230VAC + 24VDC Battery Backup",
@@ -1759,7 +1629,7 @@ def _ab_fire_alarm() -> dict:
 
 
 def _ab_firefighting() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built منظومة غرفة طلمبات مكافحة الحريق (Jockey / Main / Diesel)", "DWG: SH-AB-13 · FIREFIGHTING PUMP ROOM PANELS", RED)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built منظومة غرفة طلمبات مكافحة الحريق (Jockey / Main / Diesel)", "DWG: SH-AB-12 · FIREFIGHTING PUMP ROOM PANELS", RED)
     inner += _txt(380, 30, "تدرج التشغيل الأوتوماتيكي حسب الضغط + قفل عدم الفصل الأوتوماتيكي للطلمبة الرئيسية", size=7.5, color=RED, bold=True, rtl=True)
 
     # 3 Vertical Pump Panel Columns (clean outer container frames + inner details, no mid-box collision)
@@ -1800,7 +1670,7 @@ def _ab_firefighting() -> dict:
         "IP54 RAL3000 · 600×900×300",
     )
     return {
-        "dwg_no": "SH-AB-13",
+        "dwg_no": "SH-AB-12",
         "title_ar": "لوحة طلمبات مكافحة الحريق (Firefighting Pumps)",
         "title_en": "Firefighting Pump Control Panel",
         "supply_spec": "380V 3Ph (Before Main Switch)",
@@ -1823,7 +1693,7 @@ def _ab_firefighting() -> dict:
 
 
 def _ab_pfc() -> dict:
-    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة تحسين معامل القدرة وبنوك المكثفات (PFC)", "DWG: SH-AB-14 · AUTOMATIC PFC CAPACITOR BANK", NAVY)
+    inner = _cad_header_band(6, 4, 748, "مخطط As-Built لوحة تحسين معامل القدرة وبنوك المكثفات (PFC)", "DWG: SH-AB-13 · AUTOMATIC PFC CAPACITOR BANK", NAVY)
     # Top Factory Main Bus showing CT BEFORE PFC Tap!
     inner += _txt(380, 30, "قاعدة ذهبية: محول التيار (CT) يركب على الخط الرئيسي قبل نقطة تفريع لوحة المكثفات", size=7.5, color=RED, bold=True, rtl=True)
     rails, ym = _bus_rails_3ph(14, 742, y_top=40, include_n=True, include_pe=True, gap=8)
@@ -1884,7 +1754,7 @@ def _ab_pfc() -> dict:
         "IP54 · 600×1200×400 mm",
     )
     return {
-        "dwg_no": "SH-AB-14",
+        "dwg_no": "SH-AB-13",
         "title_ar": "لوحة تحسين معامل القدرة (PFC Capacitor Bank)",
         "title_en": "Power Factor Correction (PFC) Panel",
         "supply_spec": "400V 3Ph+N+PE (25–300 kVAR)",
@@ -1907,7 +1777,6 @@ def _ab_pfc() -> dict:
 
 
 ASBUILT_BY_ID: dict[str, dict] = {
-    "steam-iron": _ab_steam_iron(),
     "dol": _ab_dol(),
     "star-delta": _ab_star_delta(),
     "soft-starter": _ab_soft_starter(),

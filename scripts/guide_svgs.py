@@ -93,55 +93,6 @@ def _section_label(x: float, y: float, w: float, text: str, bg: str = NAVY) -> s
     )
 
 
-def svg_steam_iron() -> str:
-    inner = ""
-    # Left half: Power circuit (380V/220V -> MCB -> KM1/KM2 -> Heaters + Pump + Iron)
-    inner += _section_label(14, 12, 355, "دائرة القوى (Power Circuit — 220V / 380V)", NAVY)
-    inner += _box(24, 42, 95, 34, "L1 / L2 / L3 / N", "تغذية 380V أو 220V", "#EEF2FF", BLUE, BLUE)
-    inner += _wire(119, 59, 145, 59, RED, 2, arrow=True)
-    inner += _box(147, 42, 85, 34, "Q1 Main MCB", "قاطع رئيسي + RCD")
-    inner += _wire(232, 59, 258, 59, RED, 2, arrow=True)
-    inner += _box(260, 42, 100, 34, "KM1 / KM2", "كونتاكتور السخان (AC-3)", "#FFF7ED", ORANGE, NAVY)
-
-    # Branch down to Heaters
-    inner += _wire(310, 76, 310, 102, ORANGE, 2, arrow=True)
-    inner += _box(242, 104, 122, 42, "سخانات الغلاية (Heaters)", "2–36 kW (سلك سيليكون)", "#FEF2F2", RED, RED)
-
-    # Branch down to Pump + Iron from Q1
-    inner += _wire(189, 76, 189, 102, NAVY, 1.5)
-    inner += _wire(189, 102, 74, 102, NAVY, 1.5)
-    inner += _wire(74, 102, 74, 114, NAVY, 1.5, arrow=True)
-    inner += _wire(189, 102, 189, 114, NAVY, 1.5, arrow=True)
-    inner += _box(22, 116, 102, 36, "طلمبة التغذية", "Q2 MCB + KM-P")
-    inner += _box(134, 116, 100, 36, "سخان المكواة", "800–1200W + ثيرموستات")
-
-    # Solenoid & Steam pipe note
-    inner += _box(22, 166, 342, 46, "المسار الميكانيكي والكهربائي للبخار (Steam Path)", "الغلاية (3–5.5 bar) → صمام سولينويد نحاس (220V) ← سويتش يد المكواة → قاعدة المكواة", "#F0FDF4", GREEN, GREEN)
-
-    # Right half: Control & Safety Interlock Chain
-    inner += _section_label(390, 12, 356, "دائرة التحكم والأمان (Control & Dry-Fire Interlock)", ORANGE)
-    inner += _box(400, 44, 72, 34, "Q-Ctrl 6A", "فيوز تحكم")
-    inner += _wire(472, 61, 490, 61, NAVY, 1.5, arrow=True)
-    inner += _box(492, 44, 72, 34, "E-Stop", "إيقاف طوارئ", "#FEF2F2", RED, RED)
-    inner += _wire(564, 61, 582, 61, NAVY, 1.5, arrow=True)
-    inner += _box(584, 44, 154, 34, "حساس نقص المياه (WLR)", "NC/NO — فصل فوري عند الجفاف", "#FEF2F2", RED, RED)
-
-    # Down to Pressure switch + PID + Coil
-    inner += _wire(661, 78, 661, 102, NAVY, 1.5)
-    inner += _wire(661, 102, 456, 102, NAVY, 1.5)
-    inner += _wire(456, 102, 456, 112, NAVY, 1.5, arrow=True)
-    inner += _box(400, 114, 112, 38, "مفتاح الضغط (PS)", "فصل عند 4.5 bar", "#FFF7ED", ORANGE)
-    inner += _wire(512, 133, 530, 133, NAVY, 1.5, arrow=True)
-    inner += _box(532, 114, 102, 38, "PID / ثيرموستات", "حساس PT100 / K")
-    inner += _wire(634, 133, 652, 133, NAVY, 1.5, arrow=True)
-    inner += _box(654, 114, 84, 38, "بوبينة KM1", "A1 / A2 + N", "#EEF2FF", BLUE, BLUE)
-
-    # Second control branch: Auto-Fill Pump & Low Water Alarm
-    inner += _box(400, 168, 162, 44, "تحكم الطلمبة الأوتوماتيك", "حساس منسوب (Low/High) → KM-Pump", SLATE, NAVY)
-    inner += _box(576, 168, 162, 44, "إنذار وحماية إضافية", "صمام أمان ميكانيكي + لمبة نقص مياه", "#FFF7ED", ORANGE)
-    return _wrap(inner, "مخطط توصيل وحدة الغلاية والمكواة البخارية (قوى + تحكم + أمان)", "Steam Iron & Boiler Power / Control / Interlock Schematic", 226)
-
-
 def svg_dol() -> str:
     inner = ""
     # Left: Power circuit
@@ -517,7 +468,6 @@ def svg_pfc() -> str:
 
 
 SCHEMATIC_BY_ID = {
-    "steam-iron": svg_steam_iron,
     "dol": svg_dol,
     "star-delta": svg_star_delta,
     "soft-starter": svg_soft_starter,

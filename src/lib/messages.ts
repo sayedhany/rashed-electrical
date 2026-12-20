@@ -441,6 +441,14 @@ const en = {
     keyTakeawaysLabel: "Key engineering takeaways",
     tocLabel: "In this guide",
     areasOtherTitle: "Other industrial zones we serve",
+    areasIndexTitle: "Industrial zones we serve",
+    areasIndexSupport:
+      "Workshop-built electrical and control panels delivered from Gesr El Suez across Greater Cairo and Egypt's main industrial cities.",
+    areasMetaTitle:
+      "Industrial Zones Served in Egypt | Cairo, Obour, 10th, October — SH",
+    areasMetaDescription:
+      "Explore SH Electrical coverage across Gesr El Suez, El Obour, 10th of Ramadan, 6th of October, Ismailia Desert Road, and Greater Cairo.",
+    exploreArea: "View area details →",
     backHome: "← Back to home",
     productsTitle: "Common products",
     productsSupport:
@@ -991,6 +999,14 @@ const ar = {
     keyTakeawaysLabel: "أهم النقاط الهندسية",
     tocLabel: "محتويات الدليل",
     areasOtherTitle: "مناطق صناعية أخرى نخدمها",
+    areasIndexTitle: "المناطق الصناعية التي نخدمها",
+    areasIndexSupport:
+      "تجميع وتوريد اللوحات الكهربائية ولوحات التحكم من ورشتنا بجسر السويس إلى القاهرة الكبرى وأهم المدن والمناطق الصناعية في مصر.",
+    areasMetaTitle:
+      "المناطق الصناعية التي نخدمها في مصر | العبور، العاشر، أكتوبر، القاهرة — SH",
+    areasMetaDescription:
+      "تعرّف على تغطية ورشة SH للوحات الكهربائية والتحكم في جسر السويس، العبور، العاشر من رمضان، 6 أكتوبر، طريق الإسماعيلية، والقاهرة الكبرى.",
+    exploreArea: "تفاصيل التغطية ←",
     backHome: "→ العودة للرئيسية",
     productsTitle: "منتجات شائعة",
     productsSupport:

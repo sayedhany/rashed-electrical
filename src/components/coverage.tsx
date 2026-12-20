@@ -2,6 +2,8 @@ import { Reveal } from "@/components/reveal";
 import { areaCopy, areaPath, areas } from "@/lib/areas";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
+import { assetPath } from "@/lib/paths";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Coverage({ locale, t }: { locale: Locale; t: Messages }) {
@@ -16,21 +18,32 @@ export function Coverage({ locale, t }: { locale: Locale; t: Messages }) {
           <p className="mt-3 text-muted">{t.coverage.support}</p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 border border-[color:var(--color-line)] sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((area, index) => {
             const copy = areaCopy(area, locale);
             return (
-              <Reveal
-                key={area.slug}
-                as="li"
-                delay={index * 50}
-                className="border-b border-e border-[color:var(--color-line)] lg:border-b-0"
-              >
+              <Reveal key={area.slug} as="li" delay={index * 50}>
                 <Link
                   href={areaPath(locale, area.slug)}
-                  className="block h-full p-4 text-sm font-medium text-navy transition hover:bg-slate hover:text-orange"
+                  className="group flex h-full flex-col border border-[color:var(--color-line)] bg-white transition hover:border-navy/40"
                 >
-                  {copy.shortLabel}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-navy">
+                    <Image
+                      src={assetPath(area.image)}
+                      alt={copy.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display text-base font-bold text-navy group-hover:text-orange">
+                      {copy.shortLabel}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-muted line-clamp-2">
+                      {copy.support}
+                    </p>
+                  </div>
                 </Link>
               </Reveal>
             );

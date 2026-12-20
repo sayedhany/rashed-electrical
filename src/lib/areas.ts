@@ -17,6 +17,7 @@ export type AreaLocaleCopy = {
   name: string;
   shortLabel: string;
   quoteLocation: string;
+  imageAlt: string;
   metaTitle: string;
   metaDescription: string;
   headline: string;
@@ -29,6 +30,7 @@ export type AreaLocaleCopy = {
 
 export type AreaDef = {
   slug: AreaSlug;
+  image: string;
   recommendedServices: readonly ServiceSlug[];
   recommendedGuides: readonly GuideSlug[];
   en: AreaLocaleCopy;
@@ -38,6 +40,7 @@ export type AreaDef = {
 export const areas: AreaDef[] = [
   {
     slug: "gesr-el-suez",
+    image: "/areas/gesr-el-suez.jpg",
     recommendedServices: ["distribution", "motor-panels", "ats", "vfd"],
     recommendedGuides: [
       "star-delta-vs-soft-starter-vs-vfd",
@@ -48,6 +51,8 @@ export const areas: AreaDef[] = [
       name: "Gesr El Suez & El Salam",
       shortLabel: "Gesr El Suez · El Salam",
       quoteLocation: "Gesr El Suez / El Salam, Cairo",
+      imageAlt:
+        "Inside SH Electrical panel assembly workshop in Gesr El Suez, Cairo showing ducted wiring and testing",
       metaTitle: "Electrical Panel Workshop in Gesr El Suez & El Salam Cairo — SH",
       metaDescription:
         "SH Electrical panel-building workshop in Gesr El Suez serving El Salam & East Cairo factories: MDB/DB, ATS, motor, VFD & PLC control panels.",
@@ -84,6 +89,8 @@ export const areas: AreaDef[] = [
       name: "جسر السويس والسلام",
       shortLabel: "جسر السويس · السلام",
       quoteLocation: "جسر السويس / مدينة السلام، القاهرة",
+      imageAlt:
+        "داخل ورشة SH لتجميع اللوحات الكهربائية في جسر السويس والسلام بالقاهرة",
       metaTitle: "ورشة لوحات كهربائية في جسر السويس والسلام القاهرة — SH",
       metaDescription:
         "ورشة SH لتجميع اللوحات الكهربائية في جسر السويس لخدمة مصانع السلام وشرق القاهرة: توزيع MDB، ATS، محركات، VFD وPLC.",
@@ -119,6 +126,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "el-obour",
+    image: "/areas/el-obour.jpg",
     recommendedServices: ["distribution", "pfc", "plc", "vfd"],
     recommendedGuides: [
       "power-factor-correction-egypt",
@@ -129,6 +137,8 @@ export const areas: AreaDef[] = [
       name: "El Obour Industrial City",
       shortLabel: "El Obour City",
       quoteLocation: "El Obour Industrial City",
+      imageAlt:
+        "Industrial MDB distribution switchboards and PFC capacitor bank cabinets in El Obour Industrial City",
       metaTitle: "Electrical & Control Panels in El Obour Industrial City — SH",
       metaDescription:
         "Electrical distribution boards, PFC capacitor banks, PLC/VFD & ATS panels delivered from Gesr El Suez to El Obour Industrial City.",
@@ -165,6 +175,8 @@ export const areas: AreaDef[] = [
       name: "مدينة العبور الصناعية",
       shortLabel: "العبور",
       quoteLocation: "المنطقة الصناعية بالعبور",
+      imageAlt:
+        "لوحات توزيع MDB وبنوك مكثفات PFC داخل مصنع في مدينة العبور الصناعية",
       metaTitle: "لوحات كهربائية وتحكم صناعي في مدينة العبور الصناعية — SH",
       metaDescription:
         "تصميم وتوريد لوحات التوزيع MDB وبنوك المكثفات PFC ولوحات PLC وVFD وATS لمصانع مدينة العبور الصناعية.",
@@ -200,6 +212,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "10th-of-ramadan",
+    image: "/areas/10th-of-ramadan.jpg",
     recommendedServices: ["distribution", "pfc", "plc", "ats", "vfd"],
     recommendedGuides: [
       "power-factor-correction-egypt",
@@ -210,6 +223,8 @@ export const areas: AreaDef[] = [
       name: "10th of Ramadan City",
       shortLabel: "10th of Ramadan",
       quoteLocation: "10th of Ramadan Industrial City",
+      imageAlt:
+        "Heavy-duty floor-standing ATS, VFD, and automation control cabinets in a 10th of Ramadan City factory",
       metaTitle: "Industrial Control & Distribution Panels 10th of Ramadan — SH",
       metaDescription:
         "Custom MDB/SDB, ATS, VFD, PLC & PFC capacitor bank panels built for 10th of Ramadan Industrial City factories by SH Electrical.",
@@ -246,6 +261,8 @@ export const areas: AreaDef[] = [
       name: "العاشر من رمضان",
       shortLabel: "العاشر من رمضان",
       quoteLocation: "مدينة العاشر من رمضان الصناعية",
+      imageAlt:
+        "صف لوحات التحكم الصناعي وATS وVFD داخل مصنع في مدينة العاشر من رمضان",
       metaTitle: "لوحات كهربائية وتحكم صناعي في العاشر من رمضان — SH",
       metaDescription:
         "تصميم وتجميع لوحات التوزيع MDB وATS وVFD وPLC وبنوك المكثفات PFC لمصانع العاشر من رمضان من ورشة SH.",
@@ -281,6 +298,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "6th-of-october",
+    image: "/areas/6th-of-october.jpg",
     recommendedServices: ["bms", "fire", "distribution", "ats", "plc"],
     recommendedGuides: [
       "bms-and-firefighting-panels-guide",
@@ -291,6 +309,8 @@ export const areas: AreaDef[] = [
       name: "6th of October & Sheikh Zayed",
       shortLabel: "6th of October",
       quoteLocation: "6th of October City / Sheikh Zayed",
+      imageAlt:
+        "BMS/DDC control cabinets beside a RAL 3000 firefighting pump panel in a 6th of October mechanical room",
       metaTitle: "Electrical, BMS & Fire Panels in 6th of October City — SH",
       metaDescription:
         "MDB/SDB distribution boards, BMS DDC cabinets, firefighting pump panels, ATS & industrial control panels delivered to 6th of October & Sheikh Zayed.",
@@ -327,6 +347,8 @@ export const areas: AreaDef[] = [
       name: "6 أكتوبر والشيخ زايد",
       shortLabel: "6 أكتوبر",
       quoteLocation: "مدينة 6 أكتوبر / الشيخ زايد",
+      imageAlt:
+        "كابينات BMS ولوحة طلمبات مكافحة الحريق الحمراء RAL 3000 في غرفة ميكانيكا بمدينة 6 أكتوبر",
       metaTitle: "لوحات كهرباء وBMS ومكافحة حريق في 6 أكتوبر — SH",
       metaDescription:
         "تصميم وتوريد لوحات التوزيع MDB وكابينات BMS ولوحات طلمبات الحريق وATS والكنترول لمشاريع ومصانع 6 أكتوبر وأبو رواش والشيخ زايد.",
@@ -362,6 +384,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "ismailia-desert-road",
+    image: "/areas/ismailia-desert-road.jpg",
     recommendedServices: ["vfd", "motor-panels", "ats", "plc"],
     recommendedGuides: [
       "deep-well-pump-vfd-panel-guide",
@@ -372,6 +395,8 @@ export const areas: AreaDef[] = [
       name: "Ismailia Desert Road & Modern Farms",
       shortLabel: "Ismailia Desert Rd",
       quoteLocation: "Ismailia Desert Road",
+      imageAlt:
+        "Weatherproof IP54 VFD and deep-well submersible pump control panels beside irrigation manifolds on Ismailia Desert Road",
       metaTitle: "Deep-Well Pump, VFD & ATS Panels Ismailia Desert Road — SH",
       metaDescription:
         "Submersible deep-well pump panels (Star/Delta, Soft Starter, VFD), irrigation PLC & diesel ATS cabinets for Ismailia Desert Road farms & plants.",
@@ -408,6 +433,8 @@ export const areas: AreaDef[] = [
       name: "طريق الإسماعيلية الصحراوي والمزارع",
       shortLabel: "طريق الإسماعيلية",
       quoteLocation: "طريق مصر الإسماعيلية الصحراوي",
+      imageAlt:
+        "لوحات VFD وطلمبات الآبار الغاطسة IP54 بجوار مواسير الري في مزرعة على طريق الإسماعيلية الصحراوي",
       metaTitle: "لوحات طلمبات الآبار وVFD وATS على طريق الإسماعيلية الصحراوي — SH",
       metaDescription:
         "تصميم وتجميع لوحات الغاطس والآبار العميقة (ستار/دلتا، سوفت ستارتر، VFD) وأتمتة الري ولوحات المولدات ATS لطريق الإسماعيلية الصحراوي.",
@@ -443,6 +470,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "greater-cairo",
+    image: "/areas/greater-cairo.jpg",
     recommendedServices: ["distribution", "ats", "bms", "fire", "pfc"],
     recommendedGuides: [
       "mdb-sdb-distribution-board-guide",
@@ -453,6 +481,8 @@ export const areas: AreaDef[] = [
       name: "Greater Cairo, New Cairo & Badr",
       shortLabel: "Greater Cairo",
       quoteLocation: "Greater Cairo / New Cairo / Badr City",
+      imageAlt:
+        "Commercial tower electrical switchgear room with MDB/SDB distribution panels and ATS cabinet in Greater Cairo",
       metaTitle: "Electrical Panel Builder Greater Cairo, New Cairo & Badr — SH",
       metaDescription:
         "Full-scope electrical & control panels across Greater Cairo, New Cairo & Badr City: MDB/SDB, ATS, VFD, PLC, BMS, fire & PFC panels.",
@@ -489,6 +519,8 @@ export const areas: AreaDef[] = [
       name: "القاهرة الكبرى والقاهرة الجديدة وبدر",
       shortLabel: "القاهرة الكبرى",
       quoteLocation: "القاهرة الكبرى / القاهرة الجديدة / مدينة بدر",
+      imageAlt:
+        "غرفة لوحات التوزيع الكهربائية MDB وSDB ولوحة التحويل التلقائي ATS في برج تجاري بالقاهرة الكبرى",
       metaTitle: "بناء اللوحات الكهربائية في القاهرة الكبرى والقاهرة الجديدة وبدر — SH",
       metaDescription:
         "لوحات توزيع MDB وSDB، ولوحات ATS وVFD وPLC وBMS ومكافحة الحريق وبنوك المكثفات PFC في القاهرة الكبرى والقاهرة الجديدة وبدر.",

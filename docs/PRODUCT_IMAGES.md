@@ -33,6 +33,19 @@ Not SH builds. Credits are shown on the image (site galleries via `src/lib/photo
 | BMS | `public/products/bms.jpg` | Open BMS/HVAC control cabinet with DDC/BACnet controllers & I/O terminals |
 | Fire alarm (gallery, PDF) | `public/products/fire-alarm-2.jpg` | Clean red steel fire alarm interface cabinet with top cable glands |
 
+## Industrial area assets (`public/areas/`)
+
+Generated bespoke 1200×675 (16:9) industrial photos used on `/[locale]/areas/`, `/[locale]/areas/[area]/`, and the `Coverage` section:
+
+| Area | File |
+|------|------|
+| Gesr El Suez & El Salam | `public/areas/gesr-el-suez.jpg` |
+| El Obour Industrial City | `public/areas/el-obour.jpg` |
+| 10th of Ramadan City | `public/areas/10th-of-ramadan.jpg` |
+| 6th of October & Sheikh Zayed | `public/areas/6th-of-october.jpg` |
+| Ismailia Desert Road & Modern Farms | `public/areas/ismailia-desert-road.jpg` |
+| Greater Cairo, New Cairo & Badr | `public/areas/greater-cairo.jpg` |
+
 ## Retired / unused assets (kept on disk, not live catalog products)
 
 Steam-iron and boiler assembly is no longer a core offering in `PROJECT_BRIEF.md`. These files are leftover photography only — do not list them as active products or link them from marketing pages.

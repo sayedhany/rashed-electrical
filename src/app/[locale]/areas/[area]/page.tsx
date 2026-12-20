@@ -14,10 +14,13 @@ import { whatsappUrl } from "@/lib/contact";
 import { getGuide, guideCopy, guidePath } from "@/lib/guides";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
+import { assetPath } from "@/lib/paths";
+import { getPhotoCredit } from "@/lib/photo-credits";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { getService, serviceCopy, servicePath } from "@/lib/services";
 import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -38,12 +41,19 @@ export async function generateMetadata({
   const area = getArea(slug);
   if (!area) return {};
   const copy = areaCopy(area, locale);
+  const site = getSiteUrl();
 
   return buildPageMetadata({
     locale,
     path: `areas/${slug}`,
     title: copy.metaTitle,
     description: copy.metaDescription,
+    ogImage: {
+      url: `${site}${area.image}`,
+      width: 1200,
+      height: 675,
+      alt: copy.imageAlt,
+    },
   });
 }
 
@@ -86,6 +96,7 @@ export default async function AreaPage({
         name: copy.headline,
         description: copy.metaDescription,
         url: pageUrl,
+        image: `${site}${area.image}`,
         provider: { "@id": `${site}/#business` },
         areaServed: {
           "@type": "Place",
@@ -121,8 +132,17 @@ export default async function AreaPage({
       />
       <PageHeader locale={locale} t={t} path={`areas/${slug}`} />
       <main className="overflow-x-clip bg-white">
-        <section className="border-b border-white/10 bg-navy text-white">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+        <section className="relative isolate overflow-hidden border-b border-white/10 bg-navy text-white">
+          <Image
+            src={assetPath(area.image)}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="animate-hero-zoom object-cover object-center opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/55 rtl:bg-gradient-to-l" />
+          <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
             <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
               {t.coverage.eyebrow} · {copy.name}
             </p>
@@ -173,6 +193,15 @@ export default async function AreaPage({
             </div>
 
             <aside className="border border-[color:var(--color-line)] bg-slate p-6 sm:p-8">
+              <div className="relative mb-6 aspect-[16/10] overflow-hidden border border-[color:var(--color-line)] bg-navy">
+                <Image
+                  src={assetPath(area.image)}
+                  alt={copy.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
               <p className="text-xs font-semibold tracking-[0.14em] text-orange uppercase">
                 {t.pages.applicationsLabel}
               </p>
@@ -201,18 +230,37 @@ export default async function AreaPage({
             <div className="mt-8 grid border border-[color:var(--color-line)] bg-white sm:grid-cols-2 lg:grid-cols-4">
               {recommendedServices.map((svc) => {
                 const sCopy = serviceCopy(svc, locale);
+                const credit = svc.image ? getPhotoCredit(svc.image) : undefined;
                 return (
                   <Link
                     key={svc.slug}
                     href={servicePath(locale, svc.slug)}
-                    className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
+                    className="group flex flex-col border-b border-[color:var(--color-line)] transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0 lg:border-b-0"
                   >
-                    <h3 className="font-display text-base font-semibold text-navy">
-                      {sCopy.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted line-clamp-2">
-                      {sCopy.support}
-                    </p>
+                    {svc.image ? (
+                      <div className="relative aspect-[16/9] overflow-hidden bg-navy">
+                        <Image
+                          src={assetPath(svc.image)}
+                          alt={sCopy.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                        {credit ? (
+                          <span className="absolute bottom-0 end-0 z-10 bg-navy/80 px-2 py-0.5 text-[10px] leading-tight text-white/85">
+                            {t.pages.photoReference} · {credit.author} · {credit.license}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    <div className="p-5">
+                      <h3 className="font-display text-base font-semibold text-navy group-hover:text-orange">
+                        {sCopy.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-muted line-clamp-2">
+                        {sCopy.support}
+                      </p>
+                    </div>
                   </Link>
                 );
               })}
@@ -226,21 +274,33 @@ export default async function AreaPage({
               <h2 className="font-display text-2xl font-bold text-navy">
                 {t.pages.relatedGuidesTitle}
               </h2>
-              <div className="mt-8 grid border border-[color:var(--color-line)] sm:grid-cols-3">
+              <div className="mt-8 grid gap-6 sm:grid-cols-3">
                 {recommendedGuides.map((g) => {
                   const gCopy = guideCopy(g, locale);
                   return (
                     <Link
                       key={g.slug}
                       href={guidePath(locale, g.slug)}
-                      className="border-b border-[color:var(--color-line)] p-5 transition hover:bg-slate sm:border-b-0 sm:border-e sm:last:border-e-0"
+                      className="group flex flex-col border border-[color:var(--color-line)] bg-white transition hover:border-navy/40"
                     >
-                      <p className="text-[0.68rem] font-semibold tracking-[0.12em] text-orange uppercase">
-                        {gCopy.category}
-                      </p>
-                      <h3 className="font-display mt-2 text-base font-semibold text-navy">
-                        {gCopy.title}
-                      </h3>
+                      <div className="relative aspect-[16/9] overflow-hidden bg-navy">
+                        <Image
+                          src={assetPath(g.image)}
+                          alt={gCopy.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
+                        <span className="absolute bottom-3 start-3 bg-navy/90 px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.1em] text-orange uppercase">
+                          {gCopy.category}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-display text-base font-semibold text-navy group-hover:text-orange">
+                          {gCopy.title}
+                        </h3>
+                      </div>
                     </Link>
                   );
                 })}
@@ -279,16 +339,27 @@ export default async function AreaPage({
             <h2 className="font-display text-2xl font-bold text-navy">
               {t.pages.areasOtherTitle}
             </h2>
-            <div className="mt-6 grid grid-cols-2 border border-[color:var(--color-line)] sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {otherAreas.map((other) => {
                 const oCopy = areaCopy(other, locale);
                 return (
                   <Link
                     key={other.slug}
                     href={areaPath(locale, other.slug)}
-                    className="border-b border-e border-[color:var(--color-line)] p-4 text-sm font-medium text-navy transition hover:bg-slate hover:text-orange lg:border-b-0"
+                    className="group flex flex-col border border-[color:var(--color-line)] bg-white transition hover:border-navy/40"
                   >
-                    {oCopy.shortLabel}
+                    <div className="relative aspect-[16/10] overflow-hidden bg-navy">
+                      <Image
+                        src={assetPath(other.image)}
+                        alt={oCopy.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                    </div>
+                    <span className="p-3.5 text-sm font-medium text-navy group-hover:text-orange">
+                      {oCopy.shortLabel}
+                    </span>
                   </Link>
                 );
               })}
