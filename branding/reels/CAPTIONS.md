@@ -8,7 +8,7 @@
 الملف: `reel-01-sh-overview-1080x1920.mp4`
 
 ### النص العربي (انسخه مباشرة)
-شُغْلِنَا فِي SH لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمِ هُوَ تَجْمِيعُ وَاخْتِبَارُ لَوْحَاتِ التَّوْزِيعِ وَالتَّحَكُّمِ الصِّنَاعِيِّ وَمَكَاوِي الْبُخَارِ وَالْغَلَّايَاتِ مِنْ وَرْشِتْنَا فِي جِسْرِ السُّوَيْسِ.
+شُغْلِنَا فِي SH لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمِ هُوَ تَجْمِيعُ وَاخْتِبَارُ لَوْحَاتِ التَّوْزِيعِ وَالتَّحَكُّمِ الصِّنَاعِيِّ مِنْ وَرْشِتْنَا فِي جِسْرِ السُّوَيْسِ.
 
 كُلُّ لَوْحَةٍ بِتِطْلَعْ بِأَسْلَاكٍ مُرَقَّمَةٍ، وَفِيرُولَاتٍ مَعْزُولَةٍ، وَمَجَارٍ مُرَتَّبَةٍ، وَمُخَطَّطِ As-Built مَطْبُوعٍ جُوَّهْ الْبَابِ، بَعْدَ اخْتِبَارِ الْعَزْلِ وَالِاسْتِمْرَارِيَّةِ فِي الْوَرْشَةِ، مَعَ ضَمَانِ تَجْمِيعٍ سَنَةً.
 
@@ -19,7 +19,7 @@
 #SH_Electrical #لوحات_كهرباء #مصانع_مصر #العبور
 
 ### النص الإنجليزي (اختياري)
-From our workshop in Gesr El Suez, SH builds and tests distribution boards, industrial control panels, and commercial steam boiler units for contractors and factories across Greater Cairo.
+From our workshop in Gesr El Suez, SH builds and tests distribution boards and industrial control panels for contractors and factories across Greater Cairo.
 
 Every panel ships with cable markers, insulated ferrules, neat ducts, a printed As-Built schematic inside the door, pre-delivery testing, and a 1-year assembly warranty.
 
@@ -30,28 +30,28 @@ WhatsApp: +20 115 580 4733
 
 ---
 
-## ريل 2: مكاوي البخار والغلايات الصناعية
-الملف: `reel-02-steam-irons-boilers-1080x1920.mp4`
+## ريل 2: لوحات الإنذار ومكافحة الحريق
+الملف: `reel-02-fire-panels-1080x1920.mp4`
 
 ### النص العربي (انسخه مباشرة)
-لِمَصَانِعِ الْمَلَابِسِ وَالْمَغَاسِلِ التِّجَارِيَّةِ وَالْمُسْتَشْفَيَاتِ وَالْفَنَادِقِ: بِنْجَمَّعْ وَحَدَاتِ مَكَاوِي بُخَارٍ وَغَلَّايَاتٍ مِنْ 2 لِحَدّْ 36 كِيلُو وَاتْ وَأَكْتَرْ، وَكَمَانْ بِنِعْمِلْ لَوْحَاتِ تَحَكُّمِ IP54 بَدِيلَةً لَوْ عَنْدَكْ غَلَّايَةٌ قَائِمَةٌ وَمِحْتَاجْ تِجَدِّدْ لَوْحِتْهَا.
+لِمُقَاوِلِي التَّكْيِيفِ وَالْحَرِيقِ: بِنْجَمَّعْ لَوْحَاتِ وَاجِهَةِ إِنْذَارِ الْحَرِيقِ وَلَوْحَاتِ طُلُمْبَاتِ وَمَنَاطِقِ الْمُكَافَحَةِ، بِرِيلَايَاتِ عَزْلٍ وَنِقَاطِ تَلَامُسٍ جَافَّةٍ لِلرَّبْطِ مَعَ لَوْحَةِ الْإِنْذَارِ وَالـ BMS.
 
-اللَّوْحَةُ بِتِيجِي بِتَحَكُّمِ PID أَوْ ثِيرْمُوسْتَاتْ، وَمِفْتَاحِ ضَغْطٍ، وَحِمَايَةِ فَصْلٍ عِنْدَ نَقْصِ الْمِيَاهِ، وَأَسْلَاكِ سِيلِيكُونْ حَرَارِيَّةٍ مُرَقَّمَةٍ، وَمُمْكِنْ تِخْتَارْ مُكَوِّنَاتِ الْفِئَةِ الِاقْتِصَادِيَّةِ أَوِ الْمُمْتَازَةِ.
+كُلُّ لَوْحَةٍ بِتِطْلَعْ بِأَسْلَاكٍ مُرَقَّمَةٍ وَفِيرُولَاتٍ مَعْزُولَةٍ وَمُخَطَّطِ As-Built جُوَّهْ الْبَابِ، بَعْدَ اخْتِبَارِ الْوَرْشَةِ، وَبِضَمَانِ تَجْمِيعٍ سَنَةً. تِقْدَرْ تِخْتَارْ مُكَوِّنَاتِ الْفِئَةِ الِاقْتِصَادِيَّةِ أَوِ الْمُمْتَازَةِ.
 
 اسْتَفْسِرْ أَوِ اطْلُبْ مُقَايَسَةً عَلَى وَاتْسَابْ 01155804733.
-رَابِطُ الصَّفْحَةِ: https://shh-electrical.vercel.app/ar/steam-iron/
+رَابِطُ الصَّفْحَةِ: https://shh-electrical.vercel.app/ar/fire/
 
-#مكاوي_بخار #غلايات_بخار #مصانع_ملابس #مغاسل
+#لوحات_حريق #مكافحة_حريق #مقاولات_كهرباء #SH_Electrical
 
 ### النص الإنجليزي (اختياري)
-For garment factories, commercial laundries, hospitals, and hotels: we assemble 2 to 36+ kW industrial steam iron and boiler units, or build replacement IP54 control panels for existing boilers.
+For HVAC and firefighting contractors: we assemble fire-alarm interface cabinets and firefighting pump / zone panels, with isolation relays and dry contacts for FACP and BMS linkage.
 
-Built with PID/thermostat regulation, pressure switch control, low-water cutoff, and numbered heat-resistant wiring, tested before handover with a 1-year assembly warranty.
+Every panel ships with numbered wiring, insulated ferrules, a printed As-Built schematic inside the door, shop testing, and a 1-year assembly warranty. Quote Economic or Premium components.
 
-https://shh-electrical.vercel.app/en/steam-iron/
+https://shh-electrical.vercel.app/en/fire/
 WhatsApp: +20 115 580 4733
 
-#SteamBoiler #GarmentFactory #IndustrialSteam #Cairo
+#FirePanel #Firefighting #ControlPanels #Cairo
 
 ---
 

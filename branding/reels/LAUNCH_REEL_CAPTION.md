@@ -14,7 +14,6 @@ SH للأنظمة الكهربائية والتحكم — تصميم وتجمي�
 - لوحات التحويل التلقائي (ATS) بإنترلوك ميكانيكي وكهربي
 - لوحات المحركات والطلمبات (DOL / Star-Delta / Soft Starter / VFD)
 - لوحات الأتمتة (PLC / HMI) وإدارة المباني (BMS) والإنذار ومكافحة الحريق وبنوك المكثفات (PFC)
-- قسم خاص لتجميع مكاوي البخار والغلايات الصناعية (2–36+ kW) بلوحات IP54 وحماية نقص المياه
 
 تنفيذ بدون عشوائية: أسلاك مرقمة، فيرولات معزولة، مخطط تنفيذي (As-Built) مطبوع داخل باب اللوحة، واختبار كامل قبل التسليم مع ضمان تجميع سنة.
 
@@ -28,14 +27,14 @@ https://shh-electrical.vercel.app/ar/quote/
 
 نخدم: جسر السويس • العبور • العاشر من رمضان • 6 أكتوبر • القاهرة الكبرى
 
-#لوحات_كهرباء #لوحات_تحكم #ATS #VFD #PLC #BMS #مكاوي_بخار #غلايات_بخار #جسر_السويس #العبور #العاشر_من_رمضان #6_أكتوبر #SH_Electrical
+#لوحات_كهرباء #لوحات_تحكم #ATS #VFD #PLC #BMS #جسر_السويس #العبور #العاشر_من_رمضان #6_أكتوبر #SH_Electrical
 
 ---
 
 ## 2. نص إعلاني مختصر لتيك توك (Short Ad Hook)
 
 SH للأنظمة الكهربائية والتحكم:
-من لوحات التوزيع وATS وVFD وPLC وBMS والفاير، لحد مكاوي وغلايات البخار الصناعية.
+من لوحات التوزيع وATS وVFD وPLC وBMS والفاير وPFC.
 أسلاك مرقمة + مخطط تنفيذي داخل الباب + ضمان سنة + مقايسة بفئتين (اقتصادي وممتاز) بمكونات أصلية 100%.
 
 واتساب: 01155804733
@@ -48,7 +47,7 @@ SH للأنظمة الكهربائية والتحكم:
 ## 3. English Ad Copy (Optional)
 
 SH Electrical & Control Systems — Engineering-grade electrical and industrial control panels built in Greater Cairo.
-Custom-built Distribution Boards, ATS, Motor & VFD Starters, PLC/HMI, BMS, Fire Control Panels, and Industrial Steam Irons & Boilers (2–36+ kW, IP54).
+Custom-built Distribution Boards, ATS, Motor & VFD Starters, PLC/HMI, BMS, Fire Control Panels, and PFC capacitor banks.
 
 Zero-clutter numbered wiring, insulated ferrules, printed As-Built schematic inside every door, pre-delivery testing, and a 1-year assembly warranty — quoted transparently in two 100% genuine component tiers (Premium & Cost-Effective Industrial).
 

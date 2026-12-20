@@ -29,28 +29,28 @@ https://shh-electrical.vercel.app/en/quote/
 
 ---
 
-## 2. ريل مكاوي البخار والغلايات الصناعية
-الملف: `short-02-steam-boiler-animated-1080x1920.mp4`
+## 2. ريل تحسين معامل القدرة (PFC)
+الملف: `short-02-pfc-animated-1080x1920.mp4`
 
 ### النص العربي (انسخه مباشرة)
-مَكَاوِي الْبُخَارِ وَالْغَلَّايَاتُ اللِّي بِتِشْتَغَلْ وَرْدِيَّاتٍ طَوِيلَةً فِي مَصَانِعِ الْمَلَابِسِ وَالْمَغَاسِلِ وَالْفَنَادِقِ مِحْتَاجَةٌ لَوْحَةً تِسْتَحْمِلْ الْحَرَارَةَ وَالرُّطُوبَةَ مِنْ غَيْرْ مَا تِفْصِلْ كُلَّ شْوَيَّةٍ.
+لَمَّا مَعَامِلُ الْقُدْرَةِ يِنْزِلْ فِي مَصْنَعٍ فِيهِ مُحَرِّكَاتٌ وَإِنْفِرْتَرَاتٌ، شَرِكَةُ الْكَهْرَبَاءِ بِتِحْسِبْ غَرَامَاتٍ عَلَى الْقُدْرَةِ غَيْرِ الْفَعَّالَةِ.
 
-بِنْجَمَّعْ وَحَدَاتٍ كَامِلَةً أَوْ لَوْحَاتِ IP54 بَدِيلَةً لِلْغَلَّايَاتِ مِنْ 2 لِحَدّْ 36 كِيلُو وَاتْ وَأَكْتَرْ، بِتَحَكُّمِ PID أَوْ ثِيرْمُوسْتَاتْ، وَمِفْتَاحِ ضَغْطٍ، وَفَصْلٍ تِلْقَائِيٍّ لَوِ الْمِيَاهُ نِقْصِتْ، وَأَسْلَاكِ سِيلِيكُونْ حَرَارِيَّةٍ مُرَقَّمَةٍ.
+بِنْجَمَّعْ لَوْحَاتِ PFC بِبُنُوكِ مُكَثِّفَاتٍ وَمُنَظِّمِ مَعَامِلِ قُدْرَةٍ رَقْمِيٍّ، وَخِيَارِ مَلَفَّاتٍ خَانِقَةٍ لِلتَّوَافُقِيَّاتِ فِي الْمَصَانِعِ اللِّي فِيهَا إِنْفِرْتَرَاتٌ أَوْ لِحَامٌ، مَعَ أَسْلَاكٍ مُرَقَّمَةٍ وَمُخَطَّطِ As-Built وَضَمَانِ تَجْمِيعٍ سَنَةً.
 
-لِلطَّلَبِ أَوِ الِاسْتِفْسَارِ عَنِ الْقُدُرَاتِ، كَلِّمْنَا عَلَى 01155804733.
-التَّفَاصِيلُ وَالْمُقَايَسَةُ: https://shh-electrical.vercel.app/ar/steam-iron/
+ابْعَتْلِنَا قِرَاءَةَ مَعَامِلِ الْقُدْرَةِ وَحِمْلَ الْمَصْنَعِ عَلَى 01155804733.
+التَّفَاصِيلُ وَالْمُقَايَسَةُ: https://shh-electrical.vercel.app/ar/pfc/
 
-#مكاوي_بخار #غلايات_بخار #مصانع_ملابس #مغاسل
+#تحسين_معامل_القدرة #PFC #لوحات_كهرباء #SH_Electrical
 
 ### النص الإنجليزي (اختياري)
-Garment factories, commercial laundries, and hotels run steam boilers hard every day. We assemble complete 2 to 36+ kW steam iron and boiler units, or build replacement IP54 control panels for existing boilers.
+When power factor drops in a plant full of motors and VFDs, the utility can apply reactive-power penalties.
 
-Every unit includes PID/thermostat control, a pressure switch, low-water cutoff protection, and numbered heat-resistant silicone wiring, tested in our shop before delivery.
+We assemble PFC capacitor-bank panels with a digital power-factor controller, optional detuned reactors for sites with drives or welding, numbered wiring, an As-Built schematic, and a 1-year assembly warranty.
 
 Call or WhatsApp +20 115 580 4733
-https://shh-electrical.vercel.app/en/steam-iron/
+https://shh-electrical.vercel.app/en/pfc/
 
-#SteamBoiler #GarmentFactory #IndustrialLaundry #Cairo
+#PFCPanel #PowerFactor #ElectricalPanels #Cairo
 
 ---
 
