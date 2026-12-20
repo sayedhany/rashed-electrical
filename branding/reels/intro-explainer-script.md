@@ -49,28 +49,25 @@
 ## Ready-to-Post Captions
 
 ### Arabic Caption (YouTube / LinkedIn / Instagram / Facebook / TikTok)
-تعرف على **SH للأنظمة الكهربائية والتحكم** في أقل من دقيقة — إحنا مين وبننفّذ إيه للمصانع والمقاولين في القاهرة الكبرى:
+فِي دَقِيقَةٍ وَرُبْعٍ، مُلَخَّصٌ سَرِيعٌ لِشُغْلِنَا فِي SH لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمِ مِنْ وَرْشِتْنَا فِي جِسْرِ السُّوَيْسِ لِلْمَصَانِعِ وَالْمُقَاوِلِينَ فِي الْقَاهِرَةِ الْكُبْرَى:
 
-- لوحات التوزيع الرئيسية والفرعية (`MDB / SDB / DB`)
-- لوحات التحويل التلقائي (`ATS`) بإنترلوك ميكانيكي وكهربي وحماية فازات
-- لوحات المحركات والطلمبات (`DOL · Star/Delta · Soft Starter · VFD`)
-- لوحات الأتمتة (`PLC / HMI`) وإدارة المباني (`BMS`) والإنذار ومكافحة الحريق وبنوك المكثفات (`PFC`)
-- مكاوي البخار الصناعية وغلايات `2–36+ kW` بلوحات `IP54` وحماية نقص المياه
-- تنفيذ بدون عشوائية: أسلاك مرقّمة وفيرولات معزولة ومخطط `As-Built` واختبار قبل التسليم وضمان تجميع سنة
-- مقايسات واضحة بفئتين بمكونات أصلية 100%: ممتاز (`Schneider · ABB · Siemens · Omron`) واقتصادي صناعي (`LS · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy`)
+بِنْنَفِّذْ لَوْحَاتِ التَّوْزِيعِ الرَّئِيسِيَّةِ وَالْفَرْعِيَّةِ MDB وَ SDB، وَلَوْحَاتِ التَّحْوِيلِ التِّلْقَائِيِّ ATS، وَلَوْحَاتِ الْمُحَرِّكَاتِ وَالطُّلُمْبَاتِ DOL وَ Star/Delta وَ Soft Starter وَ VFD، وَلَوْحَاتِ الْأَتْمَتَةِ PLC وَ HMI وَوَاجِهَاتِ BMS وَلَوْحَاتِ الْإِنْذَارِ وَمُكَافَحَةِ الْحَرِيقِ وَبُنُوكِ الْمُكَثِّفَاتِ PFC، بِالْإِضَافَةِ لِتَجْمِيعِ مَكَاوِي الْبُخَارِ الصِّنَاعِيَّةِ وَغَلَّايَاتٍ مِنْ 2 لِحَدّْ 36 كِيلُو وَاتْ وَأَكْتَرْ بِلَوْحَاتِ IP54.
 
-اطلب مقايسة لمشروعك الآن:
-https://shh-electrical.vercel.app/ar/quote/
-واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A3%D9%88%20%D9%85%D9%83%D8%A7%D9%88%D9%8A%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1
+كُلُّ لَوْحَةٍ بِتِتْسَلَّمْ بِأَسْلَاكٍ مُرَقَّمَةٍ وَفِيرُولَاتٍ مَعْزُولَةٍ وَمُخَطَّطِ As-Built جُوَّهْ الْبَابِ، بَعْدَ اخْتِبَارِ الْعَزْلِ وَالِاسْتِمْرَارِيَّةِ، وَبِضَمَانِ تَجْمِيعٍ سَنَةً، مَعَ اخْتِيَارَيْنِ فِي الْمُقَايَسَةِ: فِئَةٌ مُمْتَازَةٌ (Schneider وَ ABB وَ Siemens وَ Omron) وَفِئَةٌ اقْتِصَادِيَّةٌ صِنَاعِيَّةٌ (LS وَ CHINT وَ Delta وَ Lovato وَ Tense وَ Mean Well وَ Elsewedy).
+
+لِلْمُقَايَسَاتِ وَالطَّلَبَاتِ: 01155804733
+أَوْ أُونْلَايْنْ: https://shh-electrical.vercel.app/ar/quote/
+
+#SH_Electrical #لوحات_كهرباء #لوحات_تحكم #مكاوي_بخار #القاهرة_الكبرى
 
 ### English Caption
-Meet **SH Electrical & Control Systems** — your Greater Cairo B2B panel-building & industrial steam workshop (`Gesr El Suez`, serving `El Obour`, `10th of Ramadan`, `6th of October`, `El Salam`, and `Ismailia Desert Road`).
+In 75 seconds, here is who we are at SH Electrical & Control Systems in Gesr El Suez, and what we build for factories and contractors across Greater Cairo.
 
-From `MDB/SDB` distribution, `ATS`, `DOL / Star-Delta / Soft Starter / VFD` motor & pump control, `PLC/HMI`, `BMS`, fire alarm/firefighting, and `PFC` capacitor banks to `2–36+ kW` industrial steam irons & boilers (`IP54`), every panel is delivered with numbered wiring, insulated ferrules, a printed `As-Built` schematic, pre-delivery testing, and a 1-year assembly warranty — with transparent Economic & Premium dual-tier quotes.
+From MDB/SDB distribution boards, ATS, motor and VFD panels, PLC/HMI automation, BMS, fire alarm/firefighting, and PFC capacitor banks to 2 to 36+ kW industrial steam irons and IP54 boiler control panels, every build ships with numbered wiring, insulated ferrules, a printed As-Built schematic, pre-delivery testing, and a 1-year assembly warranty.
+
+Every quote can compare Tier 1 Heavy Duty and Tier 2 Cost-Effective Industrial options side by side.
 
 Request a quote: https://shh-electrical.vercel.app/en/quote/
 WhatsApp: +20 115 580 4733
 
-### Hashtags
-`#SH_Electrical` `#لوحات_كهرباء` `#لوحات_تحكم` `#ATS` `#VFD` `#PLC` `#BMS` `#مكاوي_بخار` `#غلايات_بخار` `#مصانع_مصر` `#القاهرة_الكبرى` `#جسر_السويس` `#العبور` `#العاشر_من_رمضان` `#6_اكتوبر`
+#SH_Electrical #ElectricalPanels #IndustrialControl #GreaterCairo

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the comprehensive 38-page Arabic Engineering, Products, Wiring & Business Guide PDF for SH Electrical & Control Systems."""
+"""Generate the comprehensive 61-page Arabic Engineering, Products, Illustrated Spare Parts, Fasteners, Sizing, Wiring, As-Built & Business Guide PDF for SH Electrical & Control Systems."""
 
 from __future__ import annotations
 
@@ -8,16 +8,23 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from asbuilt_svgs import (
+    ASBUILT_BY_ID,
+    render_enclosure_sizing_svg,
+    render_iec_legend_svg,
+    render_wire_zones_svg,
+)
 from guide_data import PRODUCTS_DATA
 from guide_svgs import SCHEMATIC_BY_ID
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 FONTS = Path(__file__).resolve().parent / "fonts"
+PARTS_DIR = Path(__file__).resolve().parent / "parts_photos"
 OUT_PDF = ROOT / "SH-Products-Engineering-Learning-Guide-AR.pdf"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-TOTAL_PAGES = 38
+TOTAL_PAGES = 61
 
 
 def uri(path: Path) -> str:
@@ -26,6 +33,10 @@ def uri(path: Path) -> str:
 
 def pub_uri(rel: str) -> str:
     return uri(PUBLIC / rel)
+
+
+def part_uri(slug: str) -> str:
+    return uri(PARTS_DIR / f"{slug}.jpg")
 
 
 def esc(s: str) -> str:
@@ -74,13 +85,13 @@ def build_cover() -> str:
       <div class="cover-eyebrow">موسوعة المنتجات · المواصفات · المكونات · التوصيل · تأسيس المشروع</div>
       <h1 class="cover-title">الدليل العملي الكامل لتجميع<br/>اللوحات الكهربائية ومكاوي البخار الصناعية</h1>
       <p class="cover-sub">
-        مرجع هندسي وتطبيقي شامل لجميع منتجات المشروع الـ 14 (مكاوي البخار والغلايات، لوحات DOL، ستار/دلتا، السوفت ستارتر، محولات التردد VFD، التحويل التلقائي ATS، أتمتة PLC/HMI، التوزيع MDB/SDB، إدارة المباني BMS، الحريق، وتحسين معامل القدرة PFC) — بالصور الحقيقية، جداول المكونات، حسابات المقاسات، مخططات التوصيل، خطوات التجميع والاختبار، وخطة تحويلها لمشروع تجاري ناجح.
+        مرجع هندسي وتطبيقي شامل لجميع منتجات المشروع الـ 14 (مكاوي البخار والغلايات، لوحات DOL، ستار/دلتا، السوفت ستارتر، محولات التردد VFD، التحويل التلقائي ATS، أتمتة PLC/HMI، التوزيع MDB/SDB، إدارة المباني BMS، الحريق، وتحسين معامل القدرة PFC) — بالصور الحقيقية لكل منتج و<strong>صور استوديو لكل قطعة غيار وأنواع المسامير والورد</strong>، دليل مقاسات الصاج والأسلاك والبارات، ومخططات As-Built الكاملة وفق IEC 60617.
       </p>
       <div class="cover-stats">
         <div class="stat-box"><strong dir="ltr">14</strong><span>منتجاً ولوحة بالتفصيل</span></div>
-        <div class="stat-box"><strong dir="ltr">14</strong><span>مخطط توصيل هندسي SVG</span></div>
-        <div class="stat-box"><strong dir="ltr">90</strong><span>يوماً خطة تعلّم عملية</span></div>
-        <div class="stat-box"><strong dir="ltr">2</strong><span>فئة تسعير (اقتصادي / ممتاز)</span></div>
+        <div class="stat-box"><strong dir="ltr">36</strong><span>صورة قطع غيار ومسامير</span></div>
+        <div class="stat-box"><strong dir="ltr">61</strong><span>صفحة مرجعية ومصوّرة</span></div>
+        <div class="stat-box"><strong dir="ltr">14</strong><span>مخطط As-Built هندسي</span></div>
       </div>
     </div>
 
@@ -90,7 +101,7 @@ def build_cover() -> str:
     </div>
 
     <div class="cover-footer-bar">
-      <div><strong>الموقع الرسمي:</strong> <span dir="ltr">https://sayedhany.github.io/rashed-electrical/ar/</span></div>
+      <div><strong>الموقع الرسمي:</strong> <span dir="ltr">https://shh-electrical.vercel.app/ar/</span></div>
       <div><strong>واتساب ومقايسات:</strong> <span dir="ltr">+20 115 580 4733</span></div>
       <div><strong>الورشة:</strong> جسر السويس — القاهرة الكبرى</div>
     </div>
@@ -102,14 +113,14 @@ def build_cover() -> str:
 def build_toc() -> str:
     prod_rows = ""
     for idx, p in enumerate(PRODUCTS_DATA):
-        pg_start = 7 + idx * 2
+        pg_start = 16 + idx * 3
         prod_rows += f"""
         <tr>
           <td class="c-num" dir="ltr">{p['num']}</td>
           <td><strong>{esc(p['title_ar'])}</strong><div class="td-sub" dir="ltr">{esc(p['title_en'])}</div></td>
           <td>{esc(p['difficulty'])}</td>
           <td class="c-price" dir="ltr">{esc(p['price'])}</td>
-          <td class="c-pg" dir="ltr">{pg_start} – {pg_start + 1}</td>
+          <td class="c-pg" dir="ltr">{pg_start} – {pg_start + 2}</td>
         </tr>
         """
     return f"""
@@ -118,32 +129,33 @@ def build_toc() -> str:
   {page_header("الفهرس الشامل وخريطة الدليل", 2)}
   <div class="content">
     <div class="sec-kicker">TABLE OF CONTENTS · الفهرس الكامل</div>
-    <h2 class="sec-title">خريطة الدليل: من الأساسيات الكهربائية حتى تأسيس مشروعك</h2>
+    <h2 class="sec-title">خريطة الدليل: من الأساسيات والصور والمسامير حتى الـ As-Built وتأسيس المشروع</h2>
     <p class="lead">
-      صُمّم هذا المرجع ليكون دليلك العملي الميداني؛ يبدأ بتأسيسك في الكهرباء الصناعية وأدوات الورشة، ثم يشرح كل منتج من المنتجات الـ 14 في صفحتين متكاملتين (صفحة للمواصفات والصور والمكونات والحسابات، وصفحة لمخطط التوصيل والخطوات والاختبار والأعطال)، ويختتم بخطة تعلّم 90 يوماً ومعادلة التسعير والبيع.
+      صُمّم هذا المرجع ليكون دليلك العملي الميداني؛ يبدأ بالأساسيات و<strong>قاموس الـ 16 مكوّناً بالصور</strong> ومفتاح الـ As-Built، ثم <strong>مقاس الصاج، وموسوعة مكونات اللوحة بالصور (الأسلاك والبارات والتثبيت والباب والمسامير والورد)</strong>، ومقاسات الأسلاك لكل لوحة، ثم كل منتج في 3 صفحات، ويختتم بخطة 90 يوماً والتسعير والـ FAT.
     </p>
 
     <div class="toc-grid-top">
       <div class="toc-block">
-        <div class="toc-block-title">القسم 1 — الأساسيات والجداول الذهبية</div>
+        <div class="toc-block-title">القسم 1 و 2 — الأساسيات وقطع الغيار بالصور والصاج</div>
         <ul>
-          <li><span>أساسيات الكهرباء الصناعية والكلاسيك كنترول (220V/380V، NO/NC، Latching)</span><strong dir="ltr">ص 3</strong></li>
-          <li><span>قاموس المكونات الأساسية بالرموز (16 مكوّناً صناعياً)</span><strong dir="ltr">ص 4</strong></li>
-          <li><span>الجداول الذهبية للحسابات والمقاسات وكود الألوان ومعيار الورشة</span><strong dir="ltr">ص 5</strong></li>
+          <li><span>الأساسيات + قاموس 16 مكوّناً بالصور + الجداول ومفتاح As-Built</span><strong dir="ltr">ص 3 – 7</strong></li>
+          <li><span>اختيار مقاس الصاج والأبعاد + جدول الصاج للـ 14 لوحة</span><strong dir="ltr">ص 8 – 9</strong></li>
+          <li><span>موسوعة قطع الغيار بالصور (الأسلاك، البارات، الباب، المسامير)</span><strong dir="ltr">ص 10 – 12</strong></li>
+          <li><span>حساب مقاس السلك (كم مللي؟) + خريطة الأسلاك لكل لوحة</span><strong dir="ltr">ص 13 – 14</strong></li>
         </ul>
       </div>
       <div class="toc-block">
         <div class="toc-block-title">القسم 2 و 4 — الورشة وبناء المشروع</div>
         <ul>
-          <li><span>تجهيز الورشة: العُدد، أجهزة القياس، طاولة الاختبار، والسلامة</span><strong dir="ltr">ص 6</strong></li>
-          <li><span>خطة التعلّم العملية في 90 يوماً (من الأسهل للأصعب)</span><strong dir="ltr">ص 35</strong></li>
-          <li><span>بزنس اللوحات: التسعير بالفئتين، الماركات المعتمدة، وجلب العملاء</span><strong dir="ltr">ص 36</strong></li>
-          <li><span>قائمة فحص التسليم النهائي (FAT Checklist) والضمان والختام</span><strong dir="ltr">ص 37 – 38</strong></li>
+          <li><span>تجهيز الورشة: العُدد، أجهزة القياس، طاولة الاختبار، والسلامة</span><strong dir="ltr">ص 15</strong></li>
+          <li><span>خطة التعلّم العملية في 90 يوماً (من الأسهل للأصعب)</span><strong dir="ltr">ص 58</strong></li>
+          <li><span>بزنس اللوحات: التسعير بالفئتين، الماركات المعتمدة، وجلب العملاء</span><strong dir="ltr">ص 59</strong></li>
+          <li><span>قائمة فحص التسليم النهائي (FAT Checklist) والضمان والختام</span><strong dir="ltr">ص 60 – 61</strong></li>
         </ul>
       </div>
     </div>
 
-    <div class="sub-heading">القسم 3 — الموسوعة العملية للمنتجات الـ 14 (صفحتان لكل منتج)</div>
+    <div class="sub-heading">القسم 3 — الموسوعة العملية للمنتجات الـ 14 (3 صفحات لكل منتج شاملة الـ As-Built)</div>
     <table class="data-table compact-table">
       <thead>
         <tr>
@@ -230,65 +242,92 @@ def build_fundamentals_page() -> str:
 """
 
 
-def build_glossary_page() -> str:
-    items = [
-        ("MCB", "قاطع فرعي مصغّر", "حماية الدوائر الصغيرة والكنترول من القصر والحمل الزائد (حتى 63A–125A).", "دوائر التحكم والإضاءة والغلايات الصغيرة"),
-        ("MCCB", "قاطع مقولب رئيسي", "قاطع قوى صناعي يتحمل تيارات قصر عالية (36–65 kA) بمدى 63A حتى 1600A.", "مداخل لوحات MDB وATS وVFD وستار/دلتا"),
-        ("MPCB", "قاطع حماية محرك", "يجمع حماية القصر والحمل الزائد معاً ومضبوط بقرص على أمبير المحرك مباشرة.", "لوحات DOL والمضخات والماكينات"),
-        ("RCCB / RCBO", "قاطع تسريب أرضي", "يفصل الكهرباء خلال مللي ثوانٍ عند تسريب 30mA لحماية الإنسان من الصعق.", "لوحات SDB/DB ووحدات مكاوي البخار"),
-        ("Contactor (KM)", "كونتاكتور قوى", "مفتاح كهرومغناطيسي يتحمل آلاف مرات الوصل والفصل للتيارات العالية (فئة AC-3).", "جميع لوحات المحركات والسخانات والـ ATS"),
-        ("Thermal Overload", "أوفرلود حراري (F1)", "يركب أسفل الكونتاكتور ويحمي المحرك من السخونة بفضل نقطته 95-96 NC.", "لوحات DOL وستار/دلتا وBypass"),
-        ("Phase Failure Relay", "جهاز حماية الفازات", "يفصل دائرة الكنترول عند سقوط فازة أو انعكاس التتابع أو ارتفاع/هبوط الجهد.", "المضخات والـ ATS والغلايات 3 فاز"),
-        ("Timer (KT)", "تايمر زمني / ستار-دلتا", "يؤخر التشغيل أو الإيقاف؛ وتايمر ستار/دلتا يحتوي زمن وقفة 50ms لمنع الشورت.", "لوحات ستار/دلتا وطلمبات الجوكي"),
-        ("Interposing Relay", "ريليه ربط معزول", "ريليه صغير (24V أو 220V) يعزل مخارج الـ PLC أو الـ DDC عن أحمال القوى.", "لوحات PLC وBMS وإنذار الحريق"),
-        ("PID Controller", "متحكم حرارة رقمي", "يقرأ حساس الحرارة (PT100/Thermocouple) ويضبط السخان بدقة 1°C بدون تذبذب.", "غلايات مكاوي البخار وماكينات البلاستيك"),
-        ("Water Level Relay", "ريليه منسوب المياه", "يقيس وجود الماء عبر 3 مجسّات ستانلس لفصل السخان عند الجفاف وتشغيل الطلمبة.", "غلايات البخار وخزانات المياه والآبار"),
-        ("Solenoid Valve", "صمام سولينويد كهربائي", "محبس يُفتح ويُغلق كهربائياً بملف؛ في البخار يجب أن يكون جسمه نحاسياً وحرارياً.", "مكاوي البخار الصناعية وأنظمة الري"),
-        ("Soft Starter", "جهاز بدء ناعم إلكتروني", "يرفع ويخفض الجهد تدريجياً بالثايرستورات لمنع صدمة البدء والمطرقة المائية.", "الطلمبات العميقة والسيور والكسارات"),
-        ("VFD / Inverter", "محول التردد (إنفرتر)", "يتحكم بالسرعة والضغط (PID) بتغيير التردد (0–50Hz) ويوفر حتى 40% طاقة.", "طلمبات الآبار والرفع والمراوح والعمليات"),
-        ("PF Regulator + Cap", "منظم معامل قدرة ومكثف", "يقرأ معامل القدرة عبر CT ويدخل مكثفات خاصة لإلغاء غرامة شركة الكهرباء.", "لوحات تحسين معامل القدرة PFC"),
-        ("SMPS (24VDC)", "باور سبلاي صناعي", "يحول 220VAC إلى 24VDC نقي ومستقر لتغذية الـ PLC والـ HMI والحساسات.", "لوحات PLC وBMS وإنذار الحريق"),
-    ]
-    rows = ""
-    for code, name, desc, usage in items:
-        rows += f"""
-        <tr>
-          <td dir="ltr" class="code-cell">{esc(code)}</td>
-          <td><strong>{esc(name)}</strong></td>
-          <td>{esc(desc)}</td>
-          <td>{esc(usage)}</td>
-        </tr>
+def _render_glossary_cards(items: list[tuple[str, str, str, str, str]]) -> str:
+    cards = ""
+    for slug, code, name, desc, usage in items:
+        cards += f"""
+        <div class="glossary-card">
+          <div class="glossary-img-wrap">
+            <img src="{part_uri(slug)}" alt="{esc(name)}" />
+          </div>
+          <div class="glossary-body">
+            <div class="glossary-code" dir="ltr">{esc(code)}</div>
+            <div class="glossary-name">{esc(name)}</div>
+            <p class="glossary-desc">{esc(desc)}</p>
+            <div class="glossary-usage"><strong>الاستخدام:</strong> {esc(usage)}</div>
+          </div>
+        </div>
         """
+    return cards
+
+
+def build_glossary_page_1(page_num: int = 4) -> str:
+    items = [
+        ("mcb", "MCB (1P–4P)", "قاطع فرعي مصغّر", "حماية الدوائر الصغيرة والكنترول من القصر والحمل الزائد (حتى 63A–125A) بفصل حراري ومغناطيسي.", "دوائر التحكم والإضاءة والبرايز والغلايات الصغيرة"),
+        ("mccb", "MCCB (3P/4P)", "قاطع مقولب رئيسي", "قاطع قوى صناعي يتحمل تيارات قصر عالية (36–65 kA) بمدى 63A حتى 1600A مع إمكانية ضبط التيار.", "مداخل لوحات MDB وATS وVFD وستار/دلتا"),
+        ("mpcb", "MPCB", "قاطع حماية محرك", "يجمع حماية القصر والحمل الزائد معاً في جهاز واحد ومضبوط بقرص على أمبير المحرك FLA مباشرة.", "لوحات DOL والمضخات والماكينات المدمجة"),
+        ("rccb", "RCCB / RCBO", "قاطع تسريب أرضي", "يفصل الكهرباء خلال مللي ثوانٍ عند تسريب 30mA لحماية الإنسان من الصعق أو 300mA ضد الحريق.", "لوحات SDB/DB ووحدات مكاوي البخار"),
+        ("contactor", "Contactor (KM)", "كونتاكتور قوى", "مفتاح كهرومغناطيسي يتحمل آلاف مرات الوصل والفصل للتيارات العالية (AC-3 للمحركات / AC-1 للسخانات).", "جميع لوحات المحركات والسخانات والـ ATS"),
+        ("overload", "Thermal Overload (F1)", "أوفرلود حراري", "يركب أسفل الكونتاكتور ويحمي المحرك من زيادة التيار عبر نقطته 95–96 NC ونقطة الإنذار 97–98 NO.", "لوحات DOL وستار/دلتا وVFD Bypass"),
+        ("pfr", "Phase Failure Relay", "جهاز حماية الفازات", "يفصل دائرة الكنترول فوراً عند سقوط فازة أو انعكاس التتابع أو ارتفاع/هبوط الجهد لحماية المحركات.", "المضخات والـ ATS والغلايات 3 فاز"),
+        ("timer", "Timer Relay (KT)", "تايمر زمني / ستار-دلتا", "يؤخر التشغيل أو الإيقاف؛ وتايمر ستار/دلتا يحتوي زمن وقفة 50ms لمنع تلامس KM2 وKM3 معاً.", "لوحات ستار/دلتا وطلمبات الجوكي"),
+    ]
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 1 — قاموس المكونات الكهربائية الصناعية", 4)}
+  {page_header("القسم 1 — قاموس المكونات بالصور (1/2): القواطع والتحكم", page_num)}
   <div class="content">
-    <div class="sec-kicker">COMPONENTS DICTIONARY · قاموس المكونات الأساسية</div>
-    <h2 class="sec-title">أهم 16 مكوّناً ستتعامل معها يومياً داخل الورشة</h2>
+    <div class="sec-kicker">ILLUSTRATED COMPONENTS DICTIONARY · PART 1 OF 2</div>
+    <h2 class="sec-title">قاموس قطع الغيار بالصور (1): القواطع الرئيسية والكونتاكتورات والحمايات</h2>
     <p class="lead">
-      حفظ اسم كل قطعة ورمزها على المخطط ووظيفتها الدقيقة هو نصف طريق احتراف تجميع اللوحات. عند شراء أي مكوّن، راجع دائماً: <strong>الجهد المقنن</strong> (220V أم 380V أم 24VDC)، <strong>الأمبير وفئة التشغيل</strong> (AC-3 للمحركات، AC-1 للسخانات، Capacitor-Duty للمكثفات)، و<strong>أصلية الماركة</strong>.
+      تعرّف على شكل كل قطعة حقيقية داخل الورشة قبل أن تراها على المخطط. عند الشراء راجع دائماً: <strong>الجهد المقنن</strong> (220V / 380V / 24VDC)، <strong>الأمبير وفئة التشغيل</strong> (AC-3 للمحركات، AC-1 للسخانات)، و<strong>أصلية الماركة</strong>.
     </p>
-    <table class="data-table compact-table">
-      <thead>
-        <tr>
-          <th style="width:17%">الرمز / الاسم الإنجليزي</th>
-          <th style="width:20%">الاسم الفني بالعربي</th>
-          <th style="width:41%">الوظيفة الأساسية داخل اللوحة</th>
-          <th style="width:22%">أشهر أماكن الاستخدام</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows}
-      </tbody>
-    </table>
+    <div class="glossary-grid">
+      {_render_glossary_cards(items)}
+    </div>
+    <div class="callout-slate" style="margin-top:8px;">
+      <strong>قاعدة التفرقة البصرية السريعة:</strong> <strong>MCB</strong> ذراع رفيع متماثل يركب على سكة DIN · <strong>MCCB</strong> جسم أسود مقولب ثقيل · <strong>MPCB</strong> به زرار أحمر/أسود وقرص أمبير · <strong>RCCB</strong> يتميز بزر اختبار (<span dir="ltr">Test Button</span>) أزرق أو أصفر.
+    </div>
   </div>
-  {page_footer("القسم 1 — قاموس المكونات الكهربائية الصناعية", 4)}
+  {page_footer("القسم 1 — قاموس المكونات بالصور (1/2): القواطع والحمايات", page_num)}
 </section>
 """
 
 
-def build_sizing_standards_page() -> str:
+def build_glossary_page_2(page_num: int = 5) -> str:
+    items = [
+        ("interposing_relay", "Interposing Relay (K)", "ريليه ربط معزول", "ريليه صغير (24VDC أو 220VAC) بقاعدة DIN يعزل مخارج الـ PLC أو الـ DDC عن أحمال القوى.", "لوحات PLC وBMS وإنذار الحريق"),
+        ("pid", "PID Controller", "متحكم حرارة رقمي", "يقرأ حساس الحرارة (PT100 / Thermocouple) ويضبط السخان بدقة 1°C بدون تذبذب حراري.", "غلايات مكاوي البخار وماكينات البلاستيك"),
+        ("wlr", "Water Level Relay", "ريليه منسوب المياه", "يقيس وجود الماء عبر 3 مجسّات ستانلس (Com/Low/High) لفصل السخان عند الجفاف وتشغيل الطلمبة.", "غلايات البخار وخزانات المياه والآبار"),
+        ("solenoid", "Solenoid Valve (YV)", "صمام سولينويد بخار", "محبس كهربائي بملف (220V/24V)؛ في البخار يجب أن يكون جسمه نحاسياً وحرارياً يتحمل 160°C.", "مكاوي البخار الصناعية وأنظمة الري"),
+        ("soft_starter", "Soft Starter (SS)", "جهاز بدء ناعم إلكتروني", "يرفع ويخفض الجهد تدريجياً بالثايرستورات لمنع صدمة البدء العالية والمطرقة المائية في الأنابيب.", "الطلمبات العميقة والسيور والكسارات"),
+        ("vfd", "VFD / Inverter", "محول التردد (إنفرتر)", "يتحكم بالسرعة والضغط (PID) بتغيير التردد (0–50Hz) ويوفر حتى 40% من فاتورة الطاقة.", "طلمبات الآبار والرفع والمراوح والعمليات"),
+        ("pfc_cap", "PFC Capacitor", "مكثف تحسين معامل القدرة", "أسطوانة معدنية 3 فاز مزوّدة بمقاومات تفريغ لتعويض الطاقة غير الفعّالة وإلغاء غرامة الكهرباء.", "لوحات تحسين معامل القدرة PFC"),
+        ("smps", "SMPS (24VDC)", "باور سبلاي صناعي", "يحوّل 220VAC إلى 24VDC نقي ومستقر لتغذية الـ PLC والـ HMI والحساسات والريليهات.", "لوحات PLC وBMS وإنذار الحريق"),
+    ]
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 1 — قاموس المكونات بالصور (2/2): الأتمتة والقدرة", page_num)}
+  <div class="content">
+    <div class="sec-kicker">ILLUSTRATED COMPONENTS DICTIONARY · PART 2 OF 2</div>
+    <h2 class="sec-title">قاموس قطع الغيار بالصور (2): الريليهات، الغلايات، الإلكترونيات، والـ 24VDC</h2>
+    <p class="lead">
+      الفرق بين لوحة التحكم البسيطة ولوحة الأتمتة الصناعية الحديثة يظهر في هذه المكونات الثمانية — من متحكمات الحرارة ومنسوب المياه الخاصة بالغلايات إلى السوفت ستارتر والإنفرتر والباور سبلاي 24VDC.
+    </p>
+    <div class="glossary-grid">
+      {_render_glossary_cards(items)}
+    </div>
+    <div class="callout-orange" style="margin-top:8px;">
+      <strong>تنبيه أمان حاسم:</strong> انتظر دائماً <strong>5 دقائق</strong> بعد فصل الكهرباء عن أي <strong>VFD</strong> أو <strong>مكثف PFC</strong> قبل لمس أطرافه، وقِس الجهد بالأفوميتر للتأكد من تمام تفريغ الشحنة.
+    </div>
+  </div>
+  {page_footer("القسم 1 — قاموس المكونات بالصور (2/2): الأتمتة والقدرة", page_num)}
+</section>
+"""
+
+
+def build_sizing_standards_page(page_num: int = 6) -> str:
     wiring_img = pub_uri("workshop/wiring-detail.jpg")
     rows_data = [
         ("1.5 kW", "2 HP", "3.5 A", "DOL", "MPCB 4–6A", "9 A", "1.5 mm²"),
@@ -311,7 +350,7 @@ def build_sizing_standards_page() -> str:
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 1 — الجداول الذهبية للحسابات ومعيار الورشة", 5)}
+  {page_header("القسم 1 — الجداول الذهبية للحسابات ومعيار الورشة", page_num)}
   <div class="content">
     <div class="sec-kicker">GOLDEN SIZING CHEAT SHEET · جدول المقاسات الذهبية ومعايير الورشة</div>
     <h2 class="sec-title">جدول اختيار القاطع والكونتاكتور ومقطع السلك (محركات 380V — 3 فاز)</h2>
@@ -362,16 +401,632 @@ def build_sizing_standards_page() -> str:
       </div>
     </div>
   </div>
-  {page_footer("القسم 1 — الجداول الذهبية للحسابات ومعيار الورشة", 5)}
+  {page_footer("القسم 1 — الجداول الذهبية للحسابات ومعيار الورشة", page_num)}
 </section>
 """
 
 
-def build_workshop_tools_page() -> str:
+def build_iec_legend_page(page_num: int = 6) -> str:
+    legend_svg = render_iec_legend_svg()
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 2 — تجهيز الورشة: العُدد والأدوات والسلامة", 6)}
+  {page_header("القسم 1 — دليل قراءة الـ As-Built ومفتاح رموز IEC 60617", page_num)}
+  <div class="content">
+    <div class="sec-kicker">SECTION 01 · AS-BUILT ENGINEERING READING GUIDE</div>
+    <h2 class="sec-title">كيف تقرأ مخططات الـ As-Built (منين بيودي على فين)؟</h2>
+    <p class="lead">
+      كل منتج في هذا الدليل يحتوي على صفحة <strong>رسم هندسي (As-Built CAD Sheet)</strong> بنظام <strong>IEC 60617</strong> تبيّن بالضبط: مسار القوى من القاطع حتى المحرك/السخان، تسلسل الكنترول بالأرقام، جدول روزتات التوصيل <span dir="ltr">X1 / X2</span>، وتوزيع اللوحة الداخلي وعلى الباب. احفظ هذا المفتاح لتقرأ أي لوحة في ثوانٍ:
+    </p>
+
+    <div class="cad-svg-box">
+      {legend_svg}
+    </div>
+
+    <div class="two-col" style="margin-top:6px">
+      <div class="info-card accent-border">
+        <h3>قواعد ترقيم الأسلاك والروزتات (SH Wire Tagging)</h3>
+        <ul>
+          <li><strong>فازات القوى (Power):</strong> <span dir="ltr">L1</span> بني · <span dir="ltr">L2</span> أسود · <span dir="ltr">L3</span> رمادي · <span dir="ltr">N</span> أزرق · <span dir="ltr">PE</span> أخضر×أصفر (خط متقطع).</li>
+          <li><strong>دائرة التحكم (220VAC):</strong> ترقيم تسلسلي <span dir="ltr">C1, C2, C3...</span> يتغيّر رقم السلك بعد كل نقطة تلامس (أوفرلود أو زر أو مفتاح) لتتبع الأعطال بسهولة.</li>
+          <li><strong>إشارات الـ PLC والـ BMS:</strong> <span dir="ltr">+24V / 0V</span> باللون الأزرق الداكن، وإشارات <span dir="ltr">4–20mA</span> بكابل شيلد معزول في مجرى منفصل.</li>
+          <li><strong>روزتات الربط (<span dir="ltr">X1 / X2</span>):</strong> <span dir="ltr">X1</span> لخروج القوى للميدان، و<span dir="ltr">X2</span> لدخل الحساسات والعوامات وأزرار الموقع.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>تتبّع أي صفحة As-Built في 3 خطوات عملية</h3>
+        <ul>
+          <li><strong>1) ابدأ من أعلى اليسار (القوى):</strong> تتبّع الخط من بارات <span dir="ltr">L1/L2/L3</span> نزولاً عبر القاطع <span dir="ltr">Q1</span> والكونتاكتور <span dir="ltr">KM</span> والأوفرلود <span dir="ltr">F1</span> إلى روزتة <span dir="ltr">X1</span> ثم المحرك/الغلاية.</li>
+          <li><strong>2) انتقل إلى اليمين (التحكم):</strong> اقرأ من فيوز <span dir="ltr">Q2</span> مروراً بنقاط الحماية الموصولة توالياً (<span dir="ltr">95-96</span>، <span dir="ltr">E-Stop</span>، <span dir="ltr">STOP</span>) حتى تصل لبوبينة <span dir="ltr">A1/A2</span>.</li>
+          <li><strong>3) طابق مع جدول الروزتات وشكل اللوحة (GA):</strong> الجدول أسفل الرسم يخبرك <em>السلك الخارجي يركب فين بالضبط</em>، ومخطط <span dir="ltr">Backplate/Door</span> يريك مكان كل قطعة فعلياً.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {page_footer("القسم 1 — دليل قراءة المخطط الهندسي (As-Built) ومفتاح رموز IEC 60617", page_num)}
+</section>
+"""
+
+
+def build_enclosure_sizing_page(page_num: int = 7) -> str:
+    sizing_svg = render_enclosure_sizing_svg()
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — دليل اختيار مقاس الصاج والأبعاد (H × W × D)", page_num)}
+  <div class="content">
+    <div class="sec-kicker">SECTION 02 · ENCLOSURE &amp; SHEET-METAL SIZING GUIDE</div>
+    <h2 class="sec-title">إزاي تختار مقاس الصاج وأبعاد الكابينة وسماكتها بدقة هندسية؟</h2>
+    <p class="lead">
+      اللوحة الممتازة بتبدأ من كابينة صاج محسوبة صح: لا ضيقة تخنق الأسلاك وتولّد حرارة، ولا ضخمة ترفع التكلفة بلا داعٍ. القاعدة الأساسية في الورشة هي رسم أماكن المكونات أولاً مع <strong>مجاري أسلاك + مسافات تبريد + فراغ ثني كابلات + 25% توسع مستقبلي</strong> ثم تثبيت الأبعاد <span dir="ltr">(H × W × D)</span>.
+    </p>
+
+    <div class="cad-svg-box">
+      {sizing_svg}
+    </div>
+
+    <div class="rule-grid-4" style="margin-top:8px">
+      <div class="info-card accent-border rule-box">
+        <h3>1. معادلة العرض (W) والارتفاع (H)</h3>
+        <ul>
+          <li><strong>العرض (<span dir="ltr">W</span>):</strong> مجموع عرض أكبر صف مكونات + <span dir="ltr">40–60 mm</span> لكل مجرى رأسي + <span dir="ltr">40 mm</span> هوامش جانبية + <strong>20%–25%</strong> توسع.</li>
+          <li><strong>الارتفاع (<span dir="ltr">H</span>):</strong> مجموع ارتفاع صفوف DIN والبارات + <span dir="ltr">50 mm</span> لكل مجرى أفقي + فراغ ثني كابلات سفلي (<span dir="ltr">150–250 mm</span>).</li>
+          <li><strong>قاعدة شكلية:</strong> في لوحات الجدار اجعل <span dir="ltr">H</span> أكبر من <span dir="ltr">W</span> بنسبة تقارب <span dir="ltr">1.25 – 1.4</span> لتسهيل توزيع الحرارة والدخول من أسفل.</li>
+        </ul>
+      </div>
+
+      <div class="info-card rule-box">
+        <h3>2. معادلة العمق (D) — أهم غلطة بالورشة!</h3>
+        <ul>
+          <li><strong>المعادلة:</strong> <span dir="ltr">D = 15 mm</span> (خلوص ظهر) + عمق أكبر مكوّن + <span dir="ltr">40–60 mm</span> خلوص للباب والأزرار.</li>
+          <li><strong>لوحات DOL / SDB / غلايات:</strong> يكفي عمق <span dir="ltr">180 – 200 mm</span>.</li>
+          <li><strong>ستار/دلتا · BMS · PLC:</strong> تحتاج <span dir="ltr">200 – 250 mm</span> للريليهات والمحولات والروزتات.</li>
+          <li><strong>VFD / سوفت ستارتر / ATS / PFC:</strong> تحتاج <span dir="ltr">300 – 400 mm</span> لعمق الجهاز وبارات النحاس والذراع الدوّار (<span dir="ltr">Rotary Handle</span>).</li>
+        </ul>
+      </div>
+
+      <div class="info-card rule-box">
+        <h3>3. سماكة الصاج ونوع التركيب والدهان</h3>
+        <ul>
+          <li><strong><span dir="ltr">1.0 – 1.2 mm</span>:</strong> علب صغيرة خفيفة (DB / غلايات / DOL حتى <span dir="ltr">500×400 mm</span>).</li>
+          <li><strong><span dir="ltr">1.5 mm</span>:</strong> القياسي لمعظم اللوحات الصناعية الحائطية (ستار/دلتا، ATS، VFD، BMS، PLC).</li>
+          <li><strong><span dir="ltr">2.0 mm</span>:</strong> اللوحات الأرضية (<span dir="ltr">Free-Standing</span>) مثل MDB وPFC وATS الكبيرة، مع قاعدة <span dir="ltr">Plinth 100 mm</span>.</li>
+          <li><strong>الصاجة الداخلية (Backplate):</strong> مجلفنة <span dir="ltr">2.0 mm</span> دائماً + دهان إلكتروستاتيك (<span dir="ltr">RAL 7035</span> قياسي / <span dir="ltr">RAL 3000</span> أحمر للحريق).</li>
+        </ul>
+      </div>
+
+      <div class="info-card warn-border rule-box">
+        <h3>4. درجة الحماية (IP) والتبريد والتهوية</h3>
+        <ul>
+          <li><strong><span dir="ltr">IP42</span>:</strong> داخل غرف كهرباء نظيفة ومكيّفة (SDB/DB مكتبية فقط).</li>
+          <li><strong><span dir="ltr">IP54</span>:</strong> القياسي لكل مصانعنا وورش الملابس والمغاسل (ضد التراب ورذاذ الماء + جوان مطاطي).</li>
+          <li><strong><span dir="ltr">IP55 / IP65</span>:</strong> للأماكن الخارجية المكشوفة والمزارع والآبار والغسيل بالماء.</li>
+          <li><strong>مسافات التبريد:</strong> اترك <span dir="ltr">10–15 سم</span> خلوص أعلى وأسفل كل VFD أو سوفت ستارتر، وركّب مراوح طرد بفلتر لأن <span dir="ltr">IP54</span> يحبس الحرارة!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout-navy" style="margin-top:8px">
+      <div class="callout-title">مثال حسابي سريع (لوحة ستار/دلتا 30 HP / 22 kW)</div>
+      <p>
+        • <strong>العرض:</strong> <span dir="ltr">KM1(55) + KM2(55) + KM3(45) + Int(15) + Duct×2(80) + Margins(80) = 330 mm</span> ← +20% توسع = <strong><span dir="ltr">400 mm</span></strong>.<br/>
+        • <strong>الارتفاع:</strong> <span dir="ltr">Q1(140) + KM(110) + F1(65) + Term(50) + Duct×3(120) + Bend(115) = 600 mm</span>.<br/>
+        • <strong>العمق:</strong> <span dir="ltr">15 + MCCB/KM(130) + Door(55) = 200–250 mm</span> ← المقاس المثالي: <strong><span dir="ltr">600×400×250 mm</span> (صاج <span dir="ltr">1.5 mm</span>، <span dir="ltr">IP54</span>)</strong>.
+      </p>
+    </div>
+  </div>
+  {page_footer("القسم 2 — دليل اختيار مقاس الصاج والأبعاد (H × W × D)", page_num)}
+</section>
+"""
+
+
+def build_enclosure_matrix_page(page_num: int = 8) -> str:
+    rows_data = [
+        ("01", "غلايات ومكاوي البخار (2–36 kW)", "500×400×200 (2–12 kW) · 600×400×250 (15–36 kW)", "1.2–1.5 mm · حائطي", "IP54 · مجرى 40×40", "حرارة داخلية عالية: أسلاك سيليكون + تهوية جانبية بفلتر"),
+        ("02", "التشغيل المباشر (DOL · 1.5–11 kW)", "400×300×200 (حتى 7.5 kW) · 500×400×200 (11 kW)", "1.2 mm · حائطي", "IP54 · مجرى 25×40", "عمق 200 mm يكفي لمفتاح الأوفرلود واللمبات 22mm"),
+        ("03", "ستار / دلتا (11–37 kW)", "600×400×250 (حتى 22 kW) · 700×500×250 (37 kW)", "1.5 mm · حائطي", "IP54 · مجرى 40×60", "حساب مساحة الـ 3 كونتاكتورات + الإنترلوك + تايمر KT"),
+        ("04", "السوفت ستارتر (15–75 kW)", "700×500×250 (حتى 37 kW) · 900×600×300 (75 kW)", "1.5 mm · حائطي/أرضي", "IP54 · مجرى 40×60", "ترك 10 سم أعلى/أسفل الجهاز + مروحة طرد وفلتر"),
+        ("05", "إنفرتر VFD اقتصادي (2.2–75 kW)", "800×600×300 (حتى 37 kW) · 1200×700×350 (75 kW)", "1.5 mm · حائطي/أرضي", "IP54 · 60×60 + 25×40", "مجرى منفصل لإشارات 4–20mA + مروحة طرد بثيرموستات"),
+        ("06", "VFD الفئة الأولى + Bypass", "1000×600×300 (حتى 37 kW) · 1400×800×400 (75 kW)", "1.5–2.0 mm · أرضي", "IP54 · 60×60 + 40×40", "مساحة إضافية لكونتاكتورَي KM-D و KM-BP وملف الخنق"),
+        ("07", "التحويل التلقائي ATS (63–800A)", "800×600×300 (63–250A) · 1200×800×400 (400–800A)", "1.5–2.0 mm · أرضي/حائطي", "IP54 · مجرى 60×60", "فراغ ثني كابلات الدخول/الخروج ≥ 200 mm أسفل اللوحة"),
+        ("08", "أتمتة PLC / HMI", "800×600×250 (صغيرة) · 1000×800×300 (خط إنتاج)", "1.5 mm · حائطي/أرضي", "IP54 · 40×60 + 25×40", "عمق كافٍ لشاشة HMI بالباب + مجرى مستقل لـ 24VDC"),
+        ("09", "التوزيع الرئيسية MDB (250–1600A)", "1800×800×400 (250–630A) · 2000×1000×600 (1600A)", "2.0 mm · أرضي + Plinth", "IP54 · مجاري/بارات", "قاعدة 100 mm + مساحة بارات خلفية وغطاء Polycarbonate"),
+        ("10", "التوزيع الفرعية SDB / DB", "600×400×180 (18–24 خط) · 800×600×200 (36–48 خط)", "1.2–1.5 mm · حائطي/دفن", "IP42 / IP54 · 40×40", "باب داخلي بغطاء أمان (Dead Front) + جدول دوائر"),
+        ("11", "إدارة المباني BMS / DDC", "700×500×200 (متوسطة) · 1000×700×250 (مركزية)", "1.5 mm · حائطي", "IP54 · 40×60 + 25×40", "ترتيب صفوف روزتات DI/DO/AI/AO بوضوح مع ترقيم النقاط"),
+        ("12", "واجهة إنذار الحريق (FACP Int.)", "500×400×200 (4–8 ريليه) · 600×500×250 (+بطاريات)", "1.5 mm · أحمر RAL3000", "IP54 · مجرى 25×40", "مساحة سفلية آمنة لبطاريتَي 12V الاحتياطيتين"),
+        ("13", "طلمبات مكافحة الحريق", "900×600×300 (جوكي/رئيسية) · 1200×800×350 (كبيرة)", "1.5–2.0 mm · أحمر RAL3000", "IP54 · مجرى 60×60", "دهان أحمر ناري معتمد + مساحة للذراع والمفاتيح والإنذار"),
+        ("14", "تحسين معامل القدرة PFC", "1200×600×400 (25–100 kVAR) · 1800×800×500 (300 kVAR)", "1.5–2.0 mm · أرضي", "IP54 مهوّاة · 60×60", "تهوية علوية/سفلية إجبارية + 400–500 mm عمق لملفات الخنق"),
+    ]
+    tr_html = "".join(
+        f"<tr><td class='c-num' dir='ltr'>{n}</td>"
+        f"<td><strong>{esc(name)}</strong></td>"
+        f"<td dir='ltr' class='mono-cell'>{esc(dims)}</td>"
+        f"<td>{esc(thick)}</td>"
+        f"<td dir='ltr' class='mono-cell'>{esc(ip)}</td>"
+        f"<td>{esc(note)}</td></tr>"
+        for n, name, dims, thick, ip, note in rows_data
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — جدول مقاسات الصاج الجاهز لجميع اللوحات الـ 14", page_num)}
+  <div class="content">
+    <div class="sec-kicker">ENCLOSURE DIMENSION MATRIX · جدول مقاسات الصاج العملي</div>
+    <h2 class="sec-title">المرجع السريع لمقاسات الصاج (H × W × D mm) والسماكة ودرجة الحماية لكل لوحة</h2>
+    <p class="lead">
+      الأبعاد التالية تمثّل مقاسات السوق المصري القياسية للوحات <strong>SH</strong> (شاملة خلوصات الأسلاك ومجاري الكابلات و20% فراغ احتياطي). عند طلب تصنيع العلبة من ورشة الصاج اذكر دائماً: <strong>الارتفاع × العرض × العمق + سماكة الصاج + سماكة الباك بليت + لون الدهان + درجة الـ IP</strong>.
+    </p>
+
+    <table class="data-table mini-table">
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:21%">اللوحة والمدى</th>
+          <th style="width:24%">الأبعاد الموصى بها (H×W×D mm)</th>
+          <th style="width:14%">السماكة والتركيب</th>
+          <th style="width:14%">IP + المجرى</th>
+          <th style="width:23%">ملاحظة التبريد / الفراغ</th>
+        </tr>
+      </thead>
+      <tbody>{tr_html}</tbody>
+    </table>
+
+    <div class="callout-orange" style="margin-top:8px">
+      <strong>أشهر 5 أخطاء عند طلب علبة الصاج (تجنبها تماماً!):</strong>
+      <div class="two-col" style="margin-top:4px; gap:8px; font-size:7.6pt; line-height:1.42;">
+        <ul style="margin:0; padding-right:14px;">
+          <li><strong>1) عمق ضيق مع الذراع الدوّار أو VFD:</strong> الباب يصطدم بالقاطع أو الإنفرتر ولا يُغلق!</li>
+          <li><strong>2) إهمال فراغ ثني الكابلات السفلي:</strong> كابلات 35–95 mm² تحتاج 180–250 mm أسفل الـ MCCB.</li>
+          <li><strong>3) نسيان اللون الأحمر RAL 3000:</strong> لوحات إنذار ومكافحة الحريق تُرفض استشارياً باللون الرمادي!</li>
+        </ul>
+        <ul style="margin:0; padding-right:14px;">
+          <li><strong>4) طلب IP54 مغلقة تماماً للـ VFD أو PFC بدون مروحة:</strong> يؤدي لفصل حراري متكرر وتلف المكثفات.</li>
+          <li><strong>5) اختيار علبة «على القدّ بالمللي»:</strong> لا يترك مجالاً لإضافة كونتاكتور أو ريليه مستقبلية أو فحص مريح.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {page_footer("القسم 2 — جدول مقاسات الصاج الجاهز لجميع اللوحات الـ 14", page_num)}
+</section>
+"""
+
+
+def _photo_strip_4(items: list[tuple[str, str]], height_mm: int = 21) -> str:
+    cards = "".join(
+        f'<div class="photo-card">'
+        f'<img src="{part_uri(slug)}" alt="{esc(caption)}" style="height:{height_mm}mm;" />'
+        f'<div class="photo-cap">{esc(caption)}</div>'
+        f'</div>'
+        for slug, caption in items
+    )
+    return f'<div class="photo-strip-4">{cards}</div>'
+
+
+def build_panel_hardware_part1_page(page_num: int = 10) -> str:
+    wires_rows = [
+        ("H07V-K (شعر مرن PVC)", "نحاس مجدول مرن · 70°C · 450/750V", "التسليك الداخلي لكل اللوحات (القوى والكنترول 0.75–95 mm²)", "متعدد الألوان — ماركة Elsewedy"),
+        ("سلك سيليكون حراري (SIAF)", "عزل سيليكون · حتى 180°C–200°C", "غلايات ومكاوي البخار، السخانات، والأفران فقط", "إلزامي لأن الـ PVC العادي يذوب!"),
+        ("كابلات قوى NYM / NYY / XLPE", "عزل مزدوج PVC أو XLPE (مسلح/عادي)", "تغذية اللوحة من المحول أو ربط اللوحة بالمواتير الميدانية", "XLPE يتحمل حرارة وأمبير أعلى"),
+        ("كابل شيلد مجدول (Shielded TP)", "زوج مجدول + جديلة نحاس/قصدير", "إشارات 4–20mA و0–10V وModbus RS-485 وPT100", "يُأرض الشيلد من طرف واحد فقط"),
+        ("كابل مقاوم للحريق (FR Cable)", "عزل Mica/LSZH · حتى 750–950°C", "تغذية لوحات إنذار الحريق وطلمبات مكافحة الحريق", "لون أحمر أو برتقالي قياسي"),
+        ("ضفيرة تأريض الباب (Earth Braid)", "نحاس مفلوق مرن بعراوي جاهزة", "ربط الباب الصاج بجسم اللوحة الرئيسي (PE)", "6 أو 10 mm² مرن ضد الكسر بالفتح"),
+        ("كابل VFD شيلد (CY / SY)", "3 فازات + PE متماثل + شيلد كثيف", "بين مخرج الإنفرتر (U-V-W) والمحرك الميداني", "يمنع تشويش PLC وحساسات الضغط"),
+    ]
+    bus_items = [
+        ("بارات النحاس الإلكتروليتي", "نحاس نقي 99.9% (مقصدَر أو عارٍ)", "توزيع التيار العالي داخل MDB وATS وPFC (> 125A)"),
+        ("بارات المشط (Comb Busbar)", "نحاس معزول 1P / 3P / 4P", "ربط صف قواطع MCB بسرعة ونظافة في لوحات SDB/DB"),
+        ("بارات N و PE المستقلة", "نحاس/صفر مثقبة بمسامير", "N معزولة عن الصاج تماماً · PE مربوطة مباشرة بجسم اللوحة"),
+        ("عوازل البوست (SM25–SM51)", "بوليستر مقوى بالألياف الحمراء", "تثبيت بارات النحاس وعزلها عن الصاجة الخلفية"),
+        ("الشيرنك الحراري (Heat Shrink)", "ألوان الفازات L1/L2/L3/N", "تغطية البارات وتمييز الفازات والحماية من التلامس"),
+        ("غطاء الأمان الشفاف", "Polycarbonate / Plexiglass", "واجهة شفافة أمام البارات تمنع الصعق أثناء الفتح"),
+        ("مسامير البارات (M8–M12)", "صلب 8.8 + وردة سوستة + صامولة", "ربط بمفتاح عزم (Torque Wrench) مع علامة قلم فحص"),
+    ]
+    amp_rows = [
+        ("15 × 3 mm", "45 mm²", "125 A", "160 A", "لوحات SDB وتوزيع صغير"),
+        ("20 × 5 mm", "100 mm²", "220 – 250 A", "320 A", "ATS 250A / MDB صغيرة"),
+        ("30 × 5 mm", "150 mm²", "320 – 400 A", "450 A", "MDB / ATS 400A / PFC"),
+        ("40 × 5 mm", "200 mm²", "450 – 500 A", "560 A", "لوحات مصانع متوسطة"),
+        ("40 × 10 mm", "400 mm²", "630 – 800 A", "850 A", "MDB 630–800A"),
+        ("50 × 10 mm", "500 mm²", "800 – 1000 A", "1050 A", "MDB 1000A رئيسية"),
+        ("60 × 10 mm", "600 mm²", "1000 – 1250 A", "1250 A", "توزيع مصنع كبير"),
+        ("2 × (50 × 10) mm", "1000 mm²", "1400 – 1600 A", "1650 A", "لوحات رئيسية ACB 1600A"),
+    ]
+    w_html = "".join(f"<tr><td><strong>{esc(a)}</strong></td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>" for a, b, c, d in wires_rows)
+    b_html = "".join(f"<tr><td><strong>{esc(a)}</strong></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in bus_items)
+    a_html = "".join(
+        f"<tr><td dir='ltr' class='mono-cell'><strong>{esc(a)}</strong></td><td dir='ltr'>{esc(b)}</td><td dir='ltr'><strong>{esc(c)}</strong></td><td dir='ltr'>{esc(d)}</td><td>{esc(e)}</td></tr>"
+        for a, b, c, d, e in amp_rows
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — موسوعة مكونات اللوحة (1): الأسلاك وبارات النحاس", page_num)}
+  <div class="content">
+    <div class="sec-kicker">PANEL HARDWARE ENCYCLOPEDIA · PART 1 OF 2</div>
+    <h2 class="sec-title">جميع أنواع الأسلاك والكابلات ومنظومة بارات النحاس داخل أي لوحة</h2>
+
+    <div class="sub-heading" style="margin-top:2px">1. أنواع الأسلاك والكابلات المستخدمة في ورش اللوحات</div>
+    <table class="data-table micro-table">
+      <thead>
+        <tr>
+          <th style="width:24%">نوع السلك / الكابل</th>
+          <th style="width:24%">المواصفة والعزل</th>
+          <th style="width:31%">أين يُستخدم؟</th>
+          <th style="width:21%">ملاحظة فنية مهمة</th>
+        </tr>
+      </thead>
+      <tbody>{w_html}</tbody>
+    </table>
+
+    {_photo_strip_4([
+        ("wires_flex", "أسلاك شعر مرن + سيليكون حراري"),
+        ("shielded_fr_braid", "كابل شيلد · مقاوم للحريق · ضفيرة أرضي"),
+        ("copper_busbar", "بارات نحاس إلكتروليتي + عوازل SM"),
+        ("comb_neutral_pe", "بارة مشط + بارات N و PE"),
+    ], height_mm=20)}
+
+    <div class="sub-heading" style="margin-top:5px">2. مكونات منظومة البارات والتوزيع الداخلي (Busbar System)</div>
+    <table class="data-table micro-table">
+      <thead>
+        <tr>
+          <th style="width:28%">المكوّن</th>
+          <th style="width:28%">الخامة / المقاس القياسي</th>
+          <th style="width:44%">الوظيفة داخل اللوحة</th>
+        </tr>
+      </thead>
+      <tbody>{b_html}</tbody>
+    </table>
+
+    <div class="sub-heading" style="margin-top:5px">3. جدول مقاسات بارات النحاس بالأمبير (داخل لوحة مغلقة IP54 عند 40°C)</div>
+    <table class="data-table micro-table">
+      <thead>
+        <tr>
+          <th style="width:20%">مقاس البارة (مم)</th>
+          <th style="width:14%">المساحة</th>
+          <th style="width:19%">تيار بارة واحدة (مغلقة)</th>
+          <th style="width:16%">في هواء حر</th>
+          <th style="width:31%">أشهر الاستخدامات</th>
+        </tr>
+      </thead>
+      <tbody>{a_html}</tbody>
+    </table>
+    <p class="table-note">* <strong>قاعدة الحساب السريعة للبارات:</strong> خُذ كثافة تيار <span dir="ltr">1.2 – 1.6 A/mm²</span> داخل اللوحة المغلقة (أو <span dir="ltr">2 A/mm²</span> في الهواء الحر)، وبارات النيوترال <span dir="ltr">N</span> عادة 50%–100% من مساحة الفازة (100% في أحمال الـ VFD والإضاءة LED). استخدم دائماً بارات مطلية قصدير أو شيرنك حراري.</p>
+  </div>
+  {page_footer("القسم 2 — موسوعة مكونات اللوحة (1): الأسلاك والكابلات وبارات النحاس", page_num)}
+</section>
+"""
+
+
+def build_panel_hardware_part2_page(page_num: int = 10) -> str:
+    mounting_rows = [
+        ("سكك DIN 35×7.5 / 35×15 mm", "صاج مجلفن مثقّب (طول 1 م / 2 م)", "تثبيت القواطع والكونتاكتورات والريليهات والروزتات"),
+        ("مجاري كابلات PVC (Ducts)", "25×40 · 40×60 · 60×60 · 80×80 mm", "تنظيم وتغطية الأسلاك بامتلاء لا يتجاوز 70% للتهوية"),
+        ("روزتات DIN (Terminals)", "2.5 · 4 · 6 · 10 · 16 · 35 · 70 mm²", "نقطة فصل آمنة بين أسلاك الورشة وكابلات الميدان"),
+        ("ملحقات الروزتات", "End Clamps · End Plates · Jumpers", "تثبيت ومنع انزلاق الروزتات وعمل كباري التوزيع"),
+        ("روزتات خاصة (اختيارية)", "فيوزية (Fuse) · أرضي (PE) · قصر CT", "حماية إشارات القياس وقصر محولات التيار أثناء الصيانة"),
+        ("جلاندات كابلات (IP68)", "PG9–PG48 أو Metric M16–M63", "تثبيت الكابل بأسفل اللوحة ومنع دخول التراب والماء"),
+    ]
+    term_rows = [
+        ("فيرولات معزولة (Bootlace)", "مفردة 0.5–16 mm² · مزدوجة Twin", "تغطية شعيرات السلك المرن — ممنوع ربط شعر مكشوف!"),
+        ("عراوي نحاس هيدروليك (Lugs)", "16 · 25 · 35 · 50 · 70 · 95 – 240 mm²", "كبس كابلات القوى والبارات بمكبس هيدروليكي سداسي"),
+        ("ترامل شوكة وحلقة معزولة", "أحمر (1.5) · أزرق (2.5) · أصفر (6 mm²)", "ربط الروزتات المساميرية والأزرار واللمبات بالباب"),
+        ("أرقام أسلاك (Wire Markers)", "حلقات PVC مرقّمة أو طابعة حرارية", "ترقيم طرفَي كل سلك مطابقاً لمخطط As-Built"),
+        ("تيب وتيكيتات (Nameplates)", "تيكيتات أكريليك محفورة + تحذير 380V", "تعريف كل قاطع ولمبة ومفتاح بالباب بالعربي/الإنجليزي"),
+        ("الأفيز والقواعد والسوستة", "Cable Ties · Sticky Bases · Spiral Wrap", "حزم الأسلاك وعبورها من الصاجة للباب بدون احتكاك"),
+    ]
+    door_rows = [
+        ("لمبات بيان 22mm (LED)", "أخضر RUN · أحمر PWR/FIRE · أصفر TRIP", "بيان حالة اللوحة بجهد 220VAC أو 24VDC"),
+        ("أزرار تشغيل وإيقاف وطوارئ", "START (NO) · STOP (NC) · E-Stop (فطر)", "أوامر التشغيل السريعة مع زر طوارئ قفل ميكانيكي"),
+        ("مفاتيح اختيار (Selectors)", "2-Pos (Man/Auto) · 3-Pos (H-O-A)", "التحويل بين التشغيل اليدوي والأوتوماتيك أو Bypass"),
+        ("أجهزة قياس الباب", "فولت/أمبير رقمي · Analyzer · CT 5A", "مراقبة الجهد والتيار ومعامل القدرة دون فتح اللوحة"),
+        ("مراوح طرد + فلاتر + Louver", "120×120 · 150×150 · 250×250 mm", "دخول هواء مفلتر من الأسفل وطرد الساخن من الأعلى"),
+        ("ثيرموستات اللوحة + سخان", "0–60°C (NO للمروحة / NC للسخان)", "تشغيل التبريد عند 35°C ومنع تكثّف الرطوبة شتاءً"),
+        ("جيب مخطط الباب (Pocket)", "بلاستيك A4 لاصق بالباب من الداخل", "حفظ مخطط As-Built وجدول الدوائر وتقرير الاختبار"),
+    ]
+    def _tbl(rows: list[tuple[str, str, str]]) -> str:
+        return "".join(f"<tr><td><strong>{esc(a)}</strong></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in rows)
+
+    ferrules = [
+        ("0.5 mm²", "أبيض", "#FFFFFF", "#0F233C"),
+        ("0.75 mm²", "رمادي", "#94A3B8", "#FFFFFF"),
+        ("1.0 mm²", "أحمر", "#DC2626", "#FFFFFF"),
+        ("1.5 mm²", "أسود", "#1E293B", "#FFFFFF"),
+        ("2.5 mm²", "أزرق", "#2563EB", "#FFFFFF"),
+        ("4.0 mm²", "رمادي فاتح", "#64748B", "#FFFFFF"),
+        ("6.0 mm²", "أصفر", "#EAB308", "#0F233C"),
+        ("10 mm²", "أحمر غامق", "#991B1B", "#FFFFFF"),
+        ("16 mm²", "أزرق داكن", "#1E3A8A", "#FFFFFF"),
+    ]
+    ferrule_chips = "".join(
+        f'<div class="ferrule-chip" style="background:{bg};color:{fg};border-color:#94A3B8;">'
+        f'<strong dir="ltr">{esc(sz)}</strong><span>{esc(col_ar)}</span></div>'
+        for sz, col_ar, bg, fg in ferrules
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — موسوعة مكونات اللوحة (2): التثبيت والنهايات والباب", page_num)}
+  <div class="content">
+    <div class="sec-kicker">PANEL HARDWARE ENCYCLOPEDIA · PART 2 OF 2</div>
+    <h2 class="sec-title">مكونات التثبيت والروزتات والنهايات والترقيم وإكسسوارات الباب والتهوية</h2>
+
+    <div class="sub-heading" style="margin-top:1px">1. خامات التثبيت الداخلي والتنظيم وإدخال الكابلات</div>
+    <table class="data-table micro-table">
+      <thead><tr><th style="width:28%">المكوّن</th><th style="width:30%">المقاسات الشائعة بالورشة</th><th style="width:42%">الوظيفة والمعيار</th></tr></thead>
+      <tbody>{_tbl(mounting_rows)}</tbody>
+    </table>
+
+    {_photo_strip_4([
+        ("din_duct", "سكة DIN 35mm + مجرى PVC"),
+        ("terminals_glands", "روزتات DIN + جلاندات IP68"),
+        ("ferrules_markers", "فيرولات + أرقام أسلاك + ترامل"),
+        ("copper_lugs", "عراوي نحاس + أفيز + سوستة"),
+    ], height_mm=18)}
+
+    <div class="sub-heading" style="margin-top:4px">2. خامات النهايات والكبس والترقيم (Terminations &amp; ID)</div>
+    <table class="data-table micro-table">
+      <thead><tr><th style="width:28%">المكوّن</th><th style="width:30%">المقاسات والأنواع</th><th style="width:42%">الوظيفة والمعيار</th></tr></thead>
+      <tbody>{_tbl(term_rows)}</tbody>
+    </table>
+
+    <div class="ferrule-strip" style="margin-top:4px; padding:3.5px 6px;">
+      <div class="ferrule-title" style="margin-bottom:2.5px; font-size:6.9pt;">دليل ألوان الفيرولات القياسي (DIN 46228-4 — اعرفه من اللون فوراً!)</div>
+      <div class="ferrule-grid">{ferrule_chips}</div>
+    </div>
+
+    <div class="sub-heading" style="margin-top:4px">3. إكسسوارات الباب والقياس والتهوية والتوثيق</div>
+    <table class="data-table micro-table">
+      <thead><tr><th style="width:28%">المكوّن</th><th style="width:30%">الأنواع والمقاسات</th><th style="width:42%">الوظيفة والمعيار</th></tr></thead>
+      <tbody>{_tbl(door_rows)}</tbody>
+    </table>
+
+    {_photo_strip_4([
+        ("lamps_buttons", "لمبات بيان 22mm · أزرار · E-Stop"),
+        ("meter_ct", "محلل الشبكة + محول تيار CT"),
+        ("fan_filter", "مروحة طرد + فلتر هواء بغطاء"),
+        ("thermostat_pocket", "ثيرموستات + سخان منع رطوبة"),
+    ], height_mm=18)}
+
+    <div class="callout-slate" style="margin-top:4px; padding:4.5px 8px; font-size:7pt;">
+      <strong>قائمة إكسسوارات ثابتة لكل مقايسة:</strong> احسب بند الإكسسوارات (صاج + مجاري + DIN + روزتات + أسلاك + فيرولات + لمبات/أزرار + جلاندات + مروحة/فلتر) بنسبة <strong>12%–18%</strong> من تكلفة المكونات الأساسية.
+    </div>
+  </div>
+  {page_footer("القسم 2 — موسوعة مكونات اللوحة (2): التثبيت والنهايات والباب والتهوية", page_num)}
+</section>
+"""
+
+
+def build_fasteners_bolts_page(page_num: int = 12) -> str:
+    items = [
+        ("hex_bolt_88", "M8 – M12 · Grade 8.8 / Brass", "مسامير سداسية للبارات (Hex Bolts)", "مسامير صلب مجلفن درجة 8.8 أو نحاس أصفر لربط بارات النحاس وعراوي الكابلات الكبيرة بتحمل شد عالٍ.", "وصلات بارات MDB وATS وPFC (>125A)"),
+        ("washers_set", "Flat · Spring · Belleville · Star", "الورد المسطحة والسوستة والمشرشرة", "تمنع فك المسامير بالاهتزاز والحرارة؛ الوردة المشرشرة (Star) تخدش دهان الصاج لضمان تأريض حقيقي.", "جميع مسامير البارات وتأريض جسم اللوحة"),
+        ("insulator_stud", "SM25–SM51 · Earth Stud M6/M8", "جوايط عوازل البارات ومسامير التأريض", "عازل بوليستر أحمر بجويط داخلي لحمل البارات، ومسمار تأريض نحاس ملحوم بالصاج والباب.", "لوحات التوزيع MDB / SDB / ATS"),
+        ("wall_anchor", "Steel Anchor M8 – M10", "خوابير ومسامير تثبيت الحائط (Anchors)", "مسامير تمدد حديد (إكسبانشن) لتحمل وزن اللوحة الثقيلة على الخرسانة أو الطوب دون سقوط.", "تثبيت اللوحات الحائطية في الموقع"),
+        ("tek_screw", "M4.2 × 13 mm · Self-Drilling", "مسامير صاج سيلف دريل / تيكس (Tek)", "تحفر وتثبّت مباشرة في الصاج بدون بنطة؛ رأس بومبيه (Pan) أو سداسي لتثبيت السكك والمجاري.", "تثبيت سكك DIN ومجاري الكابلات بالباك بليت"),
+        ("machine_screw", "M4 – M6 · Stainless / Zinc", "مسامير قلاووظ ماشين (Machine Screws)", "تُستخدم مع صامولة ووردة أو قلاووظ جاهز لتثبيت المكونات الثقيلة (MCCB / VFD / المحولات).", "تثبيت القواطع والإنفرتر والمراوح بالصاج"),
+        ("countersunk_rivet", "M4/M5 CSK · Rivet 3.2–4.8mm", "مسامير رأس غاطس + برشام (Pop Rivets)", "الغاطس يختفي بمستوى السطح لعدم إعاقة الباب أو الفلتر، والبرشام لتثبيت التيكتات والمفصلات الدائم.", "تيكيتات الباب، الفلاتر، والأغطية الداخلية"),
+        ("cage_nut", "M6 Spring-Steel + Nylon Washer", "صواميل قفصية للراكات (Cage Nuts)", "صامولة مربعة بكليبس زنبركي تدخل في الفتحات المربعة للراكات لتثبيت معدات الـ PLC والـ BMS.", "راكات وأجهزة PLC / BMS / الشبكات"),
+    ]
+    torque_rows = [
+        ("M6", "8 – 10 N·m", "قواطع صغيرة وبارات N/PE"),
+        ("M8", "18 – 22 N·m", "بارات 20×5 و 30×5 وعراوي 25–70 mm²"),
+        ("M10", "35 – 42 N·m", "بارات 40×10 و 50×10 وعراوي 95–185 mm²"),
+        ("M12", "60 – 70 N·m", "بارات رئيسية ≥ 800A–1600A"),
+    ]
+    t_html = "".join(
+        f"<tr><td dir='ltr' class='mono-cell'><strong>{esc(sz)}</strong></td>"
+        f"<td dir='ltr' class='c-price'>{esc(tq)}</td>"
+        f"<td>{esc(us)}</td></tr>"
+        for sz, tq, us in torque_rows
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — دليل أنواع المسامير والبراغي والورد في تجميع اللوحات", page_num)}
+  <div class="content">
+    <div class="sec-kicker">FASTENERS, BOLTS &amp; WASHERS GUIDE · دليل المسامير الكامل</div>
+    <h2 class="sec-title">أنواع المسامير والصواميل والورد والبرشام المستخدمة داخل وخارج اللوحة</h2>
+    <p class="lead">
+      اختيار المسمار والوردة الخطأ سبب رئيسي لسخونة وصلات البارات وفك المكونات مع الاهتزاز. احفظ الأنواع الـ 8 التالية واستخدم دائماً <strong>مفتاح عزم (Torque Wrench)</strong> مع علامة فحص (<span dir="ltr">Torque Mark</span>) على مسامير البارات الرئيسية.
+    </p>
+    <div class="fastener-grid">
+      {_render_glossary_cards(items)}
+    </div>
+
+    <div class="two-col" style="margin-top:6px;">
+      <div>
+        <div class="sub-heading" style="margin:0 0 3px;">جدول عزوم الربط القياسية لبارات النحاس (Grade 8.8)</div>
+        <table class="data-table micro-table">
+          <thead><tr><th style="width:18%">المسمار</th><th style="width:28%">عزم الربط</th><th style="width:54%">أين يُطبق؟</th></tr></thead>
+          <tbody>{t_html}</tbody>
+        </table>
+      </div>
+      <div class="callout-navy" style="padding:6px 9px; align-self:stretch;">
+        <div class="callout-title" style="font-size:8pt;">3 قواعد ذهبية لمسامير وتأريض الورشة</div>
+        <p style="font-size:7.1pt; line-height:1.4;">
+          • <strong>ترتيب ربط البارات:</strong> رأس المسمار ← وردة مسطحة ← بارة + عروة ← وردة مسطحة ← وردة سوستة (أو بيلفيل) ← صامولة.<br/>
+          • <strong>سر الوردة المشرشرة (Star Washer):</strong> ضعها أسفل صامولة التأريض <strong>لتخترق طبقة الدهان الإلكتروستاتيك</strong> وتعطي اتصالاً معدنياً حقيقياً.<br/>
+          • <strong>الخامة المناسبة للبيئة:</strong> صلب مجلفن بالداخل · ستانلس <span dir="ltr">304</span> للمغاسل والرطوبة · نحاس أصفر للتيارات العالية جداً.
+        </p>
+      </div>
+    </div>
+  </div>
+  {page_footer("القسم 2 — دليل أنواع المسامير والبراغي والورد وعزوم الربط", page_num)}
+</section>
+"""
+
+
+def build_wire_sizing_rules_page(page_num: int = 11) -> str:
+    amp_rows = [
+        ("0.5 mm²", "3 – 5 A", "— (فيوز إشارة)", "فيرول 0.5", "إشارات تماثلية 4–20mA / 0–10V / PT100 (شيلد)"),
+        ("0.75 mm²", "6 – 8 A", "فيوز 2A – 4A", "فيرول 0.75", "كنترول 24VDC (PLC / BMS / واجهة إنذار الحريق)"),
+        ("1.0 mm²", "10 – 12 A", "MCB / فيوز 6A", "فيرول 1.0", "كنترول 220VAC وبوبينات الكونتاكتورات ولمبات الباب"),
+        ("1.5 mm²", "15 – 18 A", "MCB 10A – 16A", "فيرول 1.5", "الإضاءة، كنترول ثقيل، محركات حتى 3 kW (4 HP)"),
+        ("2.5 mm²", "21 – 25 A", "MCB 16A – 20A", "فيرول 2.5", "برايز، محولات تيار CT (إلزامي!)، محركات حتى 5.5 kW"),
+        ("4.0 mm²", "28 – 34 A", "MCB 25A – 32A", "فيرول 4", "محركات 7.5 kW، تكييفات، سخانات غلايات حتى 18 kW"),
+        ("6.0 mm²", "36 – 44 A", "MCB / MCCB 32–40A", "فيرول 6", "محركات 11 kW، مخارج غلايات 24 kW، لوحات DB فرعية"),
+        ("10 mm²", "50 – 60 A", "MCCB 50A – 63A", "فيرول 10", "محركات 15–22 kW، سخانات 36 kW، ATS 63A"),
+        ("16 mm²", "68 – 80 A", "MCCB 63A – 80A", "عروة 16 / فيرول", "محركات 30 kW، ATS 100A، تأريض رئيسي حتى 35 mm²"),
+        ("25 mm²", "89 – 105 A", "MCCB 100A", "عروة نحاس 25", "محركات 37 kW، مغذيات SDB متوسطة، PFC 50 kVAR"),
+        ("35 mm²", "110 – 130 A", "MCCB 125A", "عروة نحاس 35", "محركات 45–55 kW، ATS 125A، PFC 75 kVAR"),
+        ("50 mm²", "134 – 160 A", "MCCB 160A", "عروة نحاس 50", "محركات 75 kW، ATS 160A، كابلات MDB فرعية"),
+        ("70 – 95 mm²", "170 – 240 A", "MCCB 200 – 250A", "عروة نحاس 70/95", "مغذيات رئيسية (فوق 250A يُفضّل بارات نحاس)"),
+    ]
+    rows_html = "".join(
+        f"<tr><td dir='ltr' class='mono-cell'><strong>{esc(a)}</strong></td>"
+        f"<td dir='ltr'><strong>{esc(b)}</strong></td>"
+        f"<td dir='ltr'>{esc(c)}</td>"
+        f"<td>{esc(d)}</td>"
+        f"<td>{esc(e)}</td></tr>"
+        for a, b, c, d, e in amp_rows
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — دليل اختيار مقطع السلك (كم مللي؟) وجدول السعة", page_num)}
+  <div class="content">
+    <div class="sec-kicker">WIRE GAUGE SELECTION · إزاي تحدد كام مللي لكل خط</div>
+    <h2 class="sec-title">القاعدة الهندسية لاختيار مقطع السلك النحاس (mm²) داخل وخارج اللوحة</h2>
+
+    <div class="rule-grid-4" style="margin-bottom:6px">
+      <div class="info-card rule-box">
+        <h3>1. احسب تيار الحمل (FLA)</h3>
+        <ul>
+          <li>محرك 3 فاز: <span dir="ltr">I ≈ kW × 1.9 A</span></li>
+          <li>سخان 3 فاز: <span dir="ltr">I ≈ kW × 1.52 A</span></li>
+          <li>سخان 1 فاز: <span dir="ltr">I ≈ kW × 4.55 A</span></li>
+        </ul>
+      </div>
+      <div class="info-card accent-border rule-box">
+        <h3>2. اضرب في معامل الأمان</h3>
+        <ul>
+          <li>أحمال مستمرة (غلايات/مكثفات): <strong>× 1.25 – 1.35</strong></li>
+          <li>للمكثفات PFC: <strong>× 1.43</strong> (التوافقيات)</li>
+          <li>جو مصر (45°C): خذ مقاساً أعلى عند الحافة!</li>
+        </ul>
+      </div>
+      <div class="info-card rule-box">
+        <h3>3. طابق القاطع مع السلك</h3>
+        <ul>
+          <li>القاعدة المقدسة: <strong dir="ltr">I_load ≤ I_breaker ≤ I_wire</strong></li>
+          <li>لا تركّب أبداً قاطع <span dir="ltr">32A</span> على سلك <span dir="ltr">2.5 mm²</span> لأن السلك سيحترق قبل أن يفصل القاطع!</li>
+        </ul>
+      </div>
+      <div class="info-card warn-border rule-box">
+        <h3>4. راجع هبوط الجهد (ΔV)</h3>
+        <ul>
+          <li>داخل اللوحة (أقل من متر): لا يهم الهبوط.</li>
+          <li>للمحرك الميداني (&gt; 30 م): ارفع مقاساً أو اثنين ليبقى الهبوط <strong>≤ 3%</strong> للإضاءة و<strong>≤ 5%</strong> للمحركات.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-heading" style="margin-top:2px">جدول سعة الأسلاك النحاس (PVC داخل لوحة / مواسير عند ~40°C) والقاطع والفيرول المناسب</div>
+    <table class="data-table mini-table">
+      <thead>
+        <tr>
+          <th style="width:14%">المقطع (mm²)</th>
+          <th style="width:15%">الأمبير الآمن</th>
+          <th style="width:18%">القاطع المناسب</th>
+          <th style="width:16%">الفيرول / العروة</th>
+          <th style="width:37%">الاستخدام النموذجي في لوحات SH</th>
+        </tr>
+      </thead>
+      <tbody>{rows_html}</tbody>
+    </table>
+
+    <div class="two-col" style="margin-top:7px">
+      <div class="callout-navy" style="padding:7px 10px;">
+        <div class="callout-title" style="font-size:8.4pt;">قاعدة حساب سلك التأريض الوقائي (PE — IEC 60364)</div>
+        <p style="font-size:7.6pt; line-height:1.45;">
+          • فازة <strong dir="ltr">S ≤ 16 mm²</strong> ← الأرضي <strong>يساويها (<span dir="ltr">PE = S</span>)</strong>.<br/>
+          • فازة <strong dir="ltr">16 &lt; S ≤ 35 mm²</strong> ← الأرضي <strong><span dir="ltr">16 mm²</span></strong>.<br/>
+          • فازة <strong dir="ltr">S &gt; 35 mm²</strong> ← الأرضي <strong>نصف الفازة (<span dir="ltr">PE = S / 2</span>)</strong>.
+        </p>
+      </div>
+      <div class="callout-orange" style="padding:7px 10px; font-size:7.6pt; line-height:1.45;">
+        <strong>قاعدتان ذهبيتان لا تُكسران أبداً في الورشة:</strong><br/>
+        • <strong>أسلاك محول التيار (CT: S1–S2):</strong> <span dir="ltr">2.5 mm²</span> إلزامياً (حتى لو التيار 5A!) لتقليل الفقد وعدم خطأ القراءة — ولا يُفتح طرفا الـ CT أبداً تحت حمل!<br/>
+        • <strong>سلك دوائر ستار/دلتا الفرعي:</strong> الكابل من Q1 لـ KM1/KM2 يحمل <strong>0.58 × FLA</strong> فقط، وليس تيار الخط الكامل!
+      </div>
+    </div>
+  </div>
+  {page_footer("القسم 2 — دليل اختيار مقطع السلك (كم مللي؟) وجدول السعة الكامل", page_num)}
+</section>
+"""
+
+
+def build_wire_per_panel_page(page_num: int = 12) -> str:
+    zones_svg = render_wire_zones_svg()
+    panel_wires = [
+        ("01", "غلايات ومكاوي البخار (2–36 kW)", "1 فاز: 2.5–4 mm² · 3 فاز: 4–10 mm² (سيليكون حراري 180°C!)", "1.0–1.5 mm² (أحمر C1–C4 / أزرق N)", "PT100 + WLR: 0.75 mm² (شيلد بعيد عن السخان)", "PE ≥ 2.5–6 mm² · ممنوع سلك PVC بجانب السخان"),
+        ("02", "التشغيل المباشر (DOL · 1.5–11 kW)", "1.5 mm² (≤3 kW) · 2.5 (5.5) · 4 (7.5) · 6 (11 kW)", "1.0 mm² (C1–C5 + Latch 13–14)", "عوامة/برشر: 1.0–1.5 mm²", "PE = نفس مقطع الفازة · ترقيم طرفَي كل سلك"),
+        ("03", "ستار / دلتا (11–37 kW)", "دخل Q1: 6–25 mm² · فروع KM1/2/3: 4–16 mm² (0.58×FLA)", "1.0 mm² (تايمر KT + إنترلوك)", "مفاتيح خارجية: 1.0 mm²", "PE = 6–16 mm² · 6 أسلاك مرقّمة للمحرك U1..V2"),
+        ("04", "السوفت ستارتر (15–75 kW)", "6–10 mm² (15–22 kW) · 16–25 (30–37) · 35–50 (55–75 kW)", "1.0 mm² (DI1 / TOR / FAULT)", "مروحة + ثيرموستات: 1.0 mm²", "PE = 10–25 mm² · Bypass بنفس مقاس مسار القوى"),
+        ("05", "إنفرتر VFD اقتصادي (2.2–75 kW)", "2.5–6 mm² (≤11 kW) · 10–25 (≤37) · 35–50 (≤75 kW)", "0.75–1.0 mm² (أمر تشغيل + RO)", "4–20mA / RS-485: 0.5–0.75 mm² شيلد", "PE = 4–25 mm² · فصل مجرى الشيلد ≥15 سم عن القوى"),
+        ("06", "VFD الفئة الأولى + Bypass", "نفس مقاسات VFD + فرع Bypass كامل (6–50 mm²)", "1.0 mm² (مفتاح S1 + إنترلوك NC)", "4–20mA + Modbus: 0.5–0.75 mm² شيلد", "PE = 10–25 mm² · تأريض الشيلد عند جسم الـ VFD"),
+        ("07", "التحويل التلقائي ATS (63–800A)", "10–16 mm² (63–100A) · 35–95 (125–250A) · بارات (≥400A)", "1.0–1.5 mm² (متحكم + إنترلوك)", "قياس فيوزات: 1.5 mm² · شاحن بطارية: 2.5 mm²", "PE = 16–50 mm² · N بنفس قدرة الفازة دائماً"),
+        ("08", "أتمتة PLC / HMI", "تغذية 220VAC لـ SMPS: 1.5 mm² · مخارج ريليه: 1.5–2.5 mm²", "0.75–1.0 mm² (24VDC أزرق داكن)", "DI/AI/RS-485: 0.5–0.75 mm² شيلد", "PE = 2.5 mm² + فصل مجرى 24V عن 220/380VAC"),
+        ("09", "التوزيع الرئيسية MDB (250–1600A)", "بارات نحاس 20×5 حتى 2×(50×10) mm (انظر ص 10)", "1.0 mm² (لمبات R/S/T + قياس فولت)", "CT (S1–S2): 2.5 mm² إلزامي!", "بارة PE رئيسية = 50% من بارة الفازة + ضفيرة باب"),
+        ("10", "التوزيع الفرعية SDB / DB", "دخل Q0: 10–50 mm² · إضاءة 1.5–2.5 · برايز 2.5–4 · AC: 4–16", "1.0 mm² (لمبات بيان/مراقبة)", "— (أو SPD: 6–10 mm² قصير جداً)", "بارة N معزولة بعد كل RCCB + بارة PE مستقلة"),
+        ("11", "إدارة المباني BMS / DDC", "تغذية 230VAC للمحولات: 1.5 mm² · تغذية 24VAC: 1.5 mm²", "0.75–1.0 mm² (ريليهات K1–K4)", "AI/AO (0–10V/NTC)/BACnet: 0.5–0.75 شيلد", "PE = 2.5 mm² · ترقيم مطابق 100% لـ Point Schedule"),
+        ("12", "واجهة إنذار الحريق (FACP Int.)", "تغذية 230VAC + شاحن: 1.5 mm² (كابل مقاوم للحريق FR)", "0.75–1.0 mm² (مصفوفة 24VDC)", "دخل FACP + بطاريات 24V: 1.5 mm² FR", "PE = 2.5 mm² · لون أحمر RAL 3000 + مقاومات EOL"),
+        ("13", "طلمبات مكافحة الحريق", "جوكي: 2.5–4 mm² · رئيسية: 6–50 mm² (كابل FR/مقاوم للحرارة)", "1.0–1.5 mm² (Latch دائم!)", "مفاتيح ضغط 8/7/6 bar: 1.0–1.5 mm²", "PE = 6–25 mm² · خط تغذية مستقل قبل القاطع العمومي"),
+        ("14", "تحسين معامل القدرة PFC", "بارات/كابلات × 1.43: 6 mm² (10 kVAR) · 10 (15) · 16–25 (25 kVAR)", "1.0 mm² (منظم PF → KMC)", "CT (S1–S2): 2.5 mm² إلزامي + ثيرموستات 1.0", "PE = 10–25 mm² · تأريض أجسام جميع المكثفات"),
+    ]
+    pw_html = "".join(
+        f"<tr><td class='c-num' dir='ltr'>{n}</td>"
+        f"<td><strong>{esc(name)}</strong></td>"
+        f"<td>{esc(pwr)}</td>"
+        f"<td>{esc(ctrl)}</td>"
+        f"<td>{esc(sig)}</td>"
+        f"<td>{esc(pe)}</td></tr>"
+        for n, name, pwr, ctrl, sig, pe in panel_wires
+    )
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — خريطة مقاسات الأسلاك (كم مللي؟) لكل لوحة من الـ 14", page_num)}
+  <div class="content">
+    <div class="sec-kicker">PER-PANEL WIRE SCHEDULE · كل لوحة تاخد سلك كام مللي</div>
+    <h2 class="sec-title">جدول التسليك العملي الجاهز لجميع اللوحات الـ 14 (قوى · كنترول · إشارات · أرضي)</h2>
+
+    <div class="cad-svg-box" style="margin-bottom:6px">
+      {zones_svg}
+    </div>
+
+    <table class="data-table mini-table">
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:19%">اللوحة</th>
+          <th style="width:24%">سلك القوى (mm² + النوع)</th>
+          <th style="width:16%">الكنترول (mm²)</th>
+          <th style="width:17%">حساسات / قياس / CT</th>
+          <th style="width:20%">التأريض PE وملاحظة حاسمة</th>
+        </tr>
+      </thead>
+      <tbody>{pw_html}</tbody>
+    </table>
+
+    <div class="callout-navy" style="margin-top:6px; padding:7px 10px;">
+      <div class="callout-title" style="font-size:8.3pt;">خلاصة سريعة تجهّز بيها مشتريات أي لوحة في دقيقة</div>
+      <p style="font-size:7.5pt; line-height:1.42;">
+        في أي لوحة تحكم عادية ستحتاج غالباً 3 لفّات ثابتة بالورشة: <strong><span dir="ltr">0.75 mm²</span></strong> (إشارات 24V/PLC/BMS) · <strong><span dir="ltr">1.0–1.5 mm²</span></strong> (كنترول 220V أحمر وأزرق) · <strong><span dir="ltr">2.5 mm²</span></strong> (محولات التيار CT والبرايز والقدرات الصغيرة) — ثم تضيف مقاس القوى المناسب (<span dir="ltr">4–50 mm²</span>) أو السيليكون الحراري للغلايات أو البارات النحاسية للوحات الأعلى من <span dir="ltr">250A</span>.
+      </p>
+    </div>
+  </div>
+  {page_footer("القسم 2 — خريطة مقاسات الأسلاك (كم مللي؟) لكل لوحة من اللوحات الـ 14", page_num)}
+</section>
+"""
+
+
+def build_workshop_tools_page(page_num: int = 13) -> str:
+    return f"""
+<section class="page">
+  <div class="accent-bar-rtl"></div>
+  {page_header("القسم 2 — تجهيز الورشة: العُدد والأدوات والسلامة", page_num)}
   <div class="content">
     <div class="sec-kicker">SECTION 02 · WORKSHOP TOOLS &amp; SAFETY</div>
     <h2 class="sec-title">ما الذي تحتاجه لتأسيس ورشة تجميع لوحات ومكاوي بخار احترافية؟</h2>
@@ -420,13 +1075,14 @@ def build_workshop_tools_page() -> str:
       <strong>خامات استهلاكية يجب توفرها دائماً في الورشة:</strong> سكك DIN 35mm · مجاري كابلات (25×40 و 40×60 و 60×60) · علب فيرولات ملونة (0.75 إلى 16 mm²) · عراوي نحاس · أفيز بلاستيك (Cable Ties) · قواعد تثبيت أفيز · روزتات DIN مع End Clamps · سلك سويدي مرن (شعر) بألوان الكنترول والقوى + سلك سيليكون حراري للغلايات.
     </div>
   </div>
-  {page_footer("القسم 2 — تجهيز الورشة والعُدد وأجهزة القياس والسلامة", 6)}
+  {page_footer("القسم 2 — تجهيز الورشة والعُدد وأجهزة القياس والسلامة", page_num)}
 </section>
 """
 
 
 def build_product_pages(product: dict, page_a: int) -> str:
     page_b = page_a + 1
+    page_c = page_a + 2
     main_img = pub_uri(product["main_img"])
     extra_html = ""
     if product["extra_imgs"]:
@@ -530,14 +1186,104 @@ def build_product_pages(product: dict, page_a: int) -> str:
   {page_footer(f"المنتج {product['num']}: {product['title_ar']} — مخطط التوصيل والاختبار والأعطال", page_b)}
 </section>
 """
-    return html_a + html_b
+
+    ab = ASBUILT_BY_ID[product["id"]]
+    term_rows = "".join(
+        f"<tr><td class='term-id' dir='ltr'>{esc(t)}</td>"
+        f"<td class='wire-id' dir='ltr'>{esc(w)}</td>"
+        f"<td>{esc(frm)}</td>"
+        f"<td><strong>{esc(to)}</strong></td></tr>"
+        for t, w, frm, to in ab["terminals"]
+    )
+    trace_rows = "".join(
+        f"<div class='trace-row'><span class='trace-lbl'>{esc(lbl)}:</span> "
+        f"<span class='trace-val'>{esc(val)}</span></div>"
+        for lbl, val in ab["trace_steps"]
+    )
+
+    html_c = f"""
+<section class="page cad-page">
+  <div class="accent-bar-rtl"></div>
+  {page_header(f"المنتج {product['num']} — الرسم الهندسي التنفيذي (As-Built · {ab['dwg_no']})", page_c)}
+  <div class="content">
+    <div class="cad-frame">
+      <div class="cad-svg-box">
+        {ab['schematic_svg']}
+      </div>
+
+      <div class="asbuilt-mid">
+        <div class="term-panel">
+          <div class="mini-head">جدول أطراف التوصيل (Terminal Strip Schedule — منين لـ فين)</div>
+          <table class="data-table term-table">
+            <thead>
+              <tr>
+                <th style="width:16%">الطرف</th>
+                <th style="width:17%">السلك</th>
+                <th style="width:32%">قادم من (داخل اللوحة)</th>
+                <th style="width:35%">ذاهب إلى (الميدان / الباب)</th>
+              </tr>
+            </thead>
+            <tbody>{term_rows}</tbody>
+          </table>
+        </div>
+        <div class="ga-panel">
+          <div class="mini-head">تخطيط اللوحة والباب (Panel GA Layout)</div>
+          {ab['ga_svg']}
+        </div>
+      </div>
+
+      <div class="trace-strip">
+        <div class="trace-head">مسار التتبع السريع (Signal &amp; Power Trace — منين بيودي على فين)</div>
+        {trace_rows}
+      </div>
+
+      <div class="cad-titleblock" dir="ltr">
+        <div class="tb-cell tb-brand">
+          <div class="tb-lbl">PANEL BUILDER</div>
+          <div class="tb-val">SH Electrical &amp; Control Systems</div>
+        </div>
+        <div class="tb-cell tb-title">
+          <div class="tb-lbl">DRAWING TITLE (AS-BUILT)</div>
+          <div class="tb-val">{esc(ab['title_en'])}</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">DWG NO.</div>
+          <div class="tb-val tb-orange">{esc(ab['dwg_no'])}</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">STANDARD</div>
+          <div class="tb-val">IEC 60617</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">SUPPLY / POWER</div>
+          <div class="tb-val">{esc(ab['supply_spec'])}</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">CONTROL / ENCLOSURE</div>
+          <div class="tb-val">{esc(ab['ctrl_spec'])} · {esc(ab['enclosure_spec'])}</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">REV</div>
+          <div class="tb-val">A</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-lbl">SHEET</div>
+          <div class="tb-val">{page_c} / {TOTAL_PAGES}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {page_footer(f"مخطط As-Built التنفيذي ({ab['dwg_no']}): {product['title_ar']} — يوضع داخل جيب باب اللوحة", page_c)}
+</section>
+"""
+    return html_a + html_b + html_c
 
 
-def build_learning_roadmap_page() -> str:
+def build_learning_roadmap_page(page_num: int = 50) -> str:
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 4 — خطة التعلّم العملية في 90 يوماً", 35)}
+  {page_header("القسم 4 — خطة التعلّم العملية في 90 يوماً", page_num)}
   <div class="content">
     <div class="sec-kicker">SECTION 04 · 90-DAY PRACTICAL LEARNING ROADMAP</div>
     <h2 class="sec-title">كيف تتعلّم هذه الصنعة من الصفر وتبدأ أول مبيعاتك خلال 3 أشهر؟</h2>
@@ -599,12 +1345,12 @@ def build_learning_roadmap_page() -> str:
       </p>
     </div>
   </div>
-  {page_footer("القسم 4 — خارطة طريق التعلّم العملية في 90 يوماً", 35)}
+  {page_footer("القسم 4 — خارطة طريق التعلّم العملية في 90 يوماً", page_num)}
 </section>
 """
 
 
-def build_business_pricing_page() -> str:
+def build_business_pricing_page(page_num: int = 51) -> str:
     tier1_brands = [
         ("Schneider Electric", "brands/schneider-electric.svg"),
         ("ABB", "brands/abb.svg"),
@@ -631,7 +1377,7 @@ def build_business_pricing_page() -> str:
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 4 — تأسيس المشروع: التسعير والماركات وجلب العملاء", 36)}
+  {page_header("القسم 4 — تأسيس المشروع: التسعير والماركات وجلب العملاء", page_num)}
   <div class="content">
     <div class="sec-kicker">BUSINESS PLAYBOOK · دليل تحويل المهارة إلى مشروع مربح</div>
     <h2 class="sec-title">كيف تسعّر اللوحات، تختار الماركات، وتجلب عملاء B2B باستمرار؟</h2>
@@ -705,16 +1451,16 @@ def build_business_pricing_page() -> str:
       </tbody>
     </table>
   </div>
-  {page_footer("القسم 4 — تأسيس المشروع والتسعير واستراتيجية المبيعات B2B", 36)}
+  {page_footer("القسم 4 — تأسيس المشروع والتسعير واستراتيجية المبيعات B2B", page_num)}
 </section>
 """
 
 
-def build_fat_checklist_page() -> str:
+def build_fat_checklist_page(page_num: int = 52) -> str:
     return f"""
 <section class="page">
   <div class="accent-bar-rtl"></div>
-  {page_header("القسم 4 — قائمة فحص الجودة والتسليم النهائي (FAT Checklist)", 37)}
+  {page_header("القسم 4 — قائمة فحص الجودة والتسليم النهائي (FAT Checklist)", page_num)}
   <div class="content">
     <div class="sec-kicker">QUALITY ASSURANCE · معيار الفحص قبل خروج أي لوحة أو غلاية من الورشة</div>
     <h2 class="sec-title">قائمة فحص التسليم النهائي (Factory Acceptance Test — FAT)</h2>
@@ -773,7 +1519,7 @@ def build_fat_checklist_page() -> str:
       عندما تسلّم لوحة نظيفة بترقيم كامل ومخطط As-Built داخل الباب واختبار موثّق بالورشة، تنخفض أعطال ما بعد البيع بنسبة تتجاوز 90%، ويتحول كل عميل إلى مسوّق مجاني لك في منطقته الصناعية! لا تدّعِ أبداً شهادات ISO أو UL غير حقيقية — دع جودة تجميعك ومكوناتك الأصلية تتكلم عنك.
     </div>
   </div>
-  {page_footer("القسم 4 — قائمة فحص الجودة والتسليم النهائي (FAT Checklist)", 37)}
+  {page_footer("القسم 4 — قائمة فحص الجودة والتسليم النهائي (FAT Checklist)", page_num)}
 </section>
 """
 
@@ -801,11 +1547,11 @@ def build_back_cover() -> str:
       <div class="contact-cards">
         <div class="c-card">
           <div class="c-label">الموقع الرسمي (عربي)</div>
-          <div class="c-val" dir="ltr">https://sayedhany.github.io/rashed-electrical/ar/</div>
+          <div class="c-val" dir="ltr">https://shh-electrical.vercel.app/ar/</div>
         </div>
         <div class="c-card">
           <div class="c-label">الموقع الرسمي (English)</div>
-          <div class="c-val" dir="ltr">https://sayedhany.github.io/rashed-electrical/en/</div>
+          <div class="c-val" dir="ltr">https://shh-electrical.vercel.app/en/</div>
         </div>
         <div class="c-card">
           <div class="c-label">الهاتف والواتساب المباشر</div>
@@ -839,19 +1585,28 @@ def build_html() -> str:
 
     product_sections = ""
     for idx, prod in enumerate(PRODUCTS_DATA):
-        product_sections += build_product_pages(prod, 7 + idx * 2)
+        product_sections += build_product_pages(prod, 16 + idx * 3)
 
     pages = (
         build_cover()
         + build_toc()
         + build_fundamentals_page()
-        + build_glossary_page()
-        + build_sizing_standards_page()
-        + build_workshop_tools_page()
+        + build_glossary_page_1(4)
+        + build_glossary_page_2(5)
+        + build_sizing_standards_page(6)
+        + build_iec_legend_page(7)
+        + build_enclosure_sizing_page(8)
+        + build_enclosure_matrix_page(9)
+        + build_panel_hardware_part1_page(10)
+        + build_panel_hardware_part2_page(11)
+        + build_fasteners_bolts_page(12)
+        + build_wire_sizing_rules_page(13)
+        + build_wire_per_panel_page(14)
+        + build_workshop_tools_page(15)
         + product_sections
-        + build_learning_roadmap_page()
-        + build_business_pricing_page()
-        + build_fat_checklist_page()
+        + build_learning_roadmap_page(58)
+        + build_business_pricing_page(59)
+        + build_fat_checklist_page(60)
         + build_back_cover()
     )
 
@@ -1775,6 +2530,335 @@ html, body {{
   color: var(--orange);
   font-weight: 700;
   font-size: 8.5pt;
+}}
+
+/* CAD As-Built Sheet (Page C) */
+.cad-page .p-header {{
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+}}
+.cad-frame {{
+  border: 1.5px solid var(--navy);
+  border-radius: 4px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--white);
+}}
+.cad-svg-box {{
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}}
+.asbuilt-svg {{
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--white);
+}}
+.asbuilt-mid {{
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 6px;
+  margin-top: 5px;
+  align-items: stretch;
+}}
+.term-panel, .ga-panel {{
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #F8FAFC;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+}}
+.mini-head {{
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--navy);
+  padding: 2.5px 6px;
+  border-radius: 2.5px;
+  margin-bottom: 4px;
+}}
+.term-table {{
+  margin-bottom: 0;
+  font-size: 6.9pt;
+}}
+.term-table th {{
+  padding: 2.5px 4px;
+  font-size: 6.8pt;
+  background: #1E3A5F;
+  border-color: #1E3A5F;
+}}
+.term-table td {{
+  padding: 2.3px 4px;
+  font-size: 6.8pt;
+  line-height: 1.28;
+}}
+.term-id {{
+  font-family: 'SHLatin', monospace;
+  font-weight: 700;
+  color: var(--orange);
+  white-space: nowrap;
+}}
+.wire-id {{
+  font-family: 'SHLatin', monospace;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}}
+.ga-svg {{
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}}
+.trace-strip {{
+  margin-top: 5px;
+  margin-bottom: 5px;
+  background: #FFFBF7;
+  border: 1px solid #FDBA74;
+  border-right: 3.5px solid var(--orange);
+  border-radius: 3.5px;
+  padding: 4px 7px;
+}}
+.trace-head {{
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: #9A3412;
+  margin-bottom: 2px;
+}}
+.trace-row {{
+  font-size: 6.95pt;
+  line-height: 1.36;
+  color: #1E293B;
+  margin-bottom: 1.5px;
+}}
+.trace-lbl {{
+  font-weight: 700;
+  color: var(--navy);
+}}
+.cad-titleblock {{
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1.35fr 1.65fr 0.72fr 0.68fr;
+  border: 1.2px solid var(--navy);
+  background: var(--slate);
+}}
+.tb-cell {{
+  border-left: 0.8px solid var(--line);
+  border-top: 0.8px solid var(--line);
+  padding: 2.5px 5px;
+  text-align: left;
+}}
+.tb-cell:nth-child(-n+4) {{
+  border-top: none;
+}}
+.tb-cell:nth-child(4n) {{
+  border-left: none;
+}}
+.tb-lbl {{
+  font-family: 'SHLatin', sans-serif;
+  font-size: 5.5pt;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}}
+.tb-val {{
+  font-family: 'SHLatin', sans-serif;
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.22;
+}}
+.tb-orange {{
+  color: var(--orange);
+}}
+
+/* Sizing, Hardware & Wire Gauge Sections (Pages 7-12) */
+.mini-table th {{
+  padding: 3px 4.5px;
+  font-size: 6.9pt;
+}}
+.mini-table td {{
+  padding: 2.6px 4.5px;
+  font-size: 6.9pt;
+  line-height: 1.32;
+}}
+.mono-cell {{
+  font-family: 'SHLatin', 'SHArabic', sans-serif;
+  font-size: 6.7pt;
+}}
+.rule-grid-4 {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}}
+.rule-box {{
+  padding: 6.5px 9px;
+}}
+.rule-box h3 {{
+  font-size: 8.6pt;
+  margin-bottom: 3.5px;
+}}
+.rule-box ul {{
+  font-size: 7.5pt;
+  line-height: 1.42;
+}}
+.rule-box li {{
+  margin-bottom: 2.5px;
+}}
+.ferrule-strip {{
+  margin-top: 6px;
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 7px;
+}}
+.ferrule-title {{
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}}
+.ferrule-grid {{
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}}
+.ferrule-chip {{
+  border: 1px solid #94A3B8;
+  border-radius: 3px;
+  padding: 3px 2px;
+  text-align: center;
+  font-size: 6.3pt;
+  line-height: 1.2;
+}}
+.ferrule-chip strong {{
+  display: block;
+  font-family: 'SHLatin', sans-serif;
+  font-size: 6.5pt;
+}}
+
+/* Illustrated Glossary, Fasteners & Hardware Photo Strips */
+.glossary-grid {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}}
+.fastener-grid {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 3px;
+}}
+.glossary-card {{
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--navy);
+  border-radius: 5px;
+  padding: 6px 7px;
+}}
+.glossary-img-wrap {{
+  flex: 0 0 32mm;
+  height: 28mm;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  overflow: hidden;
+}}
+.glossary-img-wrap img {{
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}}
+.fastener-grid .glossary-img-wrap {{
+  flex: 0 0 30mm;
+  height: 25mm;
+}}
+.glossary-body {{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}}
+.glossary-code {{
+  font-family: 'SHLatin', monospace;
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1.2;
+}}
+.glossary-name {{
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 1px 0 2px;
+  line-height: 1.25;
+}}
+.glossary-desc {{
+  margin: 0;
+  font-size: 7pt;
+  line-height: 1.38;
+  color: #334155;
+}}
+.glossary-usage {{
+  margin-top: auto;
+  padding-top: 3px;
+  font-size: 6.5pt;
+  color: var(--navy);
+  border-top: 0.6px dashed var(--line);
+}}
+.photo-strip-4 {{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}}
+.photo-card {{
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}}
+.photo-card img {{
+  width: 100%;
+  object-fit: contain;
+  background: var(--white);
+  padding: 2px;
+  display: block;
+}}
+.photo-cap {{
+  background: var(--slate);
+  border-top: 0.6px solid var(--line);
+  padding: 2px 3px;
+  font-size: 6.2pt;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.22;
+}}
+.micro-table th {{
+  padding: 2.3px 4.5px;
+  font-size: 6.7pt;
+}}
+.micro-table td {{
+  padding: 2.1px 4.5px;
+  font-size: 6.65pt;
+  line-height: 1.26;
 }}
 </style>
 </head>

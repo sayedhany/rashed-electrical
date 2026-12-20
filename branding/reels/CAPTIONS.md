@@ -1,133 +1,105 @@
-# SH Electrical & Control Systems — Reels Captions & Posting Guide
+# كابشنات ريلز المنتجات (4 فيديوهات / 18 ثانية)
 
-Ready-to-post copy for **Instagram Reels**, **Facebook Reels**, **TikTok**, and **YouTube Shorts** (`1080×1920`, `9:16`, 18s each).
-
-- **Live Website (AR):** https://shh-electrical.vercel.app/ar/
-- **Quote Page (AR):** https://shh-electrical.vercel.app/ar/quote/
-- **WhatsApp / Sales:** `+20 115 580 4733` (`https://wa.me/201155804733`)
-- **Service Coverage:** Greater Cairo & Industrial Zones (El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, Ismailia Desert Road)
+نصوص جاهزة للنشر المباشر بصيغة طبيعية ومباشرة ومشكّلة بالكامل بدون حشو أو تنسيق آلي.
 
 ---
 
-## Reel 1 — `reel-01-sh-overview-1080x1920.mp4`
-**Topic:** Brand Overview & Workshop Engineering Standards
+## ريل 1: نظرة عامة ومعايير الورشة
+الملف: `reel-01-sh-overview-1080x1920.mp4`
 
-### Arabic Caption (Primary)
-لوحات كهرباء وتحكم صناعي ومكاوي بخار — بتنفيذ هندسي وتوثيق كامل.
+### النص العربي (انسخه مباشرة)
+شُغْلِنَا فِي SH لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمِ هُوَ تَجْمِيعُ وَاخْتِبَارُ لَوْحَاتِ التَّوْزِيعِ وَالتَّحَكُّمِ الصِّنَاعِيِّ وَمَكَاوِي الْبُخَارِ وَالْغَلَّايَاتِ مِنْ وَرْشِتْنَا فِي جِسْرِ السُّوَيْسِ.
 
-في **SH للأنظمة الكهربائية والتحكم** بنجمع اللوحات بمعايير ورشة ثابتة قبل التسليم:
-- ترقيم كامل للأسلاك (Cable Markers) وفيرولات معزولة لكل توصيلة
-- مجاري كابلات مرتبة وتكويد ألوان قياسي
-- مخطط As-Built مطبوع داخل باب اللوحة
-- اختبار عزل واستمرارية قبل الشحن + ضمان تجميع لمدة سنة
+كُلُّ لَوْحَةٍ بِتِطْلَعْ بِأَسْلَاكٍ مُرَقَّمَةٍ، وَفِيرُولَاتٍ مَعْزُولَةٍ، وَمَجَارٍ مُرَتَّبَةٍ، وَمُخَطَّطِ As-Built مَطْبُوعٍ جُوَّهْ الْبَابِ، بَعْدَ اخْتِبَارِ الْعَزْلِ وَالِاسْتِمْرَارِيَّةِ فِي الْوَرْشَةِ، مَعَ ضَمَانِ تَجْمِيعٍ سَنَةً.
 
-توريد وتنفيذ للمصانع والمقاولين في القاهرة الكبرى (جسر السويس، العبور، العاشر من رمضان، 6 أكتوبر، السلام، طريق الإسماعيلية).
+بِنْوَرَّدْ لِلْمَصَانِعِ وَالْمُقَاوِلِينَ فِي الْعُبُورِ وَالْعَاشِرِ مِنْ رَمَضَانَ وَ6 أُكْتُوبَرَ وَالسَّلَامِ وَطَرِيقِ الْإِسْمَاعِيلِيَّةِ.
+لِلْمُقَايَسَاتِ: 01155804733
+أَوِ اطْلُبْ أُونْلَايْنْ: https://shh-electrical.vercel.app/ar/quote/
 
-اطلب مقايسة الآن عبر الموقع:
-https://shh-electrical.vercel.app/ar/quote/
-أو واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D9%88%D8%AA%D8%AD%D9%83%D9%85
+#SH_Electrical #لوحات_كهرباء #مصانع_مصر #العبور
 
-### English Caption
-Industrial electrical panels, control cabinets, and steam boiler units — built clean, tested, and fully documented.
+### النص الإنجليزي (اختياري)
+From our workshop in Gesr El Suez, SH builds and tests distribution boards, industrial control panels, and commercial steam boiler units for contractors and factories across Greater Cairo.
 
-Every SH panel ships with numbered wiring (cable markers), insulated ferrules, neat cable ducts, a printed As-Built schematic inside the door pocket, pre-delivery insulation/continuity testing, and a 1-year assembly warranty.
+Every panel ships with cable markers, insulated ferrules, neat ducts, a printed As-Built schematic inside the door, pre-delivery testing, and a 1-year assembly warranty.
 
-Request a quote: https://shh-electrical.vercel.app/en/quote/
+Quote: https://shh-electrical.vercel.app/en/quote/
 WhatsApp: +20 115 580 4733
 
-### Hashtags
-`#SH_Electrical` `#لوحات_كهرباء` `#لوحات_تحكم` `#هندسة_كهربائية` `#مصانع_مصر` `#العاشر_من_رمضان` `#العبور` `#6_اكتوبر` `#جسر_السويس` `#ControlPanels` `#IndustrialAutomation` `#EgyptIndustry`
+#SH_Electrical #ControlPanels #GreaterCairo #B2B
 
 ---
 
-## Reel 2 — `reel-02-steam-irons-boilers-1080x1920.mp4`
-**Topic:** Industrial Steam Irons & Boilers (2–36+ kW)
+## ريل 2: مكاوي البخار والغلايات الصناعية
+الملف: `reel-02-steam-irons-boilers-1080x1920.mp4`
 
-### Arabic Caption (Primary)
-مكاوي البخار والغلايات الصناعية بقدرات من 2 حتى +36 كيلووات — لتشغيل مصانع الملابس والمغاسل التجارية والمستشفيات والفنادق 24 ساعة.
+### النص العربي (انسخه مباشرة)
+لِمَصَانِعِ الْمَلَابِسِ وَالْمَغَاسِلِ التِّجَارِيَّةِ وَالْمُسْتَشْفَيَاتِ وَالْفَنَادِقِ: بِنْجَمَّعْ وَحَدَاتِ مَكَاوِي بُخَارٍ وَغَلَّايَاتٍ مِنْ 2 لِحَدّْ 36 كِيلُو وَاتْ وَأَكْتَرْ، وَكَمَانْ بِنِعْمِلْ لَوْحَاتِ تَحَكُّمِ IP54 بَدِيلَةً لَوْ عَنْدَكْ غَلَّايَةٌ قَائِمَةٌ وَمِحْتَاجْ تِجَدِّدْ لَوْحِتْهَا.
 
-نجهّز وحدات كاملة أو لوحات تحكم IP54 بديلة للغلايات القائمة بالمواصفات التالية:
-- تحكم دقيق في الحرارة (PID / Thermostat) ومفتاح ضغط (Pressure Switch)
-- حماية فصل تلقائي ضد نقص المياه (Low-Water Cutoff)
-- أسلاك سيليكون مقاومة للحرارة ومرقّمة بالكامل
-- مكونات أصلية بفئتين (اقتصادي / ممتاز) + اختبار تشغيل وضمان تجميع سنة
+اللَّوْحَةُ بِتِيجِي بِتَحَكُّمِ PID أَوْ ثِيرْمُوسْتَاتْ، وَمِفْتَاحِ ضَغْطٍ، وَحِمَايَةِ فَصْلٍ عِنْدَ نَقْصِ الْمِيَاهِ، وَأَسْلَاكِ سِيلِيكُونْ حَرَارِيَّةٍ مُرَقَّمَةٍ، وَمُمْكِنْ تِخْتَارْ مُكَوِّنَاتِ الْفِئَةِ الِاقْتِصَادِيَّةِ أَوِ الْمُمْتَازَةِ.
 
-اطلب مقايسة لوحدة أو لوحة غلاية:
-https://shh-electrical.vercel.app/ar/steam-iron/
-واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%85%D9%83%D8%A7%D9%88%D9%8A%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%BA%D9%84%D8%A7%D9%8A%D8%A7%D8%AA
+اسْتَفْسِرْ أَوِ اطْلُبْ مُقَايَسَةً عَلَى وَاتْسَابْ 01155804733.
+رَابِطُ الصَّفْحَةِ: https://shh-electrical.vercel.app/ar/steam-iron/
 
-### English Caption
-Workshop-assembled industrial steam irons, 2–36+ kW boiler heating units, and IP54 steam control panels for garment factories, commercial/hospital laundries, and hotels.
+#مكاوي_بخار #غلايات_بخار #مصانع_ملابس #مغاسل
 
-Built with PID/thermostat regulation, pressure switch control, low-water cutoff protection, and numbered heat-resistant silicone wiring — backed by pre-delivery testing and a 1-year assembly warranty.
+### النص الإنجليزي (اختياري)
+For garment factories, commercial laundries, hospitals, and hotels: we assemble 2 to 36+ kW industrial steam iron and boiler units, or build replacement IP54 control panels for existing boilers.
 
-Details & quote: https://shh-electrical.vercel.app/en/steam-iron/
+Built with PID/thermostat regulation, pressure switch control, low-water cutoff, and numbered heat-resistant wiring, tested before handover with a 1-year assembly warranty.
+
+https://shh-electrical.vercel.app/en/steam-iron/
 WhatsApp: +20 115 580 4733
 
-### Hashtags
-`#مكاوي_بخار` `#غلايات_بخار` `#مصانع_ملابس` `#مغاسل_صناعية` `#لوحات_IP54` `#القاهرة_الكبرى` `#العبور` `#العاشر_من_رمضان` `#SteamBoiler` `#GarmentFactoryEgypt` `#SH_Electrical`
+#SteamBoiler #GarmentFactory #IndustrialSteam #Cairo
 
 ---
 
-## Reel 3 — `reel-03-electrical-control-panels-1080x1920.mp4`
-**Topic:** Distribution, ATS, Motor/Pump & VFD, PLC, BMS & Fire Panels
+## ريل 3: لوحات التوزيع والتحكم والمصانع
+الملف: `reel-03-electrical-control-panels-1080x1920.mp4`
 
-### Arabic Caption (Primary)
-لوحات الكهرباء والتحكم الصناعي للمقاولين والمصانع — جاهزة للتركيب والتشغيل:
-- لوحات التوزيع الرئيسية والفرعية (MDB / SDB / DB)
-- لوحات التحويل التلقائي (ATS) بإنترلوك ميكانيكي وكهربي وحماية تتابع الفازات
-- لوحات المحركات والطلمبات (DOL / Star-Delta / Soft Starter / VFD) للآبار ومحطات المياه والمصانع
-- لوحات الأتمتة (PLC / HMI) ولوحات BMS والإنذار ومكافحة الحريق وبنوك المكثفات (PFC)
+### النص العربي (انسخه مباشرة)
+بِنْجَهِّزْ لِلْمُقَاوِلِينَ وَتُجَّارِ الطُّلُمْبَاتِ وَالْمُوَلِّدَاتِ وَمَصَانِعِ الْإِنْتَاجِ كَامِلَ احْتِيَاجَاتِ اللَّوْحَاتِ الْكَهْرَبَائِيَّةِ:
 
-ابعت نوع اللوحة وقدرة المحرك (HP / kW) واستلم عرض السعر بفئتين مع مخطط As-Built وضمان سنة.
+مِنْ لَوْحَاتِ التَّوْزِيعِ الرَّئِيسِيَّةِ وَالْفَرْعِيَّةِ MDB وَ SDB لِلْإِنَارَةِ وَالْقُوَى، وَلَوْحَاتِ التَّحْوِيلِ التِّلْقَائِيِّ ATS، وَلَوْحَاتِ الْمُحَرِّكَاتِ DOL وَ Star/Delta وَ Soft Starter وَ VFD، لِحَدّْ لَوْحَاتِ الْأَتْمَتَةِ PLC وَ HMI وَوَاجِهَاتِ الـ BMS وَلَوْحَاتِ الْإِنْذَارِ وَمُكَافَحَةِ الْحَرِيقِ وَبُنُوكِ الْمُكَثِّفَاتِ PFC.
 
-تصفح المنتجات واطلب مقايسة:
-https://shh-electrical.vercel.app/ar/products/
-واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%84%D9%88%D8%AD%D8%A9%20%D8%AA%D8%AD%D9%83%D9%85%20%D8%A3%D9%88%20%D8%AA%D9%88%D8%B2%D9%8A%D8%B9
+ابْعَتْلِنَا نَوْعَ اللَّوْحَةِ وَالْقُدْرَةَ عَلَى 01155804733 وَهَنْرُدّْ عَلَيْكْ بِمُقَايَسَةٍ وَاضِحَةٍ بِفِئَتَيْنِ.
+تَصَفَّحِ الْحُلُولَ: https://shh-electrical.vercel.app/ar/products/
 
-### English Caption
-Custom electrical and industrial control panels built for contractors, pump suppliers, generator dealers, HVAC/firefighting packages, and factory maintenance teams:
-- MDB / SDB / DB power & lighting distribution boards
-- ATS panels with mechanical/electrical interlocks and phase protection
-- DOL, Star/Delta, Soft Starter & VFD motor/pump control panels
-- PLC/HMI automation, BMS interface, fire alarm/firefighting & PFC capacitor banks
+#لوحات_توزيع #تحكم_محركات #مقاولات_كهرباء #PLC
 
-Explore solutions: https://shh-electrical.vercel.app/en/products/
-WhatsApp: +20 115 580 4733
+### النص الإنجليزي (اختياري)
+Built for contractors, pump suppliers, generator dealers, HVAC/fire packages, and plant maintenance teams: MDB/SDB distribution, ATS, DOL/Star-Delta/Soft Starter/VFD motor control, PLC/HMI automation, BMS cabinets, fire panels, and PFC capacitor banks.
 
-### Hashtags
-`#لوحات_ATS` `#لوحات_VFD` `#تحكم_محركات` `#طلمبات_مياه` `#لوحات_توزيع` `#PLC` `#BMS` `#مكافحة_حريق` `#مقاولات_كهرباء` `#SH_Electrical`
+Send your panel type and kW/HP on WhatsApp (+20 115 580 4733) for a dual-tier quote.
+https://shh-electrical.vercel.app/en/products/
+
+#Switchgear #ATSPanel #VFDPanel #EgyptIndustry
 
 ---
 
-## Reel 4 — `reel-04-dual-tier-quote-1080x1920.mp4`
-**Topic:** Dual-Tier Quoting (Economic Industrial vs. Premium Heavy Duty)
+## ريل 4: مقارنة الفئة الاقتصادية والممتازة
+الملف: `reel-04-dual-tier-quote-1080x1920.mp4`
 
-### Arabic Caption (Primary)
-مقايسة واضحة بفئتين لكل مشروع — مكونات أصلية 100% حسب ميزانيتك، وبنفس معايير التجميع والضمان.
+### النص العربي (انسخه مباشرة)
+عَشَانْ تِقْدَرْ تِقَارِنْ السِّعْرَ وَالْمُكَوِّنَاتِ قَبْلَ مَا تِبْدَأْ تَنْفِيذَ اللَّوْحَةِ، أَيُّ مُقَايَسَةٍ بِنِبْعَتْهَا بِيكُونْ فِيهَا اخْتِيَارَانِ بِمَارْكَاتٍ أَصْلِيَّةٍ بِالْكَامِلِ:
 
-1. **الفئة الأولى (ممتاز — Heavy Duty):** Schneider Electric · ABB · Siemens · Omron — للتشغيل الشاق والمستمر.
-2. **الفئة الثانية (اقتصادي صناعي):** LS Electric · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy Cables — لاعتمادية صناعية عالية بتكلفة مدروسة.
+لَوِ الْمَشْرُوعُ تَشْغِيلُهُ شَاقٌّ وَمُسْتَمِرٌّ، فِيهِ الْفِئَةُ الْمُمْتَازَةُ (Schneider وَ ABB وَ Siemens وَ Omron).
+وَلَوِ الْمِيزَانِيَّةُ مِحْتَاجَةٌ تَكْلِفَةً أَقَلَّ مَعَ اعْتِمَادِيَّةٍ صِنَاعِيَّةٍ، فِيهِ الْفِئَةُ الِاقْتِصَادِيَّةُ (LS وَ CHINT وَ Delta وَ Lovato وَ Tense وَ Mean Well وَكَابْلَاتُ Elsewedy).
 
-في الفئتين تستلم نفس التجميع المرتب: أسلاك مرقّمة، فيرولات معزولة، مخطط As-Built داخل الباب، اختبار قبل التسليم، وضمان تجميع سنة كاملة.
+وَفِي الْفِئَتَيْنِ نَفْسُ مِعْيَارِ الْوَرْشَةِ: أَسْلَاكٌ مُرَقَّمَةٌ، مُخَطَّطُ As-Built، اخْتِبَارٌ قَبْلَ التَّسْلِيمِ، وَضَمَانُ تَجْمِيعٍ سَنَةً.
 
-اطلب مقايسة بالفئتين الآن:
-https://shh-electrical.vercel.app/ar/quote/
-واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D8%A8%D8%A7%D9%84%D9%81%D8%A6%D8%AA%D9%8A%D9%86%20(%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%20%D9%88%D9%85%D9%85%D8%AA%D8%A7%D8%B2)
+اطْلُبِ الْمُقَايَسَةَ دِلْوَقْتِي: https://shh-electrical.vercel.app/ar/quote/
+وَاتْسَابْ: 01155804733
 
-### English Caption
-Transparent dual-tier quotations for every project — 100% genuine components tailored to your budget, with the exact same workshop build quality and 1-year assembly warranty.
+#مقايسات_كهرباء #لوحات_تحكم #شغل_ورش #القاهرة_الكبرى
 
-- **Tier 1 (Premium Heavy Duty):** Schneider Electric, ABB, Siemens, Omron
-- **Tier 2 (Cost-Effective Industrial):** LS Electric, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy Cables
+### النص الإنجليزي (اختياري)
+Before locking an order, compare both options clearly: Tier 1 Heavy Duty (Schneider Electric, ABB, Siemens, Omron) and Tier 2 Cost-Effective Industrial (LS Electric, CHINT, Delta, Lovato, Tense, Mean Well, Elsewedy Cables).
 
-Compare Economic vs. Premium clearly before build:
+Same neat wiring, As-Built drawing, shop testing, and 1-year assembly warranty in both tiers.
+
 https://shh-electrical.vercel.app/en/quote/
 WhatsApp: +20 115 580 4733
 
-### Hashtags
-`#مقايسات_كهرباء` `#لوحات_كهرباء` `#شنايدر` `#ABB` `#سيمنس` `#LS_Electric` `#CHINT` `#Delta` `#Elsewedy` `#SH_Electrical`
+#DualTierQuote #ElectricalPanels #ControlPanels #Egypt

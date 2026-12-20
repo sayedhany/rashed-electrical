@@ -59,7 +59,7 @@ def _box(
         f'<foreignObject x="{x + 2}" y="{y + 1}" width="{w - 4}" height="{h - 2}">'
         f'<div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" '
         f'style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;'
-        f'align-items:center;text-align:center;font-family:NotoAr,NotoLat,sans-serif;padding:0 3px;overflow:hidden;">'
+        f'align-items:center;text-align:center;font-family:SHArabic,SHLatin,sans-serif;padding:0 3px;overflow:hidden;">'
         f'<div style="font-size:9.3px;font-weight:700;line-height:1.2;color:{title_color};">{title}</div>'
         f'{sub_html}'
         f'</div></foreignObject>'

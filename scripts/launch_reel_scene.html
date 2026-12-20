@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<style>
+@font-face {
+  font-family: 'SHSans';
+  src: url('__ROOT_URI__/scripts/fonts/NotoSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SHSans';
+  src: url('__ROOT_URI__/scripts/fonts/NotoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SHArabic';
+  src: url('__ROOT_URI__/scripts/fonts/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SHArabic';
+  src: url('__ROOT_URI__/scripts/fonts/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #F4F6F9;
+  font-family: 'SHArabic', 'SHSans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+#stage-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+/* Minimal Editorial Brand Header (top-right RTL, zero tashkeel, zero clutter) */
+#top-brand {
+  position: absolute;
+  top: 132px;
+  right: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: rtl;
+  z-index: 30;
+}
+
+.sh-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #0F233C;
+  border: 2px solid #F26522;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(15, 35, 60, 0.18);
+}
+.sh-mark-inner {
+  position: absolute;
+  inset: 5px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(242, 101, 34, 0.75);
+}
+.sh-mark-letters {
+  font-family: 'SHSans', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  color: #F26522;
+  letter-spacing: -0.5px;
+  margin-top: -5px;
+}
+.sh-mark-bar {
+  position: absolute;
+  left: 11px;
+  right: 14px;
+  bottom: 9px;
+  height: 3px;
+  background: #F26522;
+}
+.sh-mark-dot {
+  position: absolute;
+  right: 10px;
+  bottom: 7.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F26522;
+}
+
+.brand-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+.brand-txt-ar {
+  font-family: 'SHArabic', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  color: #0F233C;
+}
+.brand-txt-en {
+  font-family: 'SHSans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #5A6B7D;
+}
+
+#html-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* Scene 2 Clean Architectural Cards */
+.sol-card {
+  background: #F4F6F9;
+  border: 1.5px solid rgba(15, 35, 60, 0.12);
+  border-right: 6px solid #F26522;
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: 0 12px 30px rgba(15, 35, 60, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+/* Scene 3 Brand Tier Cards */
+.tier-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(15, 35, 60, 0.12);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 26px rgba(15, 35, 60, 0.08);
+}
+.tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.tier-logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.tier-chip {
+  background: #F4F6F9;
+  border: 1px solid rgba(15, 35, 60, 0.08);
+  border-radius: 10px;
+  height: 54px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tier-chip img {
+  max-width: 100%;
+  max-height: 34px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Clean Broadcast Subtitles (bottom safe zone, zero tashkeel, right-padded for TikTok icons) */
+#subtitle-bar {
+  position: absolute;
+  top: 1408px;
+  left: 52px;
+  right: 120px;
+  display: flex;
+  justify-content: center;
+  z-index: 35;
+}
+#subtitle-pill {
+  background: rgba(15, 35, 60, 0.92);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 15px 26px;
+  font-family: 'SHArabic', 'SHSans', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.38;
+  text-align: center;
+  direction: rtl;
+  box-shadow: 0 14px 34px rgba(15, 35, 60, 0.25);
+  border-bottom: 4px solid #F26522;
+}
+
+#progress-track {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 112px;
+  height: 5px;
+  background: rgba(128, 145, 168, 0.25);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 35;
+}
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #F26522;
+  border-radius: 999px;
+}
+</style>
+</head>
+<body>
+
+<!-- Minimal Brand Lockup -->
+<div id="top-brand">
+  <div class="brand-txt">
+    <div id="top-brand-ar" class="brand-txt-ar">SH للأنظمة الكهربائية والتحكم</div>
+    <div id="top-brand-en" class="brand-txt-en">ELECTRICAL &amp; CONTROL SYSTEMS</div>
+  </div>
+  <div class="sh-mark">
+    <div class="sh-mark-inner"></div>
+    <span class="sh-mark-letters">SH</span>
+    <div class="sh-mark-bar"></div>
+    <div class="sh-mark-dot"></div>
+  </div>
+</div>
+
+<svg id="stage-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Lineless Editorial Gradients -->
+    <linearGradient id="bgSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F6F9" />
+      <stop offset="100%" stop-color="#E7ECF2" />
+    </linearGradient>
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F233C" />
+      <stop offset="100%" stop-color="#091627" />
+    </linearGradient>
+
+    <!-- Warm Natural Skin Shading (No harsh outlines) -->
+    <linearGradient id="skinKarim" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#F0C29D" />
+      <stop offset="65%" stop-color="#E3AC82" />
+      <stop offset="100%" stop-color="#D2956A" />
+    </linearGradient>
+    <linearGradient id="skinNour" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#F5CCA9" />
+      <stop offset="70%" stop-color="#E7B48C" />
+      <stop offset="100%" stop-color="#D69C72" />
+    </linearGradient>
+    <linearGradient id="suitNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A3A63" />
+      <stop offset="100%" stop-color="#0F233C" />
+    </linearGradient>
+    <linearGradient id="suitNavyShadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132B4A" />
+      <stop offset="100%" stop-color="#0A182B" />
+    </linearGradient>
+    <linearGradient id="hatOrange" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FF7F41" />
+      <stop offset="60%" stop-color="#F26522" />
+      <stop offset="100%" stop-color="#D14D10" />
+    </linearGradient>
+    <linearGradient id="hijabSlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D416E" />
+      <stop offset="100%" stop-color="#102744" />
+    </linearGradient>
+    <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B9C6D6" />
+      <stop offset="45%" stop-color="#EEF3F8" />
+      <stop offset="100%" stop-color="#96A6BA" />
+    </linearGradient>
+
+    <pattern id="techGridLight" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(15,35,60,0.045)" stroke-width="1.2" />
+    </pattern>
+    <pattern id="techGridDark" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1.2" />
+    </pattern>
+
+    <filter id="cardDrop" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F233C" flood-opacity="0.14" />
+    </filter>
+    <filter id="charDrop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0F233C" flood-opacity="0.20" />
+    </filter>
+  </defs>
+
+  <!-- 1. SCENE BACKDROPS -->
+  <!-- Scene 1 Backdrop: Clean Architectural Slate -->
+  <g id="bg-scene-1" opacity="1">
+    <rect width="1080" height="1920" fill="url(#bgSlate)" />
+    <rect width="1080" height="1920" fill="url(#techGridLight)" />
+    <rect x="0" y="1365" width="1080" height="555" fill="#E3E9F0" />
+    <line x1="0" y1="1365" x2="1080" y2="1365" stroke="#CBD5E1" stroke-width="2" />
+    <!-- Subtle architectural orange accent bar left -->
+    <rect x="0" y="260" width="14" height="240" fill="#F26522" />
+  </g>
+
+  <!-- Scene 2 Backdrop: Crisp Studio White -->
+  <g id="bg-scene-2" opacity="0">
+    <rect width="1080" height="1920" fill="#FFFFFF" />
+    <rect width="1080" height="1920" fill="url(#techGridLight)" />
+    <rect x="0" y="1365" width="1080" height="555" fill="#F4F6F9" />
+    <line x1="0" y1="1365" x2="1080" y2="1365" stroke="#E2E8F0" stroke-width="2" />
+  </g>
+
+  <!-- Scene 3 Backdrop: Split Navy Top + Light Slate Bottom -->
+  <g id="bg-scene-3" opacity="0">
+    <rect width="1080" height="710" fill="url(#bgNavy)" />
+    <rect width="1080" height="710" fill="url(#techGridDark)" />
+    <rect y="710" width="1080" height="1210" fill="url(#bgSlate)" />
+    <rect y="710" width="1080" height="6" fill="#F26522" />
+    <rect x="0" y="1365" width="1080" height="555" fill="#E3E9F0" />
+  </g>
+
+  <!-- Scene 4 Backdrop: Executive Deep Navy -->
+  <g id="bg-scene-4" opacity="0">
+    <rect width="1080" height="1920" fill="url(#bgNavy)" />
+    <rect width="1080" height="1920" fill="url(#techGridDark)" />
+    <circle cx="540" cy="520" r="420" fill="rgba(242,101,34,0.07)" />
+    <rect x="0" y="1365" width="1080" height="555" fill="#0A1728" />
+  </g>
+
+  <!-- 2. SCENE ILLUSTRATIONS (Clean Flat Editorial Vectors) -->
+  <!-- Scene 2 Right-Side / Inline Card Icons drawn directly in HTML or clean SVG -->
+  <g id="props-scene-2" opacity="0">
+    <!-- Left graphic column matching the 3 HTML solution cards -->
+    <!-- Card 1 icon: ATS Toggle Switch (y=360) -->
+    <g id="s2-icon-1" transform="translate(154, 345)">
+      <rect x="-64" y="-52" width="128" height="104" rx="14" fill="#0F233C" />
+      <circle id="s2-dot-grid" cx="-28" cy="-24" r="8" fill="#EF4444" />
+      <circle id="s2-dot-gen" cx="28" cy="-24" r="8" fill="#22C55E" />
+      <rect x="-36" y="-2" width="72" height="34" rx="8" fill="#1A3A63" />
+      <g id="s2-lever" transform="translate(0, 15) rotate(-28)">
+        <rect x="-7" y="-26" width="14" height="30" rx="5" fill="#F26522" />
+      </g>
+    </g>
+    <!-- Card 2 icon: VFD Sine Wave & Rotor (y=515) -->
+    <g id="s2-icon-2" transform="translate(154, 505)">
+      <rect x="-64" y="-52" width="128" height="104" rx="14" fill="#0F233C" />
+      <path id="s2-sine" d="M-46,-14 Q-23,-36 0,-14 T46,-14" fill="none" stroke="#F26522" stroke-width="5" stroke-linecap="round" />
+      <g transform="translate(0, 22)">
+        <circle cx="0" cy="0" r="18" fill="#1A3A63" />
+        <g id="s2-rotor">
+          <rect x="-3.5" y="-13" width="7" height="26" rx="2" fill="#F26522" />
+          <rect x="-13" y="-3.5" width="26" height="7" rx="2" fill="#F26522" />
+        </g>
+      </g>
+    </g>
+    <!-- Card 3 icon: BMS & Fire (y=665) -->
+    <g id="s2-icon-3" transform="translate(154, 665)">
+      <rect x="-64" y="-52" width="128" height="104" rx="14" fill="#0F233C" />
+      <rect x="-38" y="-12" width="16" height="34" rx="3" fill="#38BDF8" />
+      <rect x="-14" y="-26" width="16" height="48" rx="3" fill="#FFFFFF" />
+      <path d="M24,-22 C34,-8 40,2 40,14 C40,25 32,32 24,32 C16,32 8,25 8,14 C8,2 14,-8 24,-22 Z" fill="#F26522" />
+    </g>
+  </g>
+
+  <!-- Scene 3 Top Navy Illustrations (y=260..670) -->
+  <g id="props-scene-3" opacity="0">
+    <!-- Left Showcase: Industrial Steam Boiler & Iron -->
+    <g id="s3-boiler" transform="translate(285, 455)">
+      <rect x="-215" y="-165" width="430" height="330" rx="22" fill="#152E4F" />
+      <!-- Gentle rising steam curves -->
+      <path id="steam-wisp-1" d="M-95,-95 C-110,-120 -80,-135 -95,-155" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-linecap="round" />
+      <path id="steam-wisp-2" d="M-65,-95 C-50,-125 -80,-140 -65,-165" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="5" stroke-linecap="round" />
+      <!-- Stainless Boiler -->
+      <rect x="-155" y="-82" width="142" height="186" rx="22" fill="url(#steelGrad)" />
+      <rect x="-132" y="-50" width="96" height="32" rx="7" fill="#0F233C" />
+      <text x="-84" y="-28" text-anchor="middle" fill="#F26522" font-family="SHSans" font-weight="700" font-size="18">2-36+ kW</text>
+      <!-- Pressure Dial -->
+      <circle cx="-84" cy="36" r="32" fill="#FFFFFF" />
+      <line id="s3-needle" x1="-84" y1="36" x2="-64" y2="18" stroke="#F26522" stroke-width="4" stroke-linecap="round" />
+      <circle cx="-84" cy="36" r="4.5" fill="#0F233C" />
+      <!-- Hose + Steam Iron -->
+      <path d="M-13,-24 C30,-24 52,16 52,56" fill="none" stroke="#F26522" stroke-width="8" stroke-linecap="round" />
+      <g transform="translate(88, 72)">
+        <path d="M-60,24 L64,24 L42,-4 L-36,-4 Z" fill="#EEF3F8" />
+        <path d="M-24,-4 L-8,-32 L34,-32 L22,-4" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="-8" y="-38" width="42" height="12" rx="5" fill="#F26522" />
+      </g>
+      <rect x="44" y="-134" width="132" height="38" rx="8" fill="#F26522" />
+      <text x="110" y="-108" text-anchor="middle" fill="#FFFFFF" font-family="SHSans" font-weight="700" font-size="19">IP54 PID</text>
+    </g>
+
+    <!-- Right Showcase: Zero-Clutter Open Panel & As-Built -->
+    <g id="s3-panel" transform="translate(795, 455)">
+      <rect x="-215" y="-165" width="430" height="330" rx="22" fill="#EEF3F8" />
+      <rect x="-192" y="-142" width="384" height="284" rx="14" fill="#102744" />
+      <!-- Ducts -->
+      <rect x="-168" y="-114" width="336" height="18" rx="4" fill="#324F73" />
+      <rect x="-168" y="96" width="336" height="18" rx="4" fill="#324F73" />
+      <!-- Clean vertical wires -->
+      <g stroke-width="6" stroke-linecap="round">
+        <line x1="-128" y1="-96" x2="-128" y2="96" stroke="#EF4444" />
+        <line x1="-88" y1="-96" x2="-88" y2="96" stroke="#FACC15" />
+        <line x1="-48" y1="-96" x2="-48" y2="96" stroke="#38BDF8" />
+        <line x1="-8" y1="-96" x2="-8" y2="96" stroke="#22C55E" />
+      </g>
+      <!-- Markers -->
+      <g fill="#FACC15" font-family="SHSans" font-weight="700" font-size="12" text-anchor="middle">
+        <rect x="-140" y="-54" width="24" height="17" rx="3" /><text x="-128" y="-41" fill="#0F233C">L1</text>
+        <rect x="-100" y="-54" width="24" height="17" rx="3" /><text x="-88" y="-41" fill="#0F233C">L2</text>
+        <rect x="-60" y="-54" width="24" height="17" rx="3" /><text x="-48" y="-41" fill="#0F233C">L3</text>
+        <rect x="-20" y="-54" width="24" height="17" rx="3" /><text x="-8" y="-41" fill="#0F233C">PE</text>
+      </g>
+      <!-- As-Built Door Schematic -->
+      <rect x="42" y="-68" width="122" height="142" rx="10" fill="#FFFFFF" />
+      <line x1="60" y1="-40" x2="146" y2="-40" stroke="#0F233C" stroke-width="3" />
+      <line x1="60" y1="-18" x2="128" y2="-18" stroke="#64748B" stroke-width="3" />
+      <rect x="60" y="4" width="84" height="36" rx="4" fill="none" stroke="#F26522" stroke-width="2.5" />
+      <text x="103" y="60" text-anchor="middle" fill="#0F233C" font-family="SHSans" font-weight="700" font-size="14">AS-BUILT</text>
+      <rect x="42" y="-122" width="122" height="36" rx="18" fill="#F26522" />
+      <text x="103" y="-98" text-anchor="middle" fill="#FFFFFF" font-family="SHSans" font-weight="700" font-size="15">1 YR WARRANTY</text>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- 3. LINELESS FLAT-EDITORIAL CHARACTER 1: ENG. KARIM (No black outlines!)  -->
+  <!-- ======================================================================= -->
+  <g id="char-karim" transform="translate(275, 1140) scale(1.28)" filter="url(#charDrop)">
+    <g id="karim-body">
+      <!-- Back Arm (Left) -->
+      <g id="karim-arm-l" transform="translate(-82, -68)">
+        <path d="M0,0 C-16,38 -20,78 -12,112" fill="none" stroke="url(#suitNavyShadow)" stroke-width="36" stroke-linecap="round" />
+        <g id="karim-forearm-l" transform="translate(-12, 112)">
+          <path d="M0,0 L12,68" fill="none" stroke="url(#suitNavy)" stroke-width="30" stroke-linecap="round" />
+          <ellipse cx="14" cy="78" rx="16" ry="18" fill="url(#skinKarim)" />
+        </g>
+      </g>
+
+      <!-- Tailored Jacket Torso (Lineless) -->
+      <path d="M-86,-82 C-88,-102 -64,-114 -34,-118 L34,-118 C64,-114 88,-102 86,-82 L78,195 L-78,195 Z" fill="url(#suitNavy)" />
+      <!-- Subtle cel-shaded right half & lapel -->
+      <path d="M0,-118 L34,-118 C64,-114 88,-102 86,-82 L78,195 L0,195 Z" fill="rgba(0,0,0,0.12)" />
+      <!-- White Undershirt V + Crisp Collar -->
+      <polygon points="-26,-118 0,-56 26,-118" fill="#FFFFFF" />
+      <polygon points="-36,-118 -26,-118 0,-56 -14,-52" fill="#234978" />
+      <polygon points="36,-118 26,-118 0,-56 14,-52" fill="#1A3A63" />
+      <!-- Clean Orange Safety Accent Stripe -->
+      <rect x="-80" y="38" width="160" height="14" rx="3" fill="#F26522" />
+      <!-- Crisp SH Chest Patch -->
+      <rect x="24" y="-58" width="42" height="28" rx="5" fill="#091627" />
+      <text x="45" y="-39" text-anchor="middle" fill="#F26522" font-family="SHSans" font-weight="700" font-size="14">SH</text>
+      <!-- Pocket & Pen -->
+      <rect x="-60" y="-44" width="36" height="40" rx="5" fill="#0F233C" />
+      <rect x="-52" y="-54" width="6" height="18" rx="2" fill="#F26522" />
+      <rect x="-41" y="-52" width="6" height="16" rx="2" fill="#CBD5E1" />
+
+      <!-- Neck with subtle chin shadow -->
+      <rect x="-21" y="-154" width="42" height="46" rx="14" fill="#D2956A" />
+      <path d="M-21,-134 Q0,-122 21,-134 L21,-150 L-21,-150 Z" fill="rgba(120,60,25,0.22)" />
+
+      <!-- HEAD GROUP (Natural 1:5.5 proportion, slight 3/4 feel) -->
+      <g id="karim-head" transform="translate(0, -206)">
+        <!-- Ears -->
+        <ellipse cx="-58" cy="10" rx="11" ry="18" fill="#D79A6F" />
+        <ellipse cx="58" cy="10" rx="11" ry="18" fill="#D79A6F" />
+        <!-- Sculpted Head -->
+        <path d="M-56,-22 C-56,-72 56,-72 56,-22 L52,32 C46,66 24,82 0,82 C-24,82 -46,66 -52,32 Z" fill="url(#skinKarim)" />
+        <!-- Soft Cheek Shading -->
+        <path d="M0,-62 C32,-62 56,-48 56,-22 L52,32 C46,66 24,82 0,82 Z" fill="rgba(150,80,35,0.08)" />
+        <!-- Cleanly Groomed Beard -->
+        <path d="M-51,22 C-47,64 -22,83 0,83 C22,83 47,64 51,22 C43,42 25,54 0,54 C-25,54 -43,42 -51,22 Z" fill="#1F2937" />
+        <path d="M-22,38 Q0,30 22,38 Q14,45 0,43 Q-14,45 -22,38 Z" fill="#1F2937" />
+        <!-- Hair -->
+        <path d="M-57,-18 C-60,-52 -32,-68 0,-68 C32,-68 60,-52 57,-18 C42,-32 22,-36 0,-36 C-22,-36 -42,-32 -57,-18 Z" fill="#1F2937" />
+
+        <!-- Calm Almond-Shaped Eyes (NO wide staring circles!) -->
+        <g id="karim-eyes" transform="translate(0, -4)">
+          <g transform="translate(-22, 0)">
+            <path d="M-12,0 Q0,-9 12,0 Q0,8 -12,0 Z" fill="#FFFFFF" />
+            <circle id="karim-pupil-l" cx="1.5" cy="0" r="5.5" fill="#1E293B" />
+            <circle cx="3" cy="-1.5" r="1.8" fill="#FFFFFF" />
+            <path d="M-13,-1 Q0,-10 13,-1" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+          <g transform="translate(22, 0)">
+            <path d="M-12,0 Q0,-9 12,0 Q0,8 -12,0 Z" fill="#FFFFFF" />
+            <circle id="karim-pupil-r" cx="1.5" cy="0" r="5.5" fill="#1E293B" />
+            <circle cx="3" cy="-1.5" r="1.8" fill="#FFFFFF" />
+            <path d="M-13,-1 Q0,-10 13,-1" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Expressive Brows -->
+        <g id="karim-brows" transform="translate(0, -18)">
+          <path d="M-34,1 Q-22,-5 -10,1" fill="none" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M10,1 Q22,-5 34,1" fill="none" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Minimal Nose -->
+        <path d="M0,-2 C4,10 5,19 -2,24" fill="none" stroke="#BE7E53" stroke-width="3" stroke-linecap="round" />
+
+        <!-- 6 Clean Mouth Visemes -->
+        <g id="karim-mouth-group" transform="translate(0, 47)">
+          <path id="karim-v0" d="M-14,0 Q0,8 14,0" fill="none" stroke="#682C22" stroke-width="3.4" stroke-linecap="round" />
+          <g id="karim-v1" opacity="0">
+            <path d="M-14,-2 Q0,-5 14,-2 Q12,7 0,7 Q-12,7 -14,-2 Z" fill="#6E2220" />
+            <path d="M-9,-2 L9,-2 L7,1.5 L-7,1.5 Z" fill="#FFFFFF" />
+          </g>
+          <g id="karim-v2" opacity="0">
+            <path d="M-16,-3 Q0,-7 16,-3 Q15,12 0,13 Q-15,12 -16,-3 Z" fill="#6E2220" />
+            <path d="M-10,-3 L10,-3 L8,1.5 L-8,1.5 Z" fill="#FFFFFF" />
+            <ellipse cx="0" cy="9" rx="7" ry="3.5" fill="#D97272" />
+          </g>
+          <g id="karim-v3" opacity="0">
+            <path d="M-19,-2 Q0,-5 19,-2 Q16,8 0,8.5 Q-16,8 -19,-2 Z" fill="#6E2220" />
+            <path d="M-13,-2 L13,-2 L11,2.5 L-11,2.5 Z" fill="#FFFFFF" />
+          </g>
+          <g id="karim-v4" opacity="0">
+            <ellipse cx="0" cy="3" rx="8.5" ry="9" fill="#6E2220" />
+          </g>
+          <g id="karim-v5" opacity="0">
+            <path d="M-17,-2 Q0,1 17,-2 Q13,10 0,11 Q-13,10 -17,-2 Z" fill="#FFFFFF" />
+          </g>
+        </g>
+
+        <!-- Sleek Safety Orange Hard Hat (Lineless) -->
+        <g id="karim-helmet" transform="translate(0, -44)">
+          <path d="M-64,8 C-64,-46 64,-46 64,8 Z" fill="url(#hatOrange)" />
+          <rect x="-10" y="-39" width="20" height="40" rx="6" fill="#FFA170" opacity="0.50" />
+          <path d="M-74,6 Q0,20 74,6 Q72,16 0,24 Q-72,16 -74,6 Z" fill="#D14D10" />
+          <rect x="-15" y="-20" width="30" height="15" rx="3" fill="#0F233C" />
+          <text x="0" y="-9" text-anchor="middle" fill="#F26522" font-family="SHSans" font-weight="700" font-size="9.5">SH</text>
+        </g>
+      </g>
+
+      <!-- Front Arm (Right) -->
+      <g id="karim-arm-r" transform="translate(82, -68)">
+        <path d="M0,0 C16,38 18,74 10,108" fill="none" stroke="url(#suitNavy)" stroke-width="36" stroke-linecap="round" />
+        <g id="karim-forearm-r" transform="translate(10, 108)">
+          <path d="M0,0 L34,-48" fill="none" stroke="#1E426F" stroke-width="30" stroke-linecap="round" />
+          <g transform="translate(38, -54)">
+            <ellipse cx="0" cy="0" rx="15" ry="17" fill="url(#skinKarim)" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- 4. LINELESS FLAT-EDITORIAL CHARACTER 2: ENG. NOUR (No black outlines!)  -->
+  <!-- ======================================================================= -->
+  <g id="char-nour" transform="translate(765, 1145) scale(1.26)" filter="url(#charDrop)">
+    <g id="nour-body">
+      <!-- Back Arm (Right) -->
+      <g id="nour-arm-r" transform="translate(72, -66)">
+        <path d="M0,0 C15,36 17,76 10,110" fill="none" stroke="url(#suitNavyShadow)" stroke-width="30" stroke-linecap="round" />
+        <g id="nour-forearm-r" transform="translate(10, 110)">
+          <path d="M0,0 L-8,62" fill="none" stroke="url(#suitNavy)" stroke-width="26" stroke-linecap="round" />
+          <ellipse cx="-10" cy="70" rx="14" ry="16" fill="url(#skinNour)" />
+        </g>
+      </g>
+
+      <!-- Tailored Blazer Torso -->
+      <path d="M-74,-80 C-76,-98 -56,-110 -30,-114 L30,-114 C56,-110 76,-98 74,-80 L68,195 L-68,195 Z" fill="url(#suitNavy)" />
+      <path d="M-74,-80 C-76,-98 -56,-110 -30,-114 L0,-114 L0,195 L-68,195 Z" fill="rgba(255,255,255,0.03)" />
+      <polygon points="-22,-114 0,-54 22,-114" fill="#FFFFFF" />
+      <polygon points="-32,-114 -22,-114 0,-54 -12,-50" fill="#234978" />
+      <polygon points="32,-114 22,-114 0,-54 12,-50" fill="#1A3A63" />
+      <rect x="-70" y="38" width="140" height="13" rx="3" fill="#F26522" />
+      <rect x="-56" y="-56" width="40" height="26" rx="5" fill="#091627" />
+      <text x="-36" y="-38" text-anchor="middle" fill="#F26522" font-family="SHSans" font-weight="700" font-size="13">SH</text>
+
+      <!-- Neck -->
+      <rect x="-18" y="-148" width="36" height="42" rx="12" fill="#D69C72" />
+
+      <!-- HEAD + TAILORED HIJAB -->
+      <g id="nour-head" transform="translate(0, -196)">
+        <!-- Hijab Drape -->
+        <path d="M-66,-14 C-70,-72 70,-72 66,-14 L76,72 C78,94 44,108 0,108 C-44,108 -78,94 -76,72 Z" fill="url(#hijabSlate)" />
+        <path d="M-66,42 Q0,78 66,42" fill="none" stroke="#F26522" stroke-width="4" stroke-linecap="round" />
+        <!-- Face -->
+        <path d="M-48,-16 C-48,-58 48,-58 48,-16 L44,26 C38,58 20,70 0,70 C-20,70 -38,58 -44,26 Z" fill="url(#skinNour)" />
+        <!-- Hijab Crown -->
+        <path d="M-58,-16 C-56,-66 56,-66 58,-16 C36,-38 -36,-38 -58,-16 Z" fill="#234B7E" />
+
+        <!-- Calm Almond Eyes + Sleek Thin Glasses -->
+        <g id="nour-eyes" transform="translate(0, -4)">
+          <g transform="translate(-19, 0)">
+            <path d="M-11,0 Q0,-8.5 11,0 Q0,7.5 -11,0 Z" fill="#FFFFFF" />
+            <circle id="nour-pupil-l" cx="-1.5" cy="0" r="5" fill="#1E293B" />
+            <circle cx="-3" cy="-1.5" r="1.7" fill="#FFFFFF" />
+            <path d="M-12,-1 Q0,-9.5 12,-1" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+          <g transform="translate(19, 0)">
+            <path d="M-11,0 Q0,-8.5 11,0 Q0,7.5 -11,0 Z" fill="#FFFFFF" />
+            <circle id="nour-pupil-r" cx="-1.5" cy="0" r="5" fill="#1E293B" />
+            <circle cx="-3" cy="-1.5" r="1.7" fill="#FFFFFF" />
+            <path d="M-12,-1 Q0,-9.5 12,-1" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+          <rect x="-34" y="-11" width="30" height="22" rx="7" fill="none" stroke="#0F233C" stroke-width="2.4" />
+          <rect x="4" y="-11" width="30" height="22" rx="7" fill="none" stroke="#0F233C" stroke-width="2.4" />
+          <line x1="-4" y1="-1" x2="4" y2="-1" stroke="#0F233C" stroke-width="2.4" />
+        </g>
+
+        <!-- Brows -->
+        <g id="nour-brows" transform="translate(0, -18)">
+          <path d="M-30,1 Q-19,-4.5 -8,1" fill="none" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M8,1 Q19,-4.5 30,1" fill="none" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round" />
+        </g>
+
+        <!-- Minimal Nose -->
+        <path d="M0,-2 C-3,9 -4,17 2,22" fill="none" stroke="#C58860" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- 6 Clean Mouth Visemes -->
+        <g id="nour-mouth-group" transform="translate(0, 42)">
+          <path id="nour-v0" d="M-13,0 Q0,8 13,0" fill="none" stroke="#8C3B3B" stroke-width="3.2" stroke-linecap="round" />
+          <g id="nour-v1" opacity="0">
+            <path d="M-13,-2 Q0,-5 13,-2 Q11,6 0,6.5 Q-11,6 -13,-2 Z" fill="#7D2428" />
+            <path d="M-8,-2 L8,-2 L6.5,1.5 L-6.5,1.5 Z" fill="#FFFFFF" />
+          </g>
+          <g id="nour-v2" opacity="0">
+            <path d="M-15,-3 Q0,-7 15,-3 Q14,11 0,12 Q-14,11 -15,-3 Z" fill="#7D2428" />
+            <path d="M-9,-3 L9,-3 L7.5,1.5 L-7.5,1.5 Z" fill="#FFFFFF" />
+            <ellipse cx="0" cy="8.5" rx="6" ry="3" fill="#E68A8A" />
+          </g>
+          <g id="nour-v3" opacity="0">
+            <path d="M-17,-2 Q0,-5 17,-2 Q14,7.5 0,8 Q-14,7.5 -17,-2 Z" fill="#7D2428" />
+            <path d="M-12,-2 L12,-2 L10,2.5 L-10,2.5 Z" fill="#FFFFFF" />
+          </g>
+          <g id="nour-v4" opacity="0">
+            <ellipse cx="0" cy="3" rx="7.5" ry="8.5" fill="#7D2428" />
+          </g>
+          <g id="nour-v5" opacity="0">
+            <path d="M-16,-2 Q0,1 16,-2 Q13,10 0,10.5 Q-13,10 -16,-2 Z" fill="#FFFFFF" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Front Arm (Left) + Slim Tablet -->
+      <g id="nour-arm-l" transform="translate(-72, -66)">
+        <path d="M0,0 C-15,36 -17,70 -10,104" fill="none" stroke="url(#suitNavy)" stroke-width="30" stroke-linecap="round" />
+        <g id="nour-forearm-l" transform="translate(-10, 104)">
+          <path d="M0,0 L-38,-42" fill="none" stroke="#1E426F" stroke-width="26" stroke-linecap="round" />
+          <g id="nour-tablet" transform="translate(-52, -58) rotate(-12)">
+            <rect x="-32" y="-44" width="64" height="88" rx="8" fill="#0F233C" />
+            <rect x="-25" y="-36" width="50" height="68" rx="4" fill="#183862" />
+            <path d="M-16,6 L-4,-8 L8,3 L18,-14" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <ellipse cx="-42" cy="-46" rx="14" ry="16" fill="url(#skinNour)" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle Horizontal Slide Wipe Mask (Editorial Transition) -->
+  <rect id="editorial-wipe" x="-1080" y="0" width="1080" height="1920" fill="#0F233C" opacity="0" />
+</svg>
+
+<!-- HTML OVERLAYS (ZERO TASHKEEL ON ALL WRITTEN TEXT!) -->
+<div id="html-overlay">
+  <!-- Scene 1: Architectural Hero Typography Block (upper-right, clean light background) -->
+  <div id="ov-s1" style="position:absolute;top:290px;left:64px;right:64px;direction:rtl;opacity:0;">
+    <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px;">
+      <div style="width:112px;height:112px;border-radius:14px;background:#0F233C;border:3px solid #F26522;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 16px 36px rgba(15,35,60,0.22);">
+        <div style="position:absolute;inset:9px;border-radius:7px;border:2px solid rgba(242,101,34,0.85);"></div>
+        <span style="font-family:'SHSans',sans-serif;font-weight:700;font-size:42px;color:#F26522;margin-top:-10px;">SH</span>
+        <div style="position:absolute;left:18px;right:24px;bottom:16px;height:4.5px;background:#F26522;"></div>
+        <div style="position:absolute;right:17px;bottom:13.5px;width:9px;height:9px;border-radius:50%;background:#F26522;"></div>
+      </div>
+      <div>
+        <div style="font-size:52px;font-weight:700;color:#0F233C;line-height:1.18;">SH للأنظمة الكهربائية والتحكم</div>
+        <div dir="ltr" style="font-family:'SHSans',sans-serif;font-size:18px;font-weight:700;letter-spacing:1.8px;color:#5A6B7D;margin-top:6px;">ELECTRICAL PANELS • CONTROL • STEAM BOILERS</div>
+      </div>
+    </div>
+    <div style="width:110px;height:6px;background:#F26522;border-radius:3px;margin-bottom:20px;"></div>
+    <div style="font-size:34px;font-weight:700;color:#1A3A63;line-height:1.45;">تصميم هندسي • تجميع • اختبار • تسليم</div>
+    <div style="font-size:24px;font-weight:400;color:#5A6B7D;margin-top:6px;">القاهرة الكبرى والمناطق الصناعية</div>
+  </div>
+
+  <!-- Scene 2: 3 Clean Stacked Solution Cards (aligned right of the 3 SVG icons at x=240..1020) -->
+  <div id="ov-s2" style="position:absolute;top:276px;left:244px;right:54px;display:flex;flex-direction:column;gap:22px;direction:rtl;opacity:0;">
+    <div id="ov-s2-1" class="sol-card" style="height:136px;">
+      <div>
+        <div style="font-size:32px;font-weight:700;color:#0F233C;">لوحات التوزيع والتحويل <span dir="ltr" style="color:#F26522;">ATS</span></div>
+        <div style="font-size:21px;color:#5A6B7D;margin-top:4px;">رئيسية وفرعية بإنترلوك ميكانيكي وكهربي</div>
+      </div>
+    </div>
+    <div id="ov-s2-2" class="sol-card" style="height:136px;">
+      <div>
+        <div style="font-size:32px;font-weight:700;color:#0F233C;">المحركات و <span dir="ltr" style="color:#F26522;">VFD • PLC</span></div>
+        <div style="font-size:21px;color:#5A6B7D;margin-top:4px;">طلمبات الآبار وخطوط الإنتاج والأتمتة</div>
+      </div>
+    </div>
+    <div id="ov-s2-3" class="sol-card" style="height:136px;">
+      <div>
+        <div style="font-size:32px;font-weight:700;color:#0F233C;">أنظمة <span dir="ltr" style="color:#F26522;">BMS</span> والإنذار والحريق</div>
+        <div style="font-size:21px;color:#5A6B7D;margin-top:4px;">تحكم مباني وبنوك مكثفات <span dir="ltr">PFC</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 3: Top Navy Titles + Bottom-Right Dual-Tier Brand Cards (x=476..1028, clear of Karim on left!) -->
+  <div id="ov-s3" style="position:absolute;inset:0;opacity:0;">
+    <div style="position:absolute;top:225px;left:70px;right:70px;display:flex;justify-content:space-between;direction:ltr;">
+      <div style="width:430px;text-align:center;font-size:26px;font-weight:700;color:#FFFFFF;" dir="rtl">مكاوي وغلايات بخار صناعية</div>
+      <div style="width:430px;text-align:center;font-size:26px;font-weight:700;color:#FFFFFF;" dir="rtl">أسلاك مرقمة ومخطط تنفيذي</div>
+    </div>
+
+    <div style="position:absolute;top:762px;left:476px;right:52px;display:flex;flex-direction:column;gap:20px;direction:rtl;">
+      <div class="tier-card" style="border-top:5px solid #F26522;">
+        <div class="tier-head">
+          <span style="font-size:26px;font-weight:700;color:#0F233C;">الفئة الممتازة</span>
+          <span dir="ltr" style="font-family:'SHSans',sans-serif;font-size:15px;font-weight:700;color:#F26522;">PREMIUM TIER 1</span>
+        </div>
+        <div class="tier-logos">
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/schneider-electric.svg" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/abb.svg" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/siemens.svg" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/omron.svg" /></div>
+        </div>
+      </div>
+      <div class="tier-card" style="border-top:5px solid #0F233C;">
+        <div class="tier-head">
+          <span style="font-size:26px;font-weight:700;color:#0F233C;">الفئة الاقتصادية</span>
+          <span dir="ltr" style="font-family:'SHSans',sans-serif;font-size:15px;font-weight:700;color:#5A6B7D;">INDUSTRIAL TIER 2</span>
+        </div>
+        <div class="tier-logos">
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/ls-electric.svg" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/chint.png" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/delta.svg" /></div>
+          <div class="tier-chip"><img src="__ROOT_URI__/public/brands/elsewedy.svg" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 4: Executive Deep Navy CTA End-Card (y=240..790, cleanly above characters!) -->
+  <div id="ov-s4" style="position:absolute;top:248px;left:64px;right:64px;display:flex;flex-direction:column;align-items:center;gap:18px;direction:rtl;opacity:0;">
+    <div style="font-size:48px;font-weight:700;color:#FFFFFF;text-align:center;line-height:1.25;">جاهز ننفذ لوحتك بمعيار هندسي؟</div>
+    <div id="ov-s4-cta" style="background:#F26522;color:#FFFFFF;padding:18px 52px;border-radius:14px;font-size:40px;font-weight:700;box-shadow:0 16px 38px rgba(242,101,34,0.38);">
+      اطلب مقايسة الآن
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <div style="background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.22);border-radius:12px;padding:14px 28px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:24px;font-weight:700;color:#4ADE80;">واتساب:</span>
+        <span dir="ltr" style="font-family:'SHSans',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;">0115 580 4733</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1.5px solid rgba(242,101,34,0.6);border-radius:12px;padding:14px 26px;">
+        <span dir="ltr" style="font-family:'SHSans',sans-serif;font-size:22px;font-weight:700;color:#FFAE85;">shh-electrical.vercel.app/ar/quote/</span>
+      </div>
+    </div>
+    <div style="font-size:22px;font-weight:700;color:#CBD5E1;margin-top:4px;">
+      جسر السويس • العبور • العاشر من رمضان • 6 أكتوبر
+    </div>
+  </div>
+</div>
+
+<!-- Broadcast Subtitles (ZERO tashkeel) -->
+<div id="subtitle-bar">
+  <div id="subtitle-pill">أهلا بكم في <span dir="ltr">SH</span> للأنظمة الكهربائية والتحكم</div>
+</div>
+
+<div id="progress-track"><div id="progress-fill"></div></div>
+
+<script>
+window.__TIMELINE__ = /*__TIMELINE_JSON__*/null;
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+
+function setViseme(prefix, mouthLevel, frameIdx, isSmiling) {
+  let active = 0;
+  if (mouthLevel > 0.08) {
+    if (mouthLevel < 0.25) active = 1;
+    else if (mouthLevel < 0.50) active = (frameIdx % 5 === 0) ? 3 : 1;
+    else if (mouthLevel < 0.78) active = (frameIdx % 4 === 0) ? 4 : 2;
+    else active = (frameIdx % 3 === 0) ? 3 : 2;
+  } else if (isSmiling) {
+    active = 5;
+  }
+  for (let v = 0; v <= 5; v++) {
+    const el = document.getElementById(`${prefix}-v${v}`);
+    if (el) el.setAttribute("opacity", v === active ? "1" : "0");
+  }
+}
+
+function getBlinkScale(t, offset) {
+  const period = 3.1;
+  const phase = (t + offset) % period;
+  if (phase > 2.96) {
+    const p = (phase - 2.96) / 0.14;
+    return 1.0 - 0.88 * Math.sin(Math.PI * p);
+  }
+  return 1.0;
+}
+
+window.renderFrame = function(frameIdx) {
+  const tl = window.__TIMELINE__;
+  if (!tl) return;
+  const fps = tl.fps || 30;
+  const t = frameIdx / fps;
+  const totalDur = tl.totalDuration || 19.0;
+
+  let scIdx = tl.scenes.length - 1;
+  for (let i = 0; i < tl.scenes.length; i++) {
+    const s = tl.scenes[i];
+    if (t >= s.start && t < s.start + s.duration) {
+      scIdx = i;
+      break;
+    }
+  }
+  const sc = tl.scenes[scIdx];
+  const localT = Math.max(0, t - sc.start);
+
+  // Header polarity (dark text on light scenes 0 & 1; white text on dark scenes 2 & 3)
+  const darkHeader = (scIdx === 2 || scIdx === 3);
+  document.getElementById("top-brand-ar").style.color = darkHeader ? "#FFFFFF" : "#0F233C";
+  document.getElementById("top-brand-en").style.color = darkHeader ? "#CBD5E1" : "#5A6B7D";
+  // Hide top-right small lockup in Scene 0 where the big hero SH lockup already sits top-right
+  document.getElementById("top-brand").style.opacity = scIdx === 0 ? "0" : "1";
+
+  // Subtitles & progress
+  const subPill = document.getElementById("subtitle-pill");
+  subPill.innerHTML = sc.caption;
+  const subFade = easeOut(localT / 0.22);
+  subPill.style.opacity = `${subFade}`;
+  subPill.style.transform = `translateY(${(1 - subFade) * 10}px)`;
+  document.getElementById("progress-fill").style.width = `${clamp01(t / totalDur) * 100}%`;
+
+  // Backdrops & Scene Groups
+  for (let i = 0; i < 4; i++) {
+    const bg = document.getElementById(`bg-scene-${i + 1}`);
+    if (bg) bg.setAttribute("opacity", i === scIdx ? "1" : "0");
+    const ov = document.getElementById(`ov-s${i + 1}`);
+    if (ov) ov.style.opacity = i === scIdx ? "1" : "0";
+  }
+  document.getElementById("props-scene-2").setAttribute("opacity", scIdx === 1 ? "1" : "0");
+  document.getElementById("props-scene-3").setAttribute("opacity", scIdx === 2 ? "1" : "0");
+
+  // Lip-sync, calm blinking, subtle head motion
+  const karimM = (tl.karimMouth && tl.karimMouth[frameIdx]) || 0;
+  const nourM = (tl.nourMouth && tl.nourMouth[frameIdx]) || 0;
+  const karimSpeaking = sc.speaker === "karim";
+  const nourSpeaking = sc.speaker === "nour";
+
+  setViseme("karim", karimM, frameIdx, scIdx === 3 || !karimSpeaking);
+  setViseme("nour", nourM, frameIdx, scIdx === 3 || !nourSpeaking);
+
+  const kBlink = getBlinkScale(t, 0.4);
+  const nBlink = getBlinkScale(t, 1.7);
+  document.getElementById("karim-eyes").setAttribute("transform", `translate(0,-4) scale(1,${kBlink.toFixed(3)})`);
+  document.getElementById("nour-eyes").setAttribute("transform", `translate(0,-4) scale(1,${nBlink.toFixed(3)})`);
+
+  document.getElementById("karim-brows").setAttribute("transform", `translate(0,${(-18 - karimM * 3.5).toFixed(2)})`);
+  document.getElementById("nour-brows").setAttribute("transform", `translate(0,${(-18 - nourM * 3.5).toFixed(2)})`);
+
+  const kBreath = Math.sin(t * 2.4) * 2.2;
+  const nBreath = Math.sin(t * 2.4 + 1.0) * 2.2;
+  const kHeadRot = karimSpeaking ? Math.sin(t * 5.2) * (1.2 + karimM * 1.8) : Math.sin(t * 2.0) * 0.8;
+  const nHeadRot = nourSpeaking ? Math.sin(t * 5.5) * (1.2 + nourM * 1.8) : Math.sin(t * 2.1 + 0.6) * 0.8;
+  document.getElementById("karim-head").setAttribute("transform", `translate(0,-206) rotate(${kHeadRot.toFixed(2)})`);
+  document.getElementById("nour-head").setAttribute("transform", `translate(0,-196) rotate(${nHeadRot.toFixed(2)})`);
+
+  // Varied Editorial Camera Framing per Scene (Hero Solo -> Nour Solo -> Split -> Duo Finale)
+  const kEl = document.getElementById("char-karim");
+  const nEl = document.getElementById("char-nour");
+
+  let kArmL = 10, kForeL = 8, kArmR = -10, kForeR = -14;
+  let nArmL = 8, nForeL = 10, nArmR = -10, nForeR = -8;
+  let showTablet = 1;
+
+  if (scIdx === 0) {
+    // Scene 1: Karim Hero Waist-Up on bottom-left (Nour hidden for clean editorial focus!)
+    const slideIn = easeOut(localT / 0.45);
+    const kx = lerp(210, 305, slideIn);
+    kEl.setAttribute("opacity", "1");
+    nEl.setAttribute("opacity", "0");
+    kEl.setAttribute("transform", `translate(${kx.toFixed(1)}, ${(1145 + kBreath).toFixed(1)}) scale(1.42)`);
+    kArmR = -26 + Math.sin(t * 4.2) * 8;
+    kForeR = -24 + Math.cos(t * 4.2) * 6;
+    kArmL = 10; kForeL = 6;
+
+    const ov1 = document.getElementById("ov-s1");
+    const p1 = easeOut(localT / 0.40);
+    ov1.style.opacity = `${p1}`;
+    ov1.style.transform = `translateY(${(1 - p1) * 18}px)`;
+  } else if (scIdx === 1) {
+    // Scene 2: Nour Hero Waist-Up on bottom-right, gesturing calmly toward stacked solution cards
+    const slideIn = easeOut(localT / 0.40);
+    const nx = lerp(850, 775, slideIn);
+    kEl.setAttribute("opacity", "0");
+    nEl.setAttribute("opacity", "1");
+    nEl.setAttribute("transform", `translate(${nx.toFixed(1)}, ${(1155 + nBreath).toFixed(1)}) scale(1.38)`);
+    nArmL = 22 + Math.sin(t * 4.4) * 7;
+    nForeL = -26 + Math.cos(t * 4.4) * 6;
+    nArmR = -10; nForeR = -6;
+    showTablet = 0;
+
+    // Staggered card entrance + live animated ATS/VFD icons
+    const c1 = easeOut(localT / 0.35);
+    const c2 = easeOut((localT - 0.35) / 0.35);
+    const c3 = easeOut((localT - 0.70) / 0.35);
+    document.getElementById("ov-s2-1").style.opacity = `${c1}`;
+    document.getElementById("ov-s2-1").style.transform = `translateX(${(1 - c1) * 28}px)`;
+    document.getElementById("ov-s2-2").style.opacity = `${c2}`;
+    document.getElementById("ov-s2-2").style.transform = `translateX(${(1 - c2) * 28}px)`;
+    document.getElementById("ov-s2-3").style.opacity = `${c3}`;
+    document.getElementById("ov-s2-3").style.transform = `translateX(${(1 - c3) * 28}px)`;
+
+    document.getElementById("s2-icon-1").setAttribute("opacity", `${c1}`);
+    document.getElementById("s2-icon-2").setAttribute("opacity", `${c2}`);
+    document.getElementById("s2-icon-3").setAttribute("opacity", `${c3}`);
+
+    const atsSw = clamp01((localT - 0.55) / 0.40);
+    document.getElementById("s2-lever").setAttribute("transform", `translate(0, 15) rotate(${lerp(-28, 28, easeOut(atsSw)).toFixed(1)})`);
+    document.getElementById("s2-dot-grid").setAttribute("fill", atsSw > 0.5 ? "#64748B" : "#EF4444");
+    document.getElementById("s2-dot-gen").setAttribute("fill", atsSw > 0.5 ? "#22C55E" : "#64748B");
+    document.getElementById("s2-rotor").setAttribute("transform", `rotate(${(t * 220).toFixed(1)})`);
+    const wy = Math.sin(t * 9) * 14;
+    document.getElementById("s2-sine").setAttribute("d", `M-46,-14 Q-23,${(-14 - wy).toFixed(1)} 0,-14 T46,-14`);
+  } else if (scIdx === 2) {
+    // Scene 3: Split-Screen — Karim on bottom-left, Brand Tiers on bottom-right, Steam + Panel on top navy
+    kEl.setAttribute("opacity", "1");
+    nEl.setAttribute("opacity", "0");
+    kEl.setAttribute("transform", `translate(240, ${(1175 + kBreath).toFixed(1)}) scale(1.25)`);
+    kArmR = -24 + Math.sin(t * 4.0) * 7;
+    kForeR = -22 + Math.cos(t * 4.0) * 5;
+
+    const pIn = easeOut(localT / 0.40);
+    document.getElementById("s3-boiler").setAttribute("opacity", `${pIn}`);
+    document.getElementById("s3-panel").setAttribute("opacity", `${easeOut((localT - 0.25) / 0.40)}`);
+    document.getElementById("ov-s3").style.opacity = `${pIn}`;
+
+    const gAng = -30 + Math.sin(t * 3.8) * 24;
+    const gx = -84 + Math.cos((gAng - 90) * Math.PI / 180) * 22;
+    const gy = 36 + Math.sin((gAng - 90) * Math.PI / 180) * 22;
+    document.getElementById("s3-needle").setAttribute("x2", gx.toFixed(1));
+    document.getElementById("s3-needle").setAttribute("y2", gy.toFixed(1));
+    const sw = Math.sin(t * 4) * 8;
+    document.getElementById("steam-wisp-1").setAttribute("transform", `translate(0, ${(-Math.abs(sw)).toFixed(1)})`);
+    document.getElementById("steam-wisp-2").setAttribute("transform", `translate(0, ${(-Math.abs(sw * 0.7)).toFixed(1)})`);
+  } else {
+    // Scene 4: Executive Deep Navy Finale — Both Karim & Nour standing side-by-side cleanly below CTA
+    kEl.setAttribute("opacity", "1");
+    nEl.setAttribute("opacity", "1");
+    kEl.setAttribute("transform", `translate(330, ${(1170 + kBreath).toFixed(1)}) scale(1.16)`);
+    nEl.setAttribute("transform", `translate(750, ${(1175 + nBreath).toFixed(1)}) scale(1.14)`);
+    kArmR = -22 + Math.sin(t * 3.5) * 5;
+    kForeR = -24;
+    nArmL = 20 + Math.sin(t * 3.5 + 0.5) * 5;
+    nForeL = -16;
+    showTablet = 1;
+
+    const ov4 = document.getElementById("ov-s4");
+    const p4 = easeOut(localT / 0.38);
+    ov4.style.opacity = `${p4}`;
+    ov4.style.transform = `translateY(${(1 - p4) * 14}px)`;
+    const pulse = 1 + Math.sin(t * 5.2) * 0.022;
+    document.getElementById("ov-s4-cta").style.transform = `scale(${pulse.toFixed(3)})`;
+  }
+
+  document.getElementById("karim-arm-l").setAttribute("transform", `translate(-82,-68) rotate(${kArmL.toFixed(1)})`);
+  document.getElementById("karim-forearm-l").setAttribute("transform", `translate(-12,112) rotate(${kForeL.toFixed(1)})`);
+  document.getElementById("karim-arm-r").setAttribute("transform", `translate(82,-68) rotate(${kArmR.toFixed(1)})`);
+  document.getElementById("karim-forearm-r").setAttribute("transform", `translate(10,108) rotate(${kForeR.toFixed(1)})`);
+
+  document.getElementById("nour-arm-l").setAttribute("transform", `translate(-72,-66) rotate(${nArmL.toFixed(1)})`);
+  document.getElementById("nour-forearm-l").setAttribute("transform", `translate(-10,104) rotate(${nForeL.toFixed(1)})`);
+  document.getElementById("nour-arm-r").setAttribute("transform", `translate(72,-66) rotate(${nArmR.toFixed(1)})`);
+  document.getElementById("nour-forearm-r").setAttribute("transform", `translate(10,110) rotate(${nForeR.toFixed(1)})`);
+  document.getElementById("nour-tablet").setAttribute("opacity", showTablet ? "1" : "0");
+
+  // Clean subtle editorial slide fade between scenes
+  const wipe = document.getElementById("editorial-wipe");
+  let wOp = 0;
+  let wX = -1080;
+  if (scIdx > 0 && localT < 0.20) {
+    const p = localT / 0.20;
+    wOp = (1 - p) * 0.65;
+    wX = lerp(0, 1080, easeOut(p));
+  } else if (scIdx + 1 < tl.scenes.length && (sc.duration - localT) < 0.18) {
+    const p = (0.18 - (sc.duration - localT)) / 0.18;
+    wOp = p * 0.65;
+    wX = lerp(-1080, 0, easeOut(p));
+  }
+  wipe.setAttribute("opacity", wOp.toFixed(3));
+  wipe.setAttribute("x", wX.toFixed(1));
+};
+</script>
+</body>
+</html>
