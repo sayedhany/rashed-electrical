@@ -4,6 +4,36 @@
       "source": "/",
       "destination": "/ar/",
       "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/steam-iron",
+      "destination": "/:locale/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/steam-iron/",
+      "destination": "/:locale/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/products/steam-iron",
+      "destination": "/:locale/products/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/products/steam-iron/",
+      "destination": "/:locale/products/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/guides/garment-factory-steam-boiler-guide",
+      "destination": "/:locale/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(ar|en)/guides/garment-factory-steam-boiler-guide/",
+      "destination": "/:locale/guides/",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -43,11 +43,6 @@ SOLUTIONS = [
         "MDB, SDB, and DB panels for lighting and power — industrial and commercial sites.",
     ),
     (
-        "Industrial steam irons & boilers",
-        "مكاوي البخار الصناعية والغلايات",
-        "Core workshop line: steam irons, 2–36 kW+ electric boilers, and IP54 heating control panels for garment factories & laundries.",
-    ),
-    (
         "Motor & pump control",
         "لوحات محركات ومضخات",
         "DOL, Star/Delta, soft starter, and VFD for factories, water stations, and deep wells.",
@@ -213,10 +208,9 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         5.5,
-        "Electrical panels & industrial steam-iron / boiler assemblies — "
-        "distribution, steam boilers, motor/ATS/VFD/PLC, BMS, and fire — "
-        "for factories and contractors across Greater Cairo. Neat wiring, "
-        "genuine components, dual-tier quotes.",
+        "Electrical and control panel building — distribution, motor/ATS/VFD/PLC, "
+        "BMS, fire, and PFC — for factories and contractors across Greater Cairo. "
+        "Neat wiring, genuine components, dual-tier quotes.",
     )
 
     pdf.set_xy(18, 132)
@@ -224,8 +218,8 @@ def draw_cover(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         160,
         6,
-        "لوحات كهربائية وتجميع مكاوي البخار الصناعية والغلايات — توزيع وغلايات بخار "
-        "وكنترول وATS وVFD وPLC وBMS وفاير — للمصانع والمقاولين في القاهرة الكبرى. "
+        "لوحات كهربائية وتحكم صناعي — توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC — "
+        "للمصانع والمقاولين في القاهرة الكبرى. "
         "توصيل مرتب، مكونات أصلية، ومقايسة بفئتين.",
         align=Align.R,
     )
@@ -285,14 +279,14 @@ def draw_solutions(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         90,
         4.5,
-        "Distribution, motor, ATS, VFD, PLC, BMS, fire, PFC, and steam-iron / boiler assemblies — built, tested, documented.",
+        "Distribution, motor, ATS, VFD, PLC, BMS, fire, and PFC panels — built, tested, documented.",
     )
     pdf.set_xy(110, 40)
     pdf.set_font("NotoAr", "", 9)
     pdf.multi_cell(
         86,
         5,
-        "لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC ومكاوي بخار وغلايات — تجميع واختبار وتوثيق.",
+        "لوحات توزيع وكنترول وATS وVFD وPLC وBMS وفاير وPFC — تجميع واختبار وتوثيق.",
         align=Align.R,
     )
 
@@ -587,7 +581,7 @@ def draw_cta(pdf: CatalogPDF) -> None:
     pdf.multi_cell(
         182,
         4.5,
-        "Website: https://sayedhany.github.io/rashed-electrical/  ·  "
+        "Website: https://shh-electrical.vercel.app/ar/  ·  "
         "Quote: /ar/quote/ or /en/quote/",
     )
 

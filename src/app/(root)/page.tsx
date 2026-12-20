@@ -11,7 +11,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "SH Electrical & Control Systems | SH للأنظمة الكهربائية والتحكم",
     description:
-      "Electrical panels, distribution boards, ATS, VFD, PLC, BMS, fire panels, and industrial steam irons & boilers in Greater Cairo, Egypt.",
+      "Electrical panels, distribution boards, ATS, VFD, PLC, BMS, fire, and PFC panels in Greater Cairo, Egypt.",
     robots: {
       index: false,
       follow: true,

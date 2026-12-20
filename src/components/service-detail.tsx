@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { PreviewableGalleryGrid } from "@/components/image-preview";
 import { RichDetailSections } from "@/components/rich-detail-sections";
-import { SteamBoilerEstimator } from "@/components/steam-boiler-estimator";
 import { whatsappUrl } from "@/lib/contact";
 import { getGuidesForService, guideCopy, guidePath } from "@/lib/guides";
 import type { Locale } from "@/lib/i18n";
@@ -132,10 +131,6 @@ export function ServiceDetail({
       </section>
 
       <RichDetailSections copy={copy} t={t} />
-
-      {service.slug === "steam-iron" ? (
-        <SteamBoilerEstimator locale={locale} />
-      ) : null}
 
       {service.gallery.length > 0 ? (
         <section className="border-t border-[color:var(--color-line)] bg-slate">

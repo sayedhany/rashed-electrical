@@ -1,15 +1,5 @@
 [
   {
-    "id": "steam-iron",
-    "image": "products/steam-iron.jpg",
-    "en": "Industrial steam iron & boiler unit",
-    "ar": "مكواة بخار صناعية ووحدة غلاية",
-    "spec_en": "Garment & laundry duty · 2–36 kW heater & steam control",
-    "spec_ar": "مصانع ملابس ومغاسل · تحكم سخان وبخار 2–36 كيلووات",
-    "priceMin": 6000,
-    "priceMax": 25000
-  },
-  {
     "id": "dol",
     "image": "products/dol.jpg",
     "en": "DOL motor panel",

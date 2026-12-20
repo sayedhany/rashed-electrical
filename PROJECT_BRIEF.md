@@ -3,10 +3,10 @@
 ## 1. Brand Identity & Overview
 - **Company Name:** SH Electrical & Control Systems
 - **Arabic Name:** SH للأنظمة الكهربائية والتحكم
-- **Tagline:** Electrical Panels • Control • ATS • BMS • Steam Irons
+- **Tagline:** Electrical Panels • Control • ATS • BMS • Fire
 - **Founder:** El-Sayed Hany Mohamed El-Sayed Rashed
 - **Location / Market:** Greater Cairo & Industrial Zones, Egypt (El Obour, 10th of Ramadan, 6th of October, Gesr El Suez, El Salam, Ismailia Desert Road).
-- **Business Model:** Electrical & control panel building + industrial steam iron & boiler assembly — distribution boards, industrial steam irons & 2–36 kW+ boilers for garment factories and laundries, motor/ATS/VFD/PLC control, BMS cabinets, fire alarm & firefighting panels — plus design, assembly, testing, and commissioning.
+- **Business Model:** Electrical & control panel building — distribution boards, motor/ATS/VFD/PLC control, BMS cabinets, fire alarm & firefighting panels, and power factor correction — plus design, assembly, testing, and commissioning.
 - **Brand Color Palette:**
   - Primary Color: Deep Navy Blue (`#0F233C`) — conveys engineering trust, stability, and precision.
   - Accent Color: Industrial Safety Orange (`#F26522`) — conveys power, energy, and control.
@@ -21,12 +21,11 @@
 5. **BMS Panels:** Building management system interface and control cabinets for HVAC, metering, and building automation contractors.
 6. **Fire Alarm & Firefighting Panels:** Fire alarm interface cabinets and firefighting pump / zone control panels for HVAC & firefighting contractor packages.
 7. **Power Factor Correction Panels:** Capacitor bank panels to eliminate utility penalties and optimize industrial power efficiency.
-8. **Industrial Steam Irons & Boiler Control Units:** Workshop-assembled industrial steam irons, boiler heating units (2–36 kW+), and IP54 steam control panels with PID/thermostat, pressure switch, low-water cutoff, and heat-resistant numbered wiring for garment factories, commercial/hospital laundries, and hotels.
-9. **Engineering Documentation & Support:** As-built CAD electrical schematics, numbered wiring, insulation/continuity testing, and 1-year assembly warranty.
+8. **Engineering Documentation & Support:** As-built CAD electrical schematics, numbered wiring, insulation/continuity testing, and 1-year assembly warranty.
 
 ## 3. Target Audience (B2B & B2C)
 - **Primary (B2B Partners):** Water-well drilling contractors, submersible pump suppliers, diesel generator dealers, HVAC & firefighting contractors, and small-to-medium machine builders.
-- **Secondary (Direct End-Users):** Factory maintenance managers, garment factory & industrial laundry operators, commercial building operators, and modern farm owners.
+- **Secondary (Direct End-Users):** Factory maintenance managers, commercial building operators, and modern farm owners.
 
 ## 4. Unique Value Propositions (Why Choose SH?)
 - **Zero-Clutter Engineering Standards:** Neat cable ducts, full wire numbering (cable markers), insulated ferrules/lugs on every termination, and strict color-coding.

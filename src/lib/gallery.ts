@@ -46,9 +46,4 @@ export const galleryItems: GalleryItem[] = [
     en: "Protection and switchgear layout",
     ar: "تخطيط الحماية والقواطع",
   },
-  {
-    src: "/products/steam-iron-panel.jpg",
-    en: "IP54 steam-boiler control panel with PID and numbered wiring",
-    ar: "لوحة تحكم غلاية بخار IP54 بـ PID وأسلاك مرقّمة",
-  },
 ];

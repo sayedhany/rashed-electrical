@@ -39,12 +39,6 @@ export function PageHeader({
             {t.nav.solutions}
           </Link>
           <Link
-            href={`${base}/steam-iron/`}
-            className="hidden text-sm font-semibold text-orange hover:text-white md:inline"
-          >
-            {t.nav.steamIron}
-          </Link>
-          <Link
             href={`${base}/products/`}
             className="hidden text-sm text-white/85 hover:text-white md:inline"
           >
@@ -76,8 +70,8 @@ export function PageHeader({
           <a
             href={whatsappUrl(
               locale === "ar"
-                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية أو مكاوي بخار صناعية / غلاية."
-                : "Hello — I need a quote for electrical panels or industrial steam irons / boilers.",
+                ? "مرحبًا، أحتاج مقايسة لوحة كهربائية."
+                : "Hello — I need an electrical panel quote.",
             )}
             target="_blank"
             rel="noopener noreferrer"

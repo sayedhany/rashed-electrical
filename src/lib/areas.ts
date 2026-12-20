@@ -38,9 +38,9 @@ export type AreaDef = {
 export const areas: AreaDef[] = [
   {
     slug: "gesr-el-suez",
-    recommendedServices: ["distribution", "steam-iron", "motor-panels", "ats"],
+    recommendedServices: ["distribution", "motor-panels", "ats", "vfd"],
     recommendedGuides: [
-      "garment-factory-steam-boiler-guide",
+      "star-delta-vs-soft-starter-vs-vfd",
       "mdb-sdb-distribution-board-guide",
       "electrical-panel-quality-checklist",
     ],
@@ -50,23 +50,23 @@ export const areas: AreaDef[] = [
       quoteLocation: "Gesr El Suez / El Salam, Cairo",
       metaTitle: "Electrical Panel Workshop in Gesr El Suez & El Salam Cairo — SH",
       metaDescription:
-        "SH Electrical panel-building workshop in Gesr El Suez serving El Salam & East Cairo factories: MDB/DB, ATS, motor panels & garment steam boilers.",
-      headline: "Electrical panel & steam-boiler workshop in Gesr El Suez & El Salam",
+        "SH Electrical panel-building workshop in Gesr El Suez serving El Salam & East Cairo factories: MDB/DB, ATS, motor, VFD & PLC control panels.",
+      headline: "Electrical & control panel workshop in Gesr El Suez & El Salam",
       support:
-        "Direct workshop access in Gesr El Suez for East Cairo garment ateliers, workshops, commercial buildings, and industrial zones along El Salam.",
+        "Direct workshop access in Gesr El Suez for East Cairo factories, workshops, commercial buildings, and industrial zones along El Salam.",
       overviewParagraphs: [
-        "Our electrical panel assembly workshop operates directly from Gesr El Suez, making pre-delivery inspection (FAT), urgent boiler control retrofits, and panel pickups fast and convenient for contractors and factories across Gesr El Suez, El Salam, Ain Shams, and El Marg.",
-        "Because garment workshops, commercial laundries, and light manufacturing plants cluster heavily along Gesr El Suez and El Salam Industrial Zone, we stock and assemble both standard distribution/control panels and 2–36 kW+ industrial steam-iron boiler units with numbered high-temperature wiring.",
+        "Our electrical panel assembly workshop operates directly from Gesr El Suez, making pre-delivery inspection (FAT), urgent control panel retrofits, and panel pickups fast and convenient for contractors and factories across Gesr El Suez, El Salam, Ain Shams, and El Marg.",
+        "Because light manufacturing plants, engineering workshops, and commercial sites cluster heavily along Gesr El Suez and El Salam Industrial Zone, we engineer and assemble distribution boards (MDB/SDB/DB), ATS changeover panels, motor starters, VFD cabinets, and PLC automation panels with numbered wiring and As-Built drawings.",
       ],
       localIndustries: [
-        "Ready-made garment factories, pressing workshops & commercial laundries",
         "Light manufacturing, plastics, and metalworking workshops in El Salam",
+        "Factories needing urgent Star/Delta, DOL, VFD, or panel retrofits",
         "Commercial buildings & backup diesel generator ATS installations",
         "Contractors picking up pre-tested panels directly from the workshop",
       ],
       logisticsPoints: [
         "Workshop base in Gesr El Suez — easy client inspection and FAT bench testing before dispatch.",
-        "Rapid turnaround for urgent boiler control retrofits and replacement Star/Delta or DOL panels.",
+        "Rapid turnaround for urgent control panel retrofits and replacement Star/Delta or DOL panels.",
         "Every build includes Economic (Tier 2) and Premium (Tier 1) pricing options plus As-Built CAD schematics.",
       ],
       faqs: [
@@ -75,8 +75,8 @@ export const areas: AreaDef[] = [
           a: "Yes — contractors and factory maintenance engineers are welcome to inspect wiring, Megger test results, and bench functional tests at our Gesr El Suez workshop before pickup or delivery.",
         },
         {
-          q: "Do you handle urgent steam-boiler panel repairs and replacements in Gesr El Suez and El Salam?",
-          a: "Yes — we build drop-in IP54 replacement control panels for burned garment factory boilers and supply complete 2–36 kW+ steam-iron units.",
+          q: "Do you handle urgent control panel repairs and replacements in Gesr El Suez and El Salam?",
+          a: "Yes — we build drop-in IP54 replacement control panels, motor starters, ATS cabinets, and distribution boards tested before dispatch.",
         },
       ],
     },
@@ -86,23 +86,23 @@ export const areas: AreaDef[] = [
       quoteLocation: "جسر السويس / مدينة السلام، القاهرة",
       metaTitle: "ورشة لوحات كهربائية في جسر السويس والسلام القاهرة — SH",
       metaDescription:
-        "ورشة SH لتجميع اللوحات الكهربائية في جسر السويس لخدمة مصانع السلام وشرق القاهرة: توزيع MDB، ATS، محركات، ومكاوي وغلايات البخار.",
-      headline: "ورشة تجميع اللوحات الكهربائية وغلايات البخار في جسر السويس والسلام",
+        "ورشة SH لتجميع اللوحات الكهربائية في جسر السويس لخدمة مصانع السلام وشرق القاهرة: توزيع MDB، ATS، محركات، VFD وPLC.",
+      headline: "ورشة تجميع اللوحات الكهربائية والتحكم في جسر السويس والسلام",
       support:
-        "موقع ورشتنا المباشر في جسر السويس لخدمة مصانع الملابس والورش والمقاولين في جسر السويس ومنطقة السلام الصناعية وشرق القاهرة.",
+        "موقع ورشتنا المباشر في جسر السويس لخدمة المصانع والورش والمقاولين في جسر السويس ومنطقة السلام الصناعية وشرق القاهرة.",
       overviewParagraphs: [
-        "تعمل ورشة SH مباشرة من منطقة جسر السويس، مما يسهّل على المهندسين والمقاولين معاينة اللوحات واختبارها على البنش (FAT) أو استلام لوحات التوزيع والتحكم ولوحات غلايات البخار بسرعة لمناطق جسر السويس والسلام وعين شمس والمرج.",
-        "نظراً لكثافة مصانع الملابس الجاهزة والمغاسل والورش الهندسية في جسر السويس والسلام، نوفر تجهيزاً سريعاً للوحات التوزيع MDB/SDB ولوحات المحركات بالإضافة إلى وحدات مكاوي البخار الصناعية وغلايات 2–36+ كيلووات.",
+        "تعمل ورشة SH مباشرة من منطقة جسر السويس، مما يسهّل على المهندسين والمقاولين معاينة اللوحات واختبارها على البنش (FAT) أو استلام لوحات التوزيع والتحكم بسرعة لمناطق جسر السويس والسلام وعين شمس والمرج.",
+        "نظراً لكثافة المصانع والورش الهندسية والمباني التجارية في جسر السويس والسلام، نوفر تجهيزاً سريعاً للوحات التوزيع MDB/SDB ولوحات المحركات وVFD وATS وPLC بأسلاك مرقّمة ومخططات As-Built.",
       ],
       localIndustries: [
-        "مصانع الملابس الجاهزة وورش الكي والمغاسل التجارية",
         "الورش الصناعية ومصانع البلاستيك والتشغيل في منطقة السلام",
+        "المصانع التي تحتاج تحديث لوحات الكهرباء أو بدائل ستار/دلتا وDOL وVFD",
         "المباني الإدارية والتجارية وأنظمة مولدات الـ ATS",
         "المقاولون الراغبون في المعاينة والاستلام المباشر من الورشة",
       ],
       logisticsPoints: [
         "مقر الورشة في جسر السويس — سهولة المعاينة والاختبار العملي قبل الخروج.",
-        "استجابة سريعة لتحديث لوحات الكهرباء التالفة في الغلايات والماكينات.",
+        "استجابة سريعة لتحديث لوحات الكهرباء التالفة في المصانع والماكينات.",
         "مقايسة بفئتين (اقتصادي وممتاز) مع مخطط As-Built وضمان تجميع سنة.",
       ],
       faqs: [
@@ -111,39 +111,39 @@ export const areas: AreaDef[] = [
           a: "نعم بالتأكيد، نرحب بزيارة المهندسين والمقاولين لمراجعة التقفيل والترقيم واختبار التشغيل في الورشة قبل الشحن.",
         },
         {
-          q: "هل توفرون لوحات بديلة سريعة لغلايات مصانع الملابس في جسر السويس والسلام؟",
-          a: "نعم، ننفذ لوحات IP54 بديلة مجمّعة وجاهزة للتركيب الفوري أو وحدات غلايات ومكاوي كاملة.",
+          q: "هل توفرون لوحات تحكم بديلة سريعة لمصانع جسر السويس والسلام؟",
+          a: "نعم، ننفذ لوحات IP54 بديلة مجمّعة وجاهزة للتركيب الفوري ولوحات محركات وتوزيع وATS مختبرة قبل التسليم.",
         },
       ],
     },
   },
   {
     slug: "el-obour",
-    recommendedServices: ["distribution", "steam-iron", "pfc", "plc"],
+    recommendedServices: ["distribution", "pfc", "plc", "vfd"],
     recommendedGuides: [
-      "garment-factory-steam-boiler-guide",
       "power-factor-correction-egypt",
       "tier-1-vs-tier-2-switchgear",
+      "plc-hmi-automation-panel-guide",
     ],
     en: {
       name: "El Obour Industrial City",
       shortLabel: "El Obour City",
       quoteLocation: "El Obour Industrial City",
-      metaTitle: "Electrical Panels & Steam Boilers in El Obour Industrial City — SH",
+      metaTitle: "Electrical & Control Panels in El Obour Industrial City — SH",
       metaDescription:
-        "Electrical distribution boards, PFC capacitor banks, PLC/VFD panels & garment steam boilers delivered from Gesr El Suez to El Obour Industrial City.",
-      headline: "Electrical panels & boiler systems for El Obour Industrial City",
+        "Electrical distribution boards, PFC capacitor banks, PLC/VFD & ATS panels delivered from Gesr El Suez to El Obour Industrial City.",
+      headline: "Electrical & control panels for El Obour Industrial City",
       support:
-        "Fast delivery from nearby Gesr El Suez to El Obour factories — MDB/SDB boards, PFC banks, motor/VFD/PLC panels, and garment steam boilers.",
+        "Fast delivery from nearby Gesr El Suez to El Obour factories — MDB/SDB boards, PFC banks, ATS, and motor/VFD/PLC panels.",
       overviewParagraphs: [
-        "El Obour Industrial City sits minutes away from our Gesr El Suez workshop along the Ismailia corridor, allowing fast delivery and site support for food processing plants, garment & textile factories, packaging lines, and plastic molding facilities.",
-        "Plants in El Obour Industrial Zones frequently request Power Factor Correction (PFC) capacitor banks to cut monthly utility penalties, Main Distribution Boards (MDB) for factory expansions, PLC/HMI automation cabinets, and 2–36 kW+ steam-boiler assemblies for textile finishing.",
+        "El Obour Industrial City sits minutes away from our Gesr El Suez workshop along the Ismailia corridor, allowing fast delivery and site support for food processing plants, textile factories, packaging lines, and plastic molding facilities.",
+        "Plants in El Obour Industrial Zones frequently request Power Factor Correction (PFC) capacitor banks to cut monthly utility penalties, Main Distribution Boards (MDB) for factory expansions, VFD pump/fan drives, and PLC/HMI automation cabinets.",
       ],
       localIndustries: [
-        "Garment & textile finishing factories (steam irons, multi-iron boilers & retrofits)",
         "Food, beverage & packaging lines (PLC/HMI, VFD & stainless/IP54 cabinets)",
         "Plastics, chemical & metal factories (MDB/SDB distribution & PFC banks)",
         "Cold storage & warehouses (ATS generator transfer & chiller/BMS panels)",
+        "Factory expansions requiring dual-tier motor control and SLD-built panels",
       ],
       logisticsPoints: [
         "Direct corridor access from Gesr El Suez into El Obour Industrial Zones 1 & 2 and Extension.",
@@ -152,8 +152,8 @@ export const areas: AreaDef[] = [
       ],
       faqs: [
         {
-          q: "How fast can SH deliver panels or steam boiler units to El Obour City?",
-          a: "Because our workshop is in nearby Gesr El Suez, standard control panels and boiler assemblies deliver quickly to all El Obour industrial zones once bench testing is complete.",
+          q: "How fast can SH deliver electrical panels to El Obour City?",
+          a: "Because our workshop is in nearby Gesr El Suez, standard control and distribution panels deliver quickly to all El Obour industrial zones once bench testing is complete.",
         },
         {
           q: "Do you build PFC capacitor bank panels to stop utility penalties in El Obour factories?",
@@ -165,21 +165,21 @@ export const areas: AreaDef[] = [
       name: "مدينة العبور الصناعية",
       shortLabel: "العبور",
       quoteLocation: "المنطقة الصناعية بالعبور",
-      metaTitle: "لوحات كهربائية وغلايات بخار في مدينة العبور الصناعية — SH",
+      metaTitle: "لوحات كهربائية وتحكم صناعي في مدينة العبور الصناعية — SH",
       metaDescription:
-        "تصميم وتوريد لوحات التوزيع MDB وبنوك المكثفات PFC ولوحات PLC وVFD وغلايات مكاوي البخار لمصانع مدينة العبور الصناعية.",
-      headline: "لوحات كهربائية وغلايات بخار لمصانع مدينة العبور الصناعية",
+        "تصميم وتوريد لوحات التوزيع MDB وبنوك المكثفات PFC ولوحات PLC وVFD وATS لمصانع مدينة العبور الصناعية.",
+      headline: "لوحات كهربائية ولوحات تحكم لمصانع مدينة العبور الصناعية",
       support:
-        "توريد سريع من ورشتنا القريبة بجسر السويس إلى المناطق الصناعية بالعبور — لوحات توزيع وتحكم وبنوك مكثفات ومكاوي بخار.",
+        "توريد سريع من ورشتنا القريبة بجسر السويس إلى المناطق الصناعية بالعبور — لوحات توزيع وتحكم وبنوك مكثفات وPLC وVFD.",
       overviewParagraphs: [
-        "تقع مدينة العبور الصناعية على بُعد دقائق من ورشتنا في جسر السويس، مما يتيح سرعة التسليم والدعم الفني لمصانع الملابس والنسيج والمصانع الغذائية وخطوط التعبئة ومصانع البلاستيك في المناطق الصناعية بالعبور.",
-        "تشمل أبرز طلبات مصانع العبور لوحات تحسين معامل القدرة (PFC) لإلغاء غرامات فاتورة الكهرباء، ولوحات التوزيع الرئيسية MDB عند التوسعات، ولوحات الأتمتة PLC/VFD، ووحدات غلايات ومكاوي البخار (2–36+ كيلووات).",
+        "تقع مدينة العبور الصناعية على بُعد دقائق من ورشتنا في جسر السويس، مما يتيح سرعة التسليم والدعم الفني لمصانع الأغذية وخطوط التعبئة ومصانع البلاستيك والنسيج والصناعات الهندسية بالعبور.",
+        "تشمل أبرز طلبات مصانع العبور لوحات تحسين معامل القدرة (PFC) لإلغاء غرامات فاتورة الكهرباء، ولوحات التوزيع الرئيسية MDB عند التوسعات، ولوحات التحكم والأتمتة PLC/VFD وATS.",
       ],
       localIndustries: [
-        "مصانع الملابس الجاهزة والنسيج (مكاوي البخار والغلايات ولوحات التسخين)",
         "مصانع الأغذية والتعبئة والتغليف (لوحات PLC وHMI وVFD)",
         "مصانع البلاستيك والمعدن (توزيع MDB/SDB وبنوك المكثفات PFC)",
         "ثلاجات التبريد والمخازن (لوحات ATS للمولدات وكنترول التبريد)",
+        "توسعات المصانع التي تحتاج لوحات توزيع وكنترول وفق المخطط الأحادي",
       ],
       logisticsPoints: [
         "قرب جغرافي مباشر من جسر السويس إلى المنطقة الصناعية الأولى والثانية وامتداد العبور.",
@@ -188,7 +188,7 @@ export const areas: AreaDef[] = [
       ],
       faqs: [
         {
-          q: "هل يتوفر توريد سريع للوحات والغلايات داخل مناطق العبور الصناعية؟",
+          q: "هل يتوفر توريد سريع للوحات الكهربائية داخل مناطق العبور الصناعية؟",
           a: "نعم، لقربنا المباشر من العبور يتم تسليم اللوحات المختبرة بسرعة لكافة المناطق الصناعية بالعبور.",
         },
         {
@@ -200,11 +200,11 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "10th-of-ramadan",
-    recommendedServices: ["distribution", "pfc", "steam-iron", "plc", "ats"],
+    recommendedServices: ["distribution", "pfc", "plc", "ats", "vfd"],
     recommendedGuides: [
       "power-factor-correction-egypt",
-      "garment-factory-steam-boiler-guide",
       "ats-panel-sizing-guide",
+      "tier-1-vs-tier-2-switchgear",
     ],
     en: {
       name: "10th of Ramadan City",
@@ -212,18 +212,18 @@ export const areas: AreaDef[] = [
       quoteLocation: "10th of Ramadan Industrial City",
       metaTitle: "Industrial Control & Distribution Panels 10th of Ramadan — SH",
       metaDescription:
-        "Custom MDB/SDB, ATS, VFD, PLC, PFC capacitor banks & garment steam boilers built for 10th of Ramadan Industrial City factories by SH Electrical.",
-      headline: "Industrial control, distribution & boiler panels for 10th of Ramadan City",
+        "Custom MDB/SDB, ATS, VFD, PLC & PFC capacitor bank panels built for 10th of Ramadan Industrial City factories by SH Electrical.",
+      headline: "Industrial control & distribution panels for 10th of Ramadan City",
       support:
         "Serving heavy & medium factories across 10th of Ramadan industrial zones (A1–A6, B, C) via the Ismailia corridor from our Gesr El Suez shop.",
       overviewParagraphs: [
-        "10th of Ramadan City is one of Egypt's largest industrial hubs, demanding continuous 24/7 uptime across textile mills, ready-made garment exporters, plastics extrusion, food plants, and engineering factories.",
-        "SH Electrical & Control Systems builds heavy-duty Tier 1 (Schneider, ABB, Siemens, Omron) and cost-effective Tier 2 (LS, CHINT, Delta, Lovato) panels designed for maintainable plant operations: copper MDBs, 63A–800A+ ATS changeover panels, detuned PFC banks, PLC/VFD line cabinets, and multi-iron central steam boilers.",
+        "10th of Ramadan City is one of Egypt's largest industrial hubs, demanding continuous 24/7 uptime across textile mills, plastics extrusion, food plants, and engineering factories.",
+        "SH Electrical & Control Systems builds heavy-duty Tier 1 (Schneider, ABB, Siemens, Omron) and cost-effective Tier 2 (LS, CHINT, Delta, Lovato) panels designed for maintainable plant operations: copper MDBs, 63A–800A+ ATS changeover panels, detuned PFC banks, and PLC/VFD line cabinets.",
       ],
       localIndustries: [
-        "Export garment & textile factories (central multi-iron 12–36 kW+ steam boilers & VFD drives)",
-        "Plastics, packaging & extrusion lines (PLC/HMI, temperature & motor control)",
+        "Plastics, packaging & extrusion lines (PLC/HMI, VFD & motor control)",
         "Heavy manufacturing & steel/engineering plants (MDB, detuned PFC & ATS)",
+        "Textile & food factories (continuous-duty VFD drives & distribution boards)",
         "MEP & firefighting contractors serving new 10th of Ramadan factory builds",
       ],
       logisticsPoints: [
@@ -248,18 +248,18 @@ export const areas: AreaDef[] = [
       quoteLocation: "مدينة العاشر من رمضان الصناعية",
       metaTitle: "لوحات كهربائية وتحكم صناعي في العاشر من رمضان — SH",
       metaDescription:
-        "تصميم وتجميع لوحات التوزيع MDB وATS وVFD وPLC وبنوك المكثفات PFC وغلايات البخار لمصانع العاشر من رمضان من ورشة SH.",
-      headline: "لوحات التحكم الصناعي والتوزيع والغلايات لمصانع العاشر من رمضان",
+        "تصميم وتجميع لوحات التوزيع MDB وATS وVFD وPLC وبنوك المكثفات PFC لمصانع العاشر من رمضان من ورشة SH.",
+      headline: "لوحات التحكم الصناعي والتوزيع لمصانع العاشر من رمضان",
       support:
         "خدمة المصانع والمناطق الصناعية بالعاشر من رمضان (A1–A6 والمناطق الثقيلة) عبر محور الإسماعيلية مع تسليم مختبر ومخططات As-Built.",
       overviewParagraphs: [
-        "تُعد مدينة العاشر من رمضان من أكبر القلاع الصناعية في مصر، وتحتاج مصانعها إلى لوحات كهربائية تتحمل التشغيل المستمر في خطوط النسيج والملابس الجاهزة والبلاستيك والصناعات الهندسية والغذائية.",
-        "توفر SH لمصانع العاشر خيارات الفئة الأولى الثقيلة (Schneider / ABB / Siemens / Omron) والفئة الثانية الاقتصادية (LS / CHINT / Delta / Lovato) لجميع اللوحات: لوحات التوزيع الرئيسية MDB، ولوحات التحويل التلقائي ATS للمولدات، وبنوك المكثفات PFC مع ملفات التوافقيات، ولوحات PLC وVFD، وغلايات البخار المركزية.",
+        "تُعد مدينة العاشر من رمضان من أكبر القلاع الصناعية في مصر، وتحتاج مصانعها إلى لوحات كهربائية تتحمل التشغيل المستمر في خطوط النسيج والبلاستيك والصناعات الهندسية والغذائية.",
+        "توفر SH لمصانع العاشر خيارات الفئة الأولى الثقيلة (Schneider / ABB / Siemens / Omron) والفئة الثانية الاقتصادية (LS / CHINT / Delta / Lovato) لجميع اللوحات: لوحات التوزيع الرئيسية MDB، ولوحات التحويل التلقائي ATS للمولدات، وبنوك المكثفات PFC مع ملفات التوافقيات، ولوحات PLC وVFD.",
       ],
       localIndustries: [
-        "مصانع الملابس الجاهزة والتصدير والنسيج (غلايات 12–36+ كيلووات ولوحات VFD)",
-        "مصانع البلاستيك والطباعة والتعبئة (لوحات PLC وHMI وتحكم حرارة)",
+        "مصانع البلاستيك والطباعة والتعبئة (لوحات PLC وHMI وVFD)",
         "المصانع الهندسية والثقيلة (MDB رئيسية، بنوك مكثفات Detuned PFC، لوحات ATS)",
+        "مصانع النسيج والأغذية (لوحات توزيع وتشغيل محركات مستمر)",
         "مقاولو الكهروميكانيك ومكافحة الحريق بالمصانع الجديدة في العاشر",
       ],
       logisticsPoints: [
@@ -281,7 +281,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "6th-of-october",
-    recommendedServices: ["bms", "fire", "distribution", "ats", "steam-iron"],
+    recommendedServices: ["bms", "fire", "distribution", "ats", "plc"],
     recommendedGuides: [
       "bms-and-firefighting-panels-guide",
       "mdb-sdb-distribution-board-guide",
@@ -299,12 +299,12 @@ export const areas: AreaDef[] = [
         "Supporting 6th of October industrial zones, Abu Rawash, and West Cairo commercial/MEP projects with dual-tier workshop-built panels.",
       overviewParagraphs: [
         "West Cairo — spanning 6th of October Industrial Zones 1–6, Abu Rawash, and Sheikh Zayed commercial compounds — combines heavy industrial manufacturing with large commercial MEP, HVAC, and firefighting packages.",
-        "SH builds consultant-ready BMS marshalling cabinets, RAL 3000 firefighting pump & fire-alarm interface panels, MDB/SDB distribution boards, ATS generator panels, and garment/laundry steam-boiler assemblies delivered directly to West Cairo job sites.",
+        "SH builds consultant-ready BMS marshalling cabinets, RAL 3000 firefighting pump & fire-alarm interface panels, MDB/SDB distribution boards, ATS generator panels, and industrial control cabinets delivered directly to West Cairo job sites.",
       ],
       localIndustries: [
         "Commercial compounds, malls & hospitals (BMS DDC cabinets, SDB/MDB & firefighting panels)",
         "6th of October & Abu Rawash factories (MDB, PFC banks, motor & PLC control)",
-        "Hotel & hospital central laundries + garment plants (steam-iron boiler control)",
+        "Industrial plants upgrading existing control boards with dual-tier switchgear",
         "HVAC & MEP contractors requiring labeled terminal schedules for handover",
       ],
       logisticsPoints: [
@@ -335,12 +335,12 @@ export const areas: AreaDef[] = [
         "نخدم المناطق الصناعية في 6 أكتوبر وأبو رواش ومشاريع المقاولات التجارية بالشيخ زايد بلوحات مجمّعة ومختبرة بفئتين.",
       overviewParagraphs: [
         "يجمع غرب القاهرة — من المناطق الصناعية بمدينة 6 أكتوبر وأبو رواش إلى المجمعات التجارية والطبية بالشيخ زايد — بين احتياجات المصانع وحزم مقاولات التكييف وإدارة المباني والـ BMS ومكافحة الحريق.",
-        "نوفر لمشاريع 6 أكتوبر كابينات BMS مرقّمة النقاط، ولوحات طلمبات وربط إنذار الحريق RAL 3000، ولوحات التوزيع MDB/SDB، ولوحات المولدات ATS، ووحدات غلايات ومكاوي البخار للمغاسل والمصانع.",
+        "نوفر لمشاريع 6 أكتوبر كابينات BMS مرقّمة النقاط، ولوحات طلمبات وربط إنذار الحريق RAL 3000، ولوحات التوزيع MDB/SDB، ولوحات المولدات ATS، ولوحات التحكم والأتمتة للمصانع.",
       ],
       localIndustries: [
         "المجمعات التجارية والإدارية والمستشفيات بالشيخ زايد (لوحات BMS والحريق والتوزيع)",
         "مصانع المناطق الصناعية في 6 أكتوبر وأبو رواش (MDB، بنوك مكثفات، أتمتة PLC)",
-        "مغاسل الفنادق والمستشفيات ومصانع الملابس (غلايات ومكاوي البخار)",
+        "المصانع التي تحتاج تحديث لوحات التحكم القديمة بمكونات أصلية بفئتين",
         "مقاولو التكييف والـ MEP الباحثون عن تسليم منضبط بمخططات As-Built",
       ],
       logisticsPoints: [
@@ -443,7 +443,7 @@ export const areas: AreaDef[] = [
   },
   {
     slug: "greater-cairo",
-    recommendedServices: ["distribution", "ats", "bms", "fire", "steam-iron"],
+    recommendedServices: ["distribution", "ats", "bms", "fire", "pfc"],
     recommendedGuides: [
       "mdb-sdb-distribution-board-guide",
       "bms-and-firefighting-panels-guide",
@@ -455,18 +455,18 @@ export const areas: AreaDef[] = [
       quoteLocation: "Greater Cairo / New Cairo / Badr City",
       metaTitle: "Electrical Panel Builder Greater Cairo, New Cairo & Badr — SH",
       metaDescription:
-        "Full-scope electrical panels across Greater Cairo, New Cairo & Badr City: MDB/SDB, ATS, VFD, PLC, BMS, fire panels & industrial steam boilers.",
+        "Full-scope electrical & control panels across Greater Cairo, New Cairo & Badr City: MDB/SDB, ATS, VFD, PLC, BMS, fire & PFC panels.",
       headline: "Full-scope electrical & control panels across Greater Cairo, New Cairo & Badr",
       support:
-        "One engineering workshop standard for Cairo commercial towers, Badr Industrial City plants, hotel laundries, and MEP contractors — plus governorates by arrangement.",
+        "One engineering workshop standard for Cairo commercial towers, Badr Industrial City plants, and MEP contractors — plus governorates by arrangement.",
       overviewParagraphs: [
-        "Across Greater Cairo, New Cairo, Nasr City, Maadi, Heliopolis, and Badr Industrial City, SH Electrical & Control Systems serves commercial building operators, MEP contractors, hotel/hospital laundries, and light-to-heavy factories.",
-        "Whether you need an SLD-built MDB/SDB distribution suite, silent-switching ATS panels, DDC BMS cabinets, firefighting pump controllers, or industrial steam boilers, every quote presents Economic (Tier 2) and Premium (Tier 1) options clearly.",
+        "Across Greater Cairo, New Cairo, Nasr City, Maadi, Heliopolis, and Badr Industrial City, SH Electrical & Control Systems serves commercial building operators, MEP contractors, and light-to-heavy factories.",
+        "Whether you need an SLD-built MDB/SDB distribution suite, silent-switching ATS panels, DDC BMS cabinets, firefighting pump controllers, or PFC capacitor banks, every quote presents Economic (Tier 2) and Premium (Tier 1) options clearly.",
       ],
       localIndustries: [
         "Badr City & Katameya industrial zones (MDB, PFC, VFD & PLC automation panels)",
         "New Cairo & Heliopolis commercial buildings (SDB, ATS, BMS & firefighting)",
-        "Hotels, hospitals & central laundries across Cairo (steam-iron boilers & retrofits)",
+        "Standby generator dealers & facility operators across Greater Cairo",
         "Other Egyptian governorates supplied by arrangement with full pre-tested handover",
       ],
       logisticsPoints: [
@@ -491,18 +491,18 @@ export const areas: AreaDef[] = [
       quoteLocation: "القاهرة الكبرى / القاهرة الجديدة / مدينة بدر",
       metaTitle: "بناء اللوحات الكهربائية في القاهرة الكبرى والقاهرة الجديدة وبدر — SH",
       metaDescription:
-        "لوحات توزيع MDB وSDB، ولوحات ATS وVFD وPLC وBMS ومكافحة الحريق ومكاوي وغلايات البخار في القاهرة الكبرى والقاهرة الجديدة وبدر.",
+        "لوحات توزيع MDB وSDB، ولوحات ATS وVFD وPLC وBMS ومكافحة الحريق وبنوك المكثفات PFC في القاهرة الكبرى والقاهرة الجديدة وبدر.",
       headline: "تجميع اللوحات الكهربائية ولوحات التحكم في القاهرة الكبرى والقاهرة الجديدة وبدر",
       support:
         "معيار ورشة واحد لمشروعات القاهرة الكبرى والقاهرة الجديدة ومصانع مدينة بدر والقطامية — مع الشحن لباقي المحافظات بالاتفاق.",
       overviewParagraphs: [
-        "نخدم في SH للأنظمة الكهربائية والتحكم مقاولي الكهروميكانيك والمباني الإدارية والمصانع والفنادق والمستشفيات في القاهرة الكبرى والقاهرة الجديدة ومصر الجديدة والمعادي ومدينة بدر الصناعية والقطامية.",
-        "سواء كنت بحاجة إلى لوحات توزيع MDB/SDB حسب المخطط الأحادي، أو لوحات ATS للمولدات، أو كابينات BMS وطلمبات حريق، أو وحدات غلايات ومكاوي بخار، نجهز لك مقايسة واضحة بخيارين (اقتصادي وممتاز).",
+        "نخدم في SH للأنظمة الكهربائية والتحكم مقاولي الكهروميكانيك والمباني الإدارية والمصانع في القاهرة الكبرى والقاهرة الجديدة ومصر الجديدة والمعادي ومدينة بدر الصناعية والقطامية.",
+        "سواء كنت بحاجة إلى لوحات توزيع MDB/SDB حسب المخطط الأحادي، أو لوحات ATS للمولدات، أو كابينات BMS وطلمبات حريق، أو بنوك مكثفات PFC، نجهز لك مقايسة واضحة بخيارين (اقتصادي وممتاز).",
       ],
       localIndustries: [
         "المنطقة الصناعية بمدينة بدر والقطامية (MDB، بنوك مكثفات، VFD، أتمتة PLC)",
         "المباني التجارية والإدارية في القاهرة الجديدة ومصر الجديدة (SDB، ATS، BMS، حريق)",
-        "مغاسل الفنادق والمستشفيات الكبرى بالقاهرة (غلايات ومكاوي البخار)",
+        "وكلاء المولدات ومديرو المنشآت والمواقع في القاهرة الكبرى",
         "توريد للمحافظات الأخرى بالاتفاق المسبق مع اختبار كامل قبل الشحن",
       ],
       logisticsPoints: [

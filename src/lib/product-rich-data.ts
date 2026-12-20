@@ -1045,7 +1045,7 @@ export const productRichData: Record<string, LocalizedProductRich> = {
         {
           title: "Standard Automatic PFC Bank (25 – 100 kVAR)",
           capacity: "4 – 8 Steps · Wall or Floor",
-          description: "Ideal for workshops, garment factories, and medium plants with inductive motor loads and minimal VFD harmonics.",
+          description: "Ideal for workshops, light manufacturing, and medium plants with inductive motor loads and minimal VFD harmonics.",
         },
         {
           title: "Detuned Harmonic PFC Cabinet (100 – 300+ kVAR)",
@@ -1086,7 +1086,7 @@ export const productRichData: Record<string, LocalizedProductRich> = {
         {
           title: "بنك مكثفات أوتوماتيك قياسي (25–100 kVAR)",
           capacity: "4 – 8 مراحل · حائطي أو أرضي",
-          description: "مناسب للورش ومصانع الملابس والمصانع المتوسطة ذات أحمال المحركات القياسية.",
+          description: "مناسب للورش والمصانع الصغيرة والمتوسطة ذات أحمال المحركات القياسية.",
         },
         {
           title: "بنك مكثفات محمي بملفات توافقيات (100–300+ kVAR)",

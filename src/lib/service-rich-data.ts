@@ -16,7 +16,7 @@ type LocalizedRichBundle = Record<Locale, ServiceRichBundle>;
 
 /**
  * Rich engineering specs, configurations, workshop safety standards, and FAQs
- * for the 8 electrical/control panel solutions (steam-iron is defined inline in services.ts).
+ * for the 8 electrical/control panel solutions.
  */
 export const serviceRichData: Record<string, LocalizedRichBundle> = {
   distribution: {
@@ -614,7 +614,7 @@ export const serviceRichData: Record<string, LocalizedRichBundle> = {
         {
           title: "Standard Automatic Capacitor Bank",
           capacity: "25 – 150 kVAR · 400/440V",
-          description: "Wall or floor-standing stepped PFC panel for workshops, garment factories, and medium plants eliminating utility PF fines.",
+          description: "Wall or floor-standing stepped PFC panel for workshops, light manufacturing, and medium plants eliminating utility PF fines.",
         },
         {
           title: "Detuned Heavy-Duty PFC Cabinet",
@@ -654,7 +654,7 @@ export const serviceRichData: Record<string, LocalizedRichBundle> = {
         {
           title: "بنك مكثفات أوتوماتيكي قياسي",
           capacity: "25 – 150 كيلو فار · 400/440 فولت",
-          description: "لوحة تحسين معامل قدرة متعددة المراحل للورش ومصانع الملابس والمصانع المتوسطة لإلغاء غرامات معامل القدرة.",
+          description: "لوحة تحسين معامل قدرة متعددة المراحل للورش والمصانع الصغيرة والمتوسطة لإلغاء غرامات معامل القدرة.",
         },
         {
           title: "لوحة PFC بملفات خنق (Detuned)",

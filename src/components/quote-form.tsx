@@ -18,11 +18,11 @@ type Props = {
   compact?: boolean;
 };
 
-type PowerUnit = "kw" | "hp" | "a" | "kva" | "kvar" | "irons";
+type PowerUnit = "kw" | "hp" | "a" | "kva" | "kvar";
 type BrandTier = "both" | "tier2" | "tier1";
 type SupplyVoltage = "380v" | "220v";
 
-const VALID_UNITS = new Set<PowerUnit>(["kw", "hp", "a", "kva", "kvar", "irons"]);
+const VALID_UNITS = new Set<PowerUnit>(["kw", "hp", "a", "kva", "kvar"]);
 const VALID_TIERS = new Set<BrandTier>(["both", "tier2", "tier1"]);
 const VALID_VOLTAGES = new Set<SupplyVoltage>(["380v", "220v"]);
 
@@ -32,7 +32,7 @@ function defaultUnitForPanel(panelId: string): PowerUnit {
   return "kw";
 }
 
-function formatUnitLabel(unit: PowerUnit, t: Messages): string {
+function formatUnitLabel(unit: PowerUnit): string {
   switch (unit) {
     case "kw":
       return "kW";
@@ -44,8 +44,6 @@ function formatUnitLabel(unit: PowerUnit, t: Messages): string {
       return "kVA";
     case "kvar":
       return "kVAR";
-    case "irons":
-      return t.quote.unitIrons;
   }
 }
 
@@ -132,7 +130,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     voltage === "220v" ? t.quote.voltage220 : t.quote.voltage380;
 
   const summary = useMemo(() => {
-    const unitLabel = formatUnitLabel(unit, t);
+    const unitLabel = formatUnitLabel(unit);
     const powerPart = power.trim() ? `${power.trim()} ${unitLabel}` : "—";
     const loc = location.trim() || "—";
     if (locale === "ar") {
@@ -147,7 +145,6 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     panelLabel,
     phone,
     power,
-    t,
     tierLabel,
     unit,
     voltageLabel,
@@ -169,7 +166,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
           body: JSON.stringify({
             panelType: panelLabel,
             power: power.trim()
-              ? `${power.trim()} ${formatUnitLabel(unit, t)}`
+              ? `${power.trim()} ${formatUnitLabel(unit)}`
               : "",
             voltage: voltageLabel,
             tier: tierLabel,
@@ -269,7 +266,6 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
                 <option value="a">A</option>
                 <option value="kva">kVA</option>
                 <option value="kvar">kVAR</option>
-                <option value="irons">{t.quote.unitIrons}</option>
               </select>
             </label>
 

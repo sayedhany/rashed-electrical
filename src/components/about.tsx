@@ -94,11 +94,11 @@ export function About({
           <Reveal delay={180}>
             <div className="group relative aspect-square overflow-hidden bg-navy">
               <Image
-                src={assetPath("/products/steam-iron.jpg")}
+                src={assetPath("/workshop/ats-panel.jpg")}
                 alt={
                   locale === "ar"
-                    ? "تجميع مكواة بخار صناعية وغلاية كهربائية"
-                    : "Industrial steam iron & electric boiler assembly"
+                    ? "تجميع لوحة تحويل تلقائي ATS"
+                    : "ATS transfer switch panel assembly"
                 }
                 fill
                 sizes="25vw"

@@ -38,7 +38,7 @@ export function Solutions({ locale, t }: { locale: Locale; t: Messages }) {
         </div>
 
         <div className="mt-10 border-t border-s border-[color:var(--color-line)]">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4">
             {t.solutions.items.map((item, index) => {
               const slug = panelToSlug[item.id];
               const href = slug

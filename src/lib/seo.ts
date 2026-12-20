@@ -172,8 +172,8 @@ export function buildVideoJsonLd({
         : "SH Electrical & Control Systems — Workshop & Panel Overview",
     description:
       locale === "ar"
-        ? "جولة بالشرح الصوتي داخل ورشة SH في جسر السويس: لوحات التوزيع والتحويل التلقائي ATS والمحركات وVFD وPLC وBMS والفاير ومكاوي البخار والغلايات (2–36+ كيلووات) ونظام المقايسة بفئتين."
-        : "Narrated walkthrough of our Gesr El Suez workshop covering MDB/DB distribution boards, ATS, motor & VFD panels, PLC/BMS/fire cabinets, 2–36+ kW industrial steam irons & boilers, and dual-tier quoting.",
+        ? "جولة بالشرح الصوتي داخل ورشة SH في جسر السويس: لوحات التوزيع والتحويل التلقائي ATS والمحركات وVFD وPLC وBMS والفاير ونظام المقايسة بفئتين."
+        : "Narrated walkthrough of our Gesr El Suez workshop covering MDB/DB distribution boards, ATS, motor & VFD panels, PLC/BMS/fire cabinets, and dual-tier quoting.",
     thumbnailUrl: [`${site}/workshop/switchgear.jpg`],
     uploadDate: "2026-12-10",
     duration: "PT1M15S",
@@ -231,7 +231,6 @@ export function buildSiteGraphJsonLd({
           "Building Management System (BMS) cabinets",
           "Fire alarm and firefighting pump control panels",
           "Power Factor Correction (PFC) capacitor bank panels",
-          "Industrial steam irons and 2-36 kW+ boiler control units",
         ],
         areaServed: [
           { "@type": "City", name: "Cairo" },

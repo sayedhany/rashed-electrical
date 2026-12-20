@@ -94,14 +94,14 @@ export default async function SolutionsIndexPage({
             {t.pages.solutionsIndexSupport}
           </p>
 
-          <div className="mt-10 grid border border-[color:var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid border border-[color:var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => {
               const copy = serviceCopy(service, locale);
               return (
                 <Link
                   key={service.slug}
                   href={servicePath(locale, service.slug)}
-                  className="border-b border-[color:var(--color-line)] p-6 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(3n)]:border-e-0"
+                  className="border-b border-[color:var(--color-line)] p-6 transition hover:bg-slate sm:odd:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0"
                 >
                   <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
                     {String(index + 1).padStart(2, "0")}

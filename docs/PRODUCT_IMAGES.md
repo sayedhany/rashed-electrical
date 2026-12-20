@@ -32,10 +32,15 @@ Not SH builds. Credits are shown on the image (site galleries via `src/lib/photo
 | SDB / DB | `public/products/wiring.jpg` | Open wall-mounted SDB with 4-pole main MCCB, MCB/RCCB rows & brass bars |
 | BMS | `public/products/bms.jpg` | Open BMS/HVAC control cabinet with DDC/BACnet controllers & I/O terminals |
 | Fire alarm (gallery, PDF) | `public/products/fire-alarm-2.jpg` | Clean red steel fire alarm interface cabinet with top cable glands |
-| Steam iron & boiler | `public/products/steam-iron.jpg` | Industrial electric steam boiler + steam iron + control box |
-| Steam iron & boiler (gallery) | `public/products/steam-iron-panel.jpg` | Boiler control panel interior (PID, MCB, contactor, numbered wiring) |
-| Steam iron & boiler (gallery) | `public/products/steam-iron-pressing.jpg` | Garment factory steam pressing table + floor boiler unit |
-| Steam iron & boiler (gallery) | `public/products/steam-iron-boiler.jpg` | Multi-iron vertical electric steam boiler & control enclosure |
+
+## Parked / unused assets (kept on disk, not shown on live site)
+
+| File | Description |
+|------|-------------|
+| `public/products/steam-iron.jpg` | Industrial electric steam boiler + steam iron + control box |
+| `public/products/steam-iron-panel.jpg` | Boiler control panel interior (PID, MCB, contactor, numbered wiring) |
+| `public/products/steam-iron-pressing.jpg` | Garment factory steam pressing table + floor boiler unit |
+| `public/products/steam-iron-boiler.jpg` | Multi-iron vertical electric steam boiler & control enclosure |
 
 ## Workshop gallery (`public/workshop/`)
 
