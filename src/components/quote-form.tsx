@@ -3,10 +3,20 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
 } from "react";
+import {
+  analyticsEnabled,
+  isAnalyticsActive,
+  onAnalyticsPageChange,
+  trackEvent,
+  trackPreviousPageEvent,
+} from "@/lib/analytics";
 import { contact, whatsappUrl } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import type { Messages } from "@/lib/messages";
@@ -49,6 +59,43 @@ function formatUnitLabel(unit: PowerUnit): string {
 
 const noopSubscribe = () => () => {};
 const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+
+function QuoteWhatsappLink({
+  summary,
+  track,
+  className,
+  children,
+}: {
+  summary: string;
+  track: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const fullUrl = whatsappUrl(summary);
+  // Keep customer details out of the DOM link read by automatic outbound tracking.
+  const genericUrl = `https://wa.me/${contact.whatsappE164}`;
+
+  function openProtected(event: ReactMouseEvent<HTMLAnchorElement>) {
+    if (!analyticsEnabled) return;
+    if (event.type === "auxclick" && event.button !== 1) return;
+    event.preventDefault();
+    window.open(fullUrl, "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <a
+      href={analyticsEnabled ? genericUrl : fullUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track={track}
+      className={className}
+      onClick={openProtected}
+      onAuxClick={openProtected}
+    >
+      {children}
+    </a>
+  );
+}
 
 export function QuoteForm({ locale, t, compact = false }: Props) {
   const search = useSyncExternalStore(
@@ -150,9 +197,92 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
     voltageLabel,
   ]);
 
+  const formAnalytics = {
+    section_name: "quote",
+    form_location: compact ? "quote_page" : "embedded",
+    panel_type: panelType,
+    brand_tier: tier,
+    supply_voltage: voltage,
+  };
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
+  const latestAnalytics = useRef(formAnalytics);
+  const invalidTimer = useRef<number | null>(null);
+  const invalidFields = useRef(new Set<string>());
+
+  useEffect(() => {
+    latestAnalytics.current = formAnalytics;
+  });
+
+  useEffect(() => {
+    const abandon = () => {
+      if (
+        startedRef.current &&
+        !completedRef.current &&
+        isAnalyticsActive()
+      ) {
+        trackPreviousPageEvent("quote_form_abandon", {
+          ...latestAnalytics.current,
+          transport_type: "beacon",
+        });
+      }
+      startedRef.current = false;
+    };
+    const unsubscribe = onAnalyticsPageChange(abandon);
+    window.addEventListener("pagehide", abandon);
+    return () => {
+      abandon();
+      unsubscribe();
+      window.removeEventListener("pagehide", abandon);
+      if (invalidTimer.current !== null) {
+        window.clearTimeout(invalidTimer.current);
+      }
+    };
+  }, []);
+
+  function trackFormStart() {
+    if (!isAnalyticsActive() || startedRef.current) return;
+    startedRef.current = true;
+    completedRef.current = false;
+    trackEvent("quote_form_start", formAnalytics);
+  }
+
+  function trackSelection(field: string, value: string) {
+    trackFormStart();
+    trackEvent("quote_form_select", {
+      ...formAnalytics,
+      form_field: field,
+      selection_value: value,
+      ...(field === "panel_type" ? { panel_type: value } : {}),
+      ...(field === "brand_tier" ? { brand_tier: value } : {}),
+      ...(field === "supply_voltage" ? { supply_voltage: value } : {}),
+    });
+  }
+
+  function trackValidationError(field: string) {
+    if (!isAnalyticsActive()) return;
+    invalidFields.current.add(field);
+    if (invalidTimer.current !== null) return;
+    invalidTimer.current = window.setTimeout(() => {
+      invalidTimer.current = null;
+      const fields = Array.from(invalidFields.current);
+      invalidFields.current.clear();
+      trackEvent("quote_form_error", {
+        ...latestAnalytics.current,
+        error_type: "validation",
+        form_field: fields.join(","),
+      });
+    }, 0);
+  }
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!name.trim() || !phone.trim() || status === "sending") return;
+    if (status === "sending") return;
+    if (!name.trim() || !phone.trim()) {
+      if (!name.trim()) trackValidationError("name");
+      if (!phone.trim()) trackValidationError("phone");
+      return;
+    }
 
     if (formspreeId) {
       setStatus("sending");
@@ -180,12 +310,34 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
           }),
         });
         setStatus(res.ok ? "sent" : "error");
+        if (res.ok) {
+          completedRef.current = true;
+          trackEvent("generate_lead", {
+            ...formAnalytics,
+            lead_method: "form",
+          });
+        } else {
+          trackEvent("quote_form_error", {
+            ...formAnalytics,
+            error_type: "submission",
+          });
+        }
       } catch {
         setStatus("error");
+        trackEvent("quote_form_error", {
+          ...formAnalytics,
+          error_type: "network",
+        });
       }
       return;
     }
 
+    completedRef.current = true;
+    trackEvent("quote_whatsapp_handoff", {
+      ...formAnalytics,
+      lead_method: "quote_form",
+      transport_type: "beacon",
+    });
     const url = whatsappUrl(summary);
     const win = window.open(url, "_blank", "noopener,noreferrer");
     if (!win) window.location.href = url;
@@ -211,6 +363,25 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
 
         <form
           onSubmit={onSubmit}
+          onChange={(event) => {
+            trackFormStart();
+            const target = event.target as unknown as HTMLInputElement;
+            const field = target.getAttribute("data-analytics-field");
+            if (
+              field === "panel_type" ||
+              field === "power_unit" ||
+              field === "supply_voltage" ||
+              field === "brand_tier"
+            ) {
+              trackSelection(field, target.value);
+            }
+          }}
+          onInvalid={(event) => {
+            const target = event.target as HTMLElement;
+            trackValidationError(
+              target.getAttribute("data-analytics-field") || "unknown",
+            );
+          }}
           className={`border border-[color:var(--color-line)] p-5 sm:p-8 ${
             compact ? "mt-0 bg-white" : "mt-10 bg-slate"
           }`}
@@ -219,6 +390,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block sm:col-span-2">
               <span className="field-label">{t.quote.panelType}</span>
               <select
+                data-analytics-field="panel_type"
                 className="field"
                 value={panelType}
                 onChange={(e) => {
@@ -239,6 +411,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block">
               <span className="field-label">{t.quote.power}</span>
               <input
+                data-analytics-field="power"
                 className="field"
                 inputMode="decimal"
                 placeholder={t.quote.powerPlaceholder}
@@ -254,6 +427,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block">
               <span className="field-label">{t.quote.powerUnit}</span>
               <select
+                data-analytics-field="power_unit"
                 className="field"
                 value={unit}
                 onChange={(e) => {
@@ -287,6 +461,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
                     }`}
                   >
                     <input
+                      data-analytics-field="supply_voltage"
                       type="radio"
                       name="voltage"
                       value={value}
@@ -322,6 +497,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
                     }`}
                   >
                     <input
+                      data-analytics-field="brand_tier"
                       type="radio"
                       name="tier"
                       value={value}
@@ -350,6 +526,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block">
               <span className="field-label">{t.quote.name} *</span>
               <input
+                data-analytics-field="name"
                 className="field"
                 autoComplete="name"
                 value={name}
@@ -364,6 +541,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block">
               <span className="field-label">{t.quote.phone} *</span>
               <input
+                data-analytics-field="phone"
                 className="field"
                 type="tel"
                 autoComplete="tel"
@@ -380,6 +558,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block sm:col-span-2">
               <span className="field-label">{t.quote.location}</span>
               <input
+                data-analytics-field="location"
                 className="field"
                 value={location}
                 onChange={(e) => {
@@ -393,6 +572,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             <label className="block sm:col-span-2">
               <span className="field-label">{t.quote.notes}</span>
               <textarea
+                data-analytics-field="notes"
                 className="field min-h-28"
                 placeholder={t.quote.notesPlaceholder}
                 value={notes}
@@ -407,6 +587,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               type="submit"
+              data-track="quote_submit"
               className="btn btn-primary disabled:opacity-60"
               disabled={status === "sending"}
             >
@@ -418,14 +599,13 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
             </button>
 
             {formspreeId ? (
-              <a
-                href={whatsappUrl(summary)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <QuoteWhatsappLink
+                summary={summary}
+                track="quote_whatsapp"
                 className="btn btn-outline"
               >
                 {t.quote.whatsapp}
-              </a>
+              </QuoteWhatsappLink>
             ) : (
               <a
                 href={`tel:${contact.phoneTel}`}
@@ -456,14 +636,13 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
               {status === "sent" ? (
                 <p className="mt-1 text-xs font-normal text-muted">
                   {t.quote.whatsappFallbackHint}{" "}
-                  <a
-                    href={whatsappUrl(summary)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <QuoteWhatsappLink
+                    summary={summary}
+                    track="quote_success_whatsapp"
                     className="font-semibold text-orange hover:underline"
                   >
                     {t.quote.whatsapp}
-                  </a>
+                  </QuoteWhatsappLink>
                 </p>
               ) : null}
             </div>

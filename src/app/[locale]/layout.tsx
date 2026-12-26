@@ -1,4 +1,5 @@
 import { AdPixels } from "@/components/ad-pixels";
+import { Analytics } from "@/components/analytics";
 import { DocumentLang } from "@/components/document-lang";
 import { cairo, outfit } from "@/lib/fonts";
 import { dirFor, isLocale, locales, type Locale } from "@/lib/i18n";
@@ -79,6 +80,7 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <Analytics locale={locale} />
       </body>
     </html>
   );

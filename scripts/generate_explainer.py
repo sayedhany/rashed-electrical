@@ -32,8 +32,8 @@ SCENES = [
     {
         "id": "01_who_we_are",
         "title_ar": "مين إحنا؟ — ورشة SH للأنظمة الكهربائية والتحكم",
-        "tts": "أَهْلًا بِكُمْ فِي إِسْ إِتْشْ لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمِ، وَرْشَةٌ هَنْدَسِيَّةٌ لِلَوْحَاتِ الْكَهْرَبَاءِ وَمَكَاوِي الْبُخَارْ.",
-        "srt": "أهلاً بكم في SH للأنظمة الكهربائية والتحكم.\nورشة هندسية متخصصة في تصميم وتجميع واختبار اللوحات الكهربائية والتحكم ومكاوي البخار الصناعية.",
+        "tts": "أَهْلًا بِكُمْ فِي إِسْ إِتْشْ لِلْأَنْظِمَةِ الْكَهْرَبَائِيَّةِ وَالتَّحَكُّمْ، وَرْشَةٌ هَنْدَسِيَّةٌ لِلَوْحَاتِ الْكَهْرَبَاءِ وَالتَّحَكُّمْ.",
+        "srt": "أهلاً بكم في SH للأنظمة الكهربائية والتحكم.\nورشة هندسية متخصصة في تصميم وتجميع واختبار اللوحات الكهربائية والتحكم.",
         "photo": "branding/mockups/mockup-storefront-sign.jpg",
         "motion": "zoom_in",
         "photoDim": 0.48,
@@ -41,7 +41,7 @@ SCENES = [
         "tag": "WHO WE ARE · SH ELECTRICAL",
         "headline1": "مين إحنا؟",
         "headline2": "SH للأنظمة الكهربائية والتحكم",
-        "sub": "ورشة هندسية متخصصة في تصميم وتجميع واختبار لوحات الكهرباء والتحكم الصناعي ومكاوي البخار في القاهرة الكبرى",
+        "sub": "ورشة هندسية متخصصة في تصميم وتجميع واختبار لوحات الكهرباء والتحكم الصناعي في القاهرة الكبرى",
         "specs": [
             "تصميم هندسي · تجميع بالورشة · اختبار قبل التسليم · دعم وتشغيل",
         ],
@@ -104,29 +104,29 @@ SCENES = [
         ],
     },
     {
-        "id": "05_steam_irons_boilers",
-        "title_ar": "مكاوي البخار والغلايات الصناعية 2–36+ kW",
-        "tts": "وَنُجَمِّعُ مَكَاوِي الْبُخَارِ وَغَلَّايَاتٍ حَتَّى سِتَّةٍ وَثَلَاثِينَ كِيلُو وَاتْ، بِلَوْحَاتِ آيْ بِي أَرْبَعَةٍ وَخَمْسِينَ، وَحِمَايَةِ نَقْصِ الْمِيَاهْ.",
-        "srt": "وقسم خاص لتجميع مكاوي البخار والغلايات الصناعية (2–36+ kW)\nلمصانع الملابس والمغاسل بلوحات IP54 وحماية نقص المياه وأسلاك سيليكون.",
-        "photo": "public/products/steam-iron-pressing.jpg",
+        "id": "05_documentation_support",
+        "title_ar": "التوثيق الهندسي والاختبار والتشغيل",
+        "tts": "نُسَلِّمُ كُلَّ لَوْحَةٍ بِمُخَطَّطِ كَادْ تَنْفِيذِيٍّ مَطْبُوعٍ، وَاخْتِبَارِ عَزْلٍ وَاسْتِمْرَارِيَّةٍ قَبْلَ الشَّحْنِ، مَعَ دَعْمٍ لِلتَّشْغِيلْ.",
+        "srt": "توثيق هندسي ودعم تشغيل: مخططات CAD تنفيذية (As-Built)،\nاختبار عزل واستمرارية قبل التسليم، ودعم فني للموقع.",
+        "photo": "branding/mockups/mockup-panel-nameplate.jpg",
         "motion": "zoom_in",
         "photoDim": 0.45,
         "isCta": False,
-        "tag": "STEAM IRONS &amp; BOILERS",
-        "headline1": "مكاوي البخار والغلايات الصناعية",
-        "headline2": '<span class="ltr">2–36+ kW</span> · لوحات <span class="ltr">IP54</span>',
+        "tag": "ENGINEERING DOCS &amp; SUPPORT",
+        "headline1": "التوثيق الهندسي والاختبار",
+        "headline2": '<span class="ltr">As-Built CAD</span> · اختبار قبل الشحن',
         "sub": None,
         "specs": [
-            "تجميع وحدات كاملة أو لوحات بديلة لمصانع الملابس والمغاسل والفنادق",
-            'تحكم <span class="ltr">PID</span> / ثيرموستات ومفتاح ضغط لتشغيل مستمر 24 ساعة',
-            "فصل تلقائي عند نقص المياه وأسلاك سيليكون حرارية مرقّمة",
+            'مخطط تنفيذي <span class="ltr">(As-Built CAD)</span> مطبوع داخل جيب الباب',
+            "اختبار عزل واستمرارية وفحص تشغيل كامل قبل التسليم",
+            "دعم فني للتركيب والتشغيل وضمان تجميع لمدة سنة",
         ],
     },
     {
         "id": "06_workshop_quality",
         "title_ar": "معيار الورشة والاختبار والضمان",
-        "tts": "تَجْمِيعٌ بِدُونِ عَشْوَائِيَّةٍ: أَسْلَاكٌ مُرَقَّمَةٌ، وَفِيرُولَاتٌ، وَمُخَطَّطٌ تَنْفِيذِيٌّ دَاخِلَ الْبَابِ، وَاخْتِبَارٌ وَضَمَانُ سَنَةْ.",
-        "srt": "تنفيذ بدون عشوائية: مجاري كابلات مرتبة، أسلاك مرقّمة، وفيرولات معزولة.\nمخطط As-Built داخل الباب + اختبار عزل واستمرارية + ضمان تجميع سنة.",
+        "tts": "تَجْمِيعٌ بِدُونِ عَشْوَائِيَّةٍ: مَجَارِي كَابْلَاتٍ مُرَتَّبَةٌ، أَسْلَاكٌ مُرَقَّمَةٌ بِالْكَامِلِ، وَفِيرُولَاتٌ مَعْزُولَةٌ، وَتَكْوِيدُ أَلْوَانٍ قِيَاسِيّْ.",
+        "srt": "تنفيذ بدون عشوائية: مجاري كابلات مرتبة، أسلاك مرقّمة بالكامل،\nوفيرولات معزولة وتكويد ألوان قياسي يسهّل الصيانة.",
         "photo": "public/workshop/wiring-detail.jpg",
         "motion": "zoom_out",
         "photoDim": 0.44,
@@ -136,9 +136,9 @@ SCENES = [
         "headline2": "موثّقة ومختبرة قبل التسليم",
         "sub": None,
         "specs": [
-            "أسلاك مرقّمة بالكامل وفيرولات معزولة ومجاري كابلات مرتبة",
-            'مخطط تنفيذي <span class="ltr">(As-Built)</span> مطبوع داخل باب اللوحة',
-            "اختبار عزل واستمرارية قبل التسليم + ضمان تجميع لمدة سنة",
+            "أسلاك مرقّمة بالكامل وفيرولات معزولة لكل توصيلة",
+            "مجاري كابلات مرتبة وتكويد ألوان قياسي بدون أي عشوائية",
+            "سهولة صيانة وتتبع الأعطال في الموقع خلال دقائق",
         ],
     },
     {
@@ -365,25 +365,24 @@ def build_script_markdown(timings: list[dict], total_duration: float) -> str:
 - لوحات التحويل التلقائي (`ATS`) بإنترلوك ميكانيكي وكهربي وحماية فازات
 - لوحات المحركات والطلمبات (`DOL · Star/Delta · Soft Starter · VFD`)
 - لوحات الأتمتة (`PLC / HMI`) وإدارة المباني (`BMS`) والإنذار ومكافحة الحريق وبنوك المكثفات (`PFC`)
-- مكاوي البخار الصناعية وغلايات `2–36+ kW` بلوحات `IP54` وحماية نقص المياه
 - تنفيذ بدون عشوائية: أسلاك مرقّمة وفيرولات معزولة ومخطط `As-Built` واختبار قبل التسليم وضمان تجميع سنة
 - مقايسات واضحة بفئتين بمكونات أصلية 100%: ممتاز (`Schneider · ABB · Siemens · Omron`) واقتصادي صناعي (`LS · CHINT · Delta · Lovato · Tense · Mean Well · Elsewedy`)
 
 اطلب مقايسة لمشروعك الآن:
 https://shh-electrical.vercel.app/ar/quote/
 واتساب مباشر:
-https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A3%D9%88%20%D9%85%D9%83%D8%A7%D9%88%D9%8A%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1
+https://wa.me/201155804733?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85
 
 ### English Caption
-Meet **SH Electrical & Control Systems** — your Greater Cairo B2B panel-building & industrial steam workshop (`Gesr El Suez`, serving `El Obour`, `10th of Ramadan`, `6th of October`, `El Salam`, and `Ismailia Desert Road`).
+Meet **SH Electrical & Control Systems** — your Greater Cairo B2B panel-building workshop (`Gesr El Suez`, serving `El Obour`, `10th of Ramadan`, `6th of October`, `El Salam`, and `Ismailia Desert Road`).
 
-From `MDB/SDB` distribution, `ATS`, `DOL / Star-Delta / Soft Starter / VFD` motor & pump control, `PLC/HMI`, `BMS`, fire alarm/firefighting, and `PFC` capacitor banks to `2–36+ kW` industrial steam irons & boilers (`IP54`), every panel is delivered with numbered wiring, insulated ferrules, a printed `As-Built` schematic, pre-delivery testing, and a 1-year assembly warranty — with transparent Economic & Premium dual-tier quotes.
+From `MDB/SDB` distribution, `ATS`, `DOL / Star-Delta / Soft Starter / VFD` motor & pump control, `PLC/HMI`, `BMS`, fire alarm/firefighting, and `PFC` capacitor banks, every panel is delivered with numbered wiring, insulated ferrules, a printed `As-Built` schematic, pre-delivery testing, and a 1-year assembly warranty — with transparent Economic & Premium dual-tier quotes.
 
 Request a quote: https://shh-electrical.vercel.app/en/quote/
 WhatsApp: +20 115 580 4733
 
 ### Hashtags
-`#SH_Electrical` `#لوحات_كهرباء` `#لوحات_تحكم` `#ATS` `#VFD` `#PLC` `#BMS` `#مكاوي_بخار` `#غلايات_بخار` `#مصانع_مصر` `#القاهرة_الكبرى` `#جسر_السويس` `#العبور` `#العاشر_من_رمضان` `#6_اكتوبر`
+`#SH_Electrical` `#لوحات_كهرباء` `#لوحات_تحكم` `#ATS` `#VFD` `#PLC` `#BMS` `#مصانع_مصر` `#القاهرة_الكبرى` `#جسر_السويس` `#العبور` `#العاشر_من_رمضان` `#6_اكتوبر`
 """
 
 
@@ -569,7 +568,7 @@ def make_portrait_overlays(sc: dict) -> tuple[str, str | None]:
               <div class="ltr" style="font-size:21px;font-weight:700;letter-spacing:2px;color:#F26522;margin-top:8px;">SH ELECTRICAL &amp; CONTROL SYSTEMS</div>
               <div style="width:220px;height:4px;background:#F26522;margin:26px 0;"></div>
               <div class="rtl" style="font-size:56px;font-weight:700;line-height:1.25;color:#FFFFFF;">ابعت تفاصيل مشروعك اليوم</div>
-              <div class="rtl" style="font-size:29px;color:#CBD5E1;line-height:1.5;margin-top:16px;max-width:860px;">مقايسة بفئتين (اقتصادي / ممتاز) للوحات الكهرباء والتحكم ومكاوي البخار</div>
+              <div class="rtl" style="font-size:29px;color:#CBD5E1;line-height:1.5;margin-top:16px;max-width:860px;">مقايسة بفئتين (اقتصادي / ممتاز) للوحات الكهرباء والتحكم الصناعي</div>
             </div>
             """,
         )

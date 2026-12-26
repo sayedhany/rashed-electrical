@@ -20,8 +20,8 @@
 
   <!-- Scope -->
   <text x="300" y="382" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">لوحات التوزيع · ATS · VFD · PLC · BMS · الفاير</text>
-  <text x="300" y="422" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#F26522">تجميع مكاوي البخار الصناعية والغلايات (2–36+ ك.و)</text>
-  <text x="300" y="460" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#CBD5E1">Electrical Panels &amp; Industrial Steam Boiler Assemblies</text>
+  <text x="300" y="422" text-anchor="middle" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#F26522">تحسين معامل القدرة (PFC) · تشغيل المحركات والطلمبات · ضمان سنة</text>
+  <text x="300" y="460" text-anchor="middle" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#CBD5E1">Industrial Electrical Panels, Automation &amp; Switchgear Assemblies</text>
 
   <!-- Hours box -->
   <rect x="64" y="500" width="472" height="136" fill="#132B4A" stroke="#F26522" stroke-width="1.5"/>

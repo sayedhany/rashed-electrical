@@ -81,6 +81,8 @@ export function Products({
                   {gallerySources.length > 0 ? (
                     <button
                       type="button"
+                      data-track={`products_preview_${product.id}`}
+                      data-track-event="image_preview"
                       onClick={() =>
                         setPreviewState({
                           items: gallerySources.map((src, i) => ({

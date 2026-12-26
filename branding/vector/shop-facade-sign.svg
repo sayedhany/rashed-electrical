@@ -21,8 +21,8 @@
 
   <!-- Core Offerings Bar -->
   <rect x="356" y="216" width="1084" height="2" fill="#FFFFFF" opacity="0.2"/>
-  <text x="1440" y="264" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="29" font-weight="600" fill="#E2E8F0">لوحات التوزيع والتحكم · ATS · VFD · PLC · BMS · الفاير · تجميع مكاوي البخار الصناعية والغلايات</text>
-  <text x="1440" y="304" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#94A3B8">DISTRIBUTION · MOTOR CONTROL · ATS · VFD · PLC · BMS · FIRE · INDUSTRIAL STEAM IRONS &amp; BOILERS</text>
+  <text x="1440" y="264" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="29" font-weight="600" fill="#E2E8F0">لوحات التوزيع والتحكم · المحركات والطلمبات · ATS · VFD · PLC · BMS · الفاير · PFC</text>
+  <text x="1440" y="304" text-anchor="end" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#94A3B8">DISTRIBUTION · MOTOR CONTROL · ATS · VFD · PLC · BMS · FIRE · POWER FACTOR (PFC)</text>
 
   <!-- Contact Strip -->
   <g transform="translate(356, 326)">

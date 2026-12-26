@@ -1,3 +1,4 @@
+import { AnalyticsSettings } from "@/components/analytics";
 import { BrandLogo } from "@/components/brand-logo";
 import { areaCopy, areaPath, areas } from "@/lib/areas";
 import { contact } from "@/lib/contact";
@@ -126,9 +127,12 @@ export function SiteFooter({
         </div>
       </div>
       <div className="border-t border-[color:var(--color-line)]">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted sm:px-6">
-          © {t.brand}. {t.footer.rights}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted sm:px-6">
+          <p>
+            © {t.brand}. {t.footer.rights}
+          </p>
+          <AnalyticsSettings locale={locale} />
+        </div>
       </div>
     </footer>
   );

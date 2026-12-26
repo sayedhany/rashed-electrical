@@ -36,7 +36,7 @@ Everything in `branding/` is print- and signmaker-ready for opening a physical w
 | **Glass Door Decal** | `vector/door-hours-decal.svg` | **60×84 cm** matte laminated outdoor vinyl (or frosted-glass backing) applied inside/outside entrance door; update working hours before cutting |
 | **Business Card (Front)** | `vector/business-card-front.svg` | **90×50 mm** (add 3 mm bleed). **350–400 gsm Couché / Bristol**, matte velvet lamination + optional Spot UV on the orange `SH` mark |
 | **Business Card (Back)** | `vector/business-card-back.svg` | Double-sided on the same 350–400 gsm stock |
-| **Panel & Boiler Nameplate** | `vector/panel-nameplate-sticker.svg` | **100×50 mm**. **Anodized brushed aluminum (0.8–1.0 mm) laser-etched/screen-printed** with 4 corner rivets for MDB/ATS/Boiler cabinets, OR **3M/waterproof silver PVC sticker** for smaller DBs |
+| **Electrical Panel Nameplate** | `vector/panel-nameplate-sticker.svg` | **100×50 mm**. **Anodized brushed aluminum (0.8–1.0 mm) laser-etched/screen-printed** with 4 corner rivets for MDB/ATS/Control cabinets, OR **3M/waterproof silver PVC sticker** for smaller DBs |
 | **Workshop Roll-Up Standee** | `vector/rollup-banner.svg` | **85×200 cm** anti-curl PVC banner on heavy-base aluminum roll-up cassette (reception corner & trade expos) |
 | **A4 Letterhead / Quotation** | `vector/letterhead-a4.svg` | **210×297 mm** on **100–120 gsm matte white bond paper** — used for printed dual-tier quotations, invoices, and As-Built schematic cover sheets |
 | **Company Rubber Stamps** | `vector/rubber-stamp.svg` | **Circular 45×45 mm** (official documents & As-Built sign-off) + **Rectangular 55×22 mm** (invoices, gate passes & warranty cards) in **Dark Navy ink pad** |
@@ -61,6 +61,6 @@ Use these images when briefing your signmaker, uniform tailor, and vehicle wrapp
 1. **Before printing anything:** Add your exact **building/street number** in Gesr El Suez to `docs/CONTACT.md`, `shop-facade-sign.svg`, `door-hours-decal.svg`, and `letterhead-a4.svg` (currently lists `Gesr El Suez, Cairo`).
 2. **Exterior & Entrance:** Order the Alucobond + 3D acrylic fascia sign (`shop-facade-sign.svg`) and glass door hours vinyl (`door-hours-decal.svg`).
 3. **Reception & Sales:** Print 1× roll-up banner (`rollup-banner.svg`), 500–1,000× double-sided business cards (`business-card-front/back.svg`), A4 quotation/As-Built sheets (`letterhead-a4.svg`), and 2× self-inking navy stamps (`rubber-stamp.svg`).
-4. **Every Panel & Steam Boiler Built:** Rivet or stick `panel-nameplate-sticker.svg` onto the cabinet door, stamp the As-Built schematic inside the door pocket, and attach the **1-Year Assembly Warranty**.
+4. **Every Electrical Panel Built:** Rivet or stick `panel-nameplate-sticker.svg` onto the cabinet door, stamp the As-Built schematic inside the door pocket, and attach the **1-Year Assembly Warranty**.
 5. **Field Team & Delivery:** Embroider `logo-mark-square.svg` on navy polos/jackets, apply 5×5 cm helmet decals, and optionally print the downloadable [sh-product-catalog.pdf](../public/catalog/sh-product-catalog.pdf) for contractor visits.
 6. **Digital Sync:** Upload `mockup-storefront-sign.jpg` (or your real installed storefront photo once mounted) + real workshop photos to **Google Business Profile** linking to `https://shh-electrical.vercel.app/ar/`.

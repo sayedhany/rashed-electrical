@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="nameplateTitle">
-  <title id="nameplateTitle">SH Electrical &amp; Control Systems — Panel &amp; Boiler Nameplate (100x50 mm)</title>
+  <title id="nameplateTitle">SH Electrical &amp; Control Systems — Electrical Panel Nameplate (100x50 mm)</title>
   <!-- 100x50mm brushed metal / anodized aluminum sticker or riveted plate -->
   <rect x="4" y="4" width="992" height="492" rx="12" fill="#F4F6F9" stroke="#0F233C" stroke-width="6"/>
   <!-- Corner rivet guides -->
@@ -20,7 +20,7 @@
   </g>
 
   <text x="156" y="68" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">SH ELECTRICAL &amp; CONTROL SYSTEMS</text>
-  <text x="156" y="102" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#CBD5E1">SH للأنظمة الكهربائية والتحكم ومكاوي البخار</text>
+  <text x="156" y="102" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="700" fill="#CBD5E1">SH للأنظمة الكهربائية والتحكم</text>
 
   <!-- Data Table -->
   <g font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0F233C">

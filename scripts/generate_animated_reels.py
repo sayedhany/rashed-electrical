@@ -323,7 +323,7 @@ def build_specs() -> list[dict]:
             ],
         },
         {
-            "filename": "short-02-steam-boiler-animated-1080x1920.mp4",
+            "filename": "short-02-pfc-animated-1080x1920.mp4",
             "musicSeed": 1,
             "scenes": [
                 {
@@ -332,46 +332,46 @@ def build_specs() -> list[dict]:
                     "photo": None,
                     "photoMode": "none",
                     "scanLaser": False,
-                    "widget": "steam_gauge",
+                    "widget": "pfc_gauge",
                     "layers": [
-                        {"html": head_layer("STEAM IRONS &amp; BOILERS", "مكاوي بخار وغلايات", 'بقدرات <span class="ltr">2–36+ kW</span>'), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
-                        {"html": pill_layer("مصانع الملابس · المغاسل التجارية · الفنادق", 380), "delay": 0.25, "enterDur": 0.32, "anim": "slide_up"},
+                        {"html": head_layer("POWER FACTOR CORRECTION", "تحسين معامل القدرة", '<span class="ltr">PFC</span> لتقليل غرامات الكهرباء'), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
+                        {"html": pill_layer("للمصانع ذات المحركات والإنفرترات والأحمال الحثية", 380), "delay": 0.25, "enterDur": 0.32, "anim": "slide_up"},
                     ],
                 },
                 {
                     "duration": 2.8,
                     "isCta": False,
-                    "photo": "public/products/steam-iron-pressing.jpg",
+                    "photo": "public/products/pfc-cabinet.jpg",
                     "photoMode": "card_center",
                     "scanLaser": True,
                     "widget": "none",
                     "layers": [
-                        {"html": head_layer("24-HOUR OPERATION", "تشغيل مستمر 24 ساعة", "ثبات حراري لخطوط الإنتاج"), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
-                        {"html": pill_layer("وحدات غلايات كاملة مجمّعة بالورشة", 405), "delay": 0.22, "enterDur": 0.30, "anim": "slide_up"},
-                        {"html": pill_layer("أو لوحات تحكم بديلة للغلايات القائمة", 290), "delay": 0.44, "enterDur": 0.30, "anim": "slide_up"},
+                        {"html": head_layer("CAPACITOR BANKS", "بنوك مكثفات صناعية", "تنظيم تلقائي لمعامل القدرة"), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
+                        {"html": pill_layer("مراحل فصل وتوصيل ذكية حسب حمل المصنع", 405), "delay": 0.22, "enterDur": 0.30, "anim": "slide_up"},
+                        {"html": pill_layer('خيار ملفات خانقة للتوافقيات <span class="ltr">(Detuned Reactors)</span>', 290), "delay": 0.44, "enterDur": 0.30, "anim": "slide_up"},
                     ],
                 },
                 {
                     "duration": 2.8,
                     "isCta": False,
-                    "photo": "public/products/steam-iron-panel.jpg",
+                    "photo": "public/products/pfc-regulator.jpg",
                     "photoMode": "card_center",
                     "scanLaser": True,
                     "widget": "none",
                     "layers": [
-                        {"html": head_layer("IP54 STEAM PANEL", 'لوحة تحكم <span class="ltr">IP54</span>', "مقاومة للبخار والحرارة"), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
-                        {"html": pill_layer('تحكم <span class="ltr">PID</span> / ثيرموستات ومفتاح ضغط', 405), "delay": 0.22, "enterDur": 0.30, "anim": "slide_up"},
-                        {"html": pill_layer("حماية نقص المياه وأسلاك سيليكون حرارية", 290), "delay": 0.44, "enterDur": 0.30, "anim": "slide_up"},
+                        {"html": head_layer("DIGITAL PFC CONTROLLER", "منظّم معامل قدرة رقمي", "تجميع مرتب وتوثيق كامل"), "delay": 0.0, "enterDur": 0.32, "anim": "slide_right"},
+                        {"html": pill_layer("أسلاك مرقّمة وفيرولات معزولة وتهوية محسوبة", 405), "delay": 0.22, "enterDur": 0.30, "anim": "slide_up"},
+                        {"html": pill_layer('مخطط <span class="ltr">As-Built</span> + ضمان تجميع سنة', 290), "delay": 0.44, "enterDur": 0.30, "anim": "slide_up"},
                     ],
                 },
                 {
                     "duration": 2.8,
                     "isCta": True,
-                    "photo": "public/products/steam-iron-boiler.jpg",
+                    "photo": "public/products/pfc.jpg",
                     "photoMode": "full_bleed",
                     "scanLaser": False,
                     "widget": "none",
-                    "layers": cta_layers("جهّز غلايتك بأمان", "مكونات أصلية بفئتين واختبار تشغيل وضمان سنة", "اطلب مقايسة الآن", "shh-electrical.vercel.app/ar/steam-iron/"),
+                    "layers": cta_layers("تخلّص من غرامات معامل القدرة", "ابعت حمل المصنع وقراءة cos φ لمقايسة بفئتين", "اطلب مقايسة الآن", "shh-electrical.vercel.app/ar/pfc/"),
                 },
             ],
         },
@@ -540,10 +540,15 @@ def build_specs() -> list[dict]:
     ]
 
 
-def prepare_stage(work_dir: Path) -> None:
+def prepare_stage(work_dir: Path, only: str | None = None) -> None:
     work_dir.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     specs = build_specs()
+    if only:
+        tokens = [t.strip() for t in only.split(",") if t.strip()]
+        specs = [s for s in specs if any(tok in s["filename"] for tok in tokens)]
+        if not specs:
+            raise ValueError(f"No reel specs matched --only={only!r}")
     sprite_dir = work_dir / "sprites"
     sprite_dir.mkdir(parents=True, exist_ok=True)
 
@@ -649,10 +654,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare-only", type=Path)
     parser.add_argument("--encode-only", type=Path)
+    parser.add_argument("--only", type=str, default=None, help="Comma-separated filename substring filter")
     args = parser.parse_args()
 
     if args.prepare_only:
-        prepare_stage(args.prepare_only)
+        prepare_stage(args.prepare_only, only=args.only)
         return
     if args.encode_only:
         encode_stage(args.encode_only)
@@ -660,7 +666,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         wdir = Path(tmp)
-        prepare_stage(wdir)
+        prepare_stage(wdir, only=args.only)
         encode_stage(wdir)
 
 

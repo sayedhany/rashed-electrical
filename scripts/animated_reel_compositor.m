@@ -27,7 +27,7 @@ typedef NS_ENUM(NSInteger, SHPhotoMode) {
 typedef NS_ENUM(NSInteger, SHWidgetType) {
     SHWidgetNone = 0,
     SHWidgetAtsSwitch,
-    SHWidgetSteamGauge,
+    SHWidgetPfcGauge,
     SHWidgetVfdWave,
     SHWidgetQualityScan,
     SHWidgetTierSplit
@@ -97,7 +97,7 @@ static SHPhotoMode ParsePhotoMode(NSString *s) {
 
 static SHWidgetType ParseWidget(NSString *s) {
     if ([s isEqualToString:@"ats_switch"]) return SHWidgetAtsSwitch;
-    if ([s isEqualToString:@"steam_gauge"]) return SHWidgetSteamGauge;
+    if ([s isEqualToString:@"pfc_gauge"]) return SHWidgetPfcGauge;
     if ([s isEqualToString:@"vfd_wave"]) return SHWidgetVfdWave;
     if ([s isEqualToString:@"quality_scan"]) return SHWidgetQualityScan;
     if ([s isEqualToString:@"tier_split"]) return SHWidgetTierSplit;
@@ -362,14 +362,15 @@ static void DrawProceduralWidget(CGContextRef ctx,
         }
         DrawCenteredLabel(ctx, @"MECHANICAL & ELECTRICAL INTERLOCK", CGPointMake(540, 646), 19, 0.80, 0.85, 0.92, 0.90);
 
-    } else if (widget == SHWidgetSteamGauge) {
-        // Large animated thermal / kW gauge arc + rising steam ribbons
+    } else if (widget == SHWidgetPfcGauge) {
+        // Large animated Power Factor (cos φ) gauge arc + 6 capacitor bank step indicators (C1..C6)
         CGPoint dialC = CGPointMake(540, 900);
         double rad = 195.0;
-        double startAng = M_PI * 1.22; // ~220 deg (bottom-left)
-        double sweep = -M_PI * 1.44;   // clockwise ~260 deg to bottom-right
-        double fillFrac = EaseOutBack(Clamp01((localTime - 0.15) / 1.45));
-        fillFrac = fmin(1.08, fillFrac);
+        double startAng = M_PI * 1.12; // ~202 deg (left-lower)
+        double sweep = -M_PI * 1.24;   // clockwise ~223 deg to right-lower
+        double fillFrac = EaseOutCubic(Clamp01((localTime - 0.15) / 1.45));
+        double normFill = Clamp01(fillFrac);
+        double pfVal = 0.72 + 0.27 * normFill;
 
         // Background track arc
         CGContextSetRGBStrokeColor(ctx, 1.0, 1.0, 1.0, 0.14);
@@ -378,9 +379,13 @@ static void DrawProceduralWidget(CGContextRef ctx,
         CGContextAddArc(ctx, dialC.x, dialC.y, rad, startAng, startAng + sweep, 1);
         CGContextStrokePath(ctx);
 
-        // Active orange arc
-        double curAng = startAng + sweep * Clamp01(fillFrac * 0.88);
-        CGContextSetRGBStrokeColor(ctx, 242.0/255.0, 101.0/255.0, 34.0/255.0, 0.95);
+        // Active arc transitioning from safety orange (#F26522) toward healthy green at high PF
+        double curAng = startAng + sweep * (0.10 + 0.88 * normFill);
+        double gBlend = Clamp01((normFill - 0.55) / 0.45);
+        CGFloat arcR = (CGFloat)(242.0/255.0 + (0.18 - 242.0/255.0) * gBlend);
+        CGFloat arcG = (CGFloat)(101.0/255.0 + (0.78 - 101.0/255.0) * gBlend);
+        CGFloat arcB = (CGFloat)(34.0/255.0  + (0.44 - 34.0/255.0)  * gBlend);
+        CGContextSetRGBStrokeColor(ctx, arcR, arcG, arcB, 0.96);
         CGContextSetLineWidth(ctx, 22.0);
         CGContextAddArc(ctx, dialC.x, dialC.y, rad, startAng, curAng, 1);
         CGContextStrokePath(ctx);
@@ -399,28 +404,41 @@ static void DrawProceduralWidget(CGContextRef ctx,
         CGContextSetRGBStrokeColor(ctx, 1.0, 1.0, 1.0, 0.95);
         CGContextSetLineWidth(ctx, 7.0);
         CGContextMoveToPoint(ctx, dialC.x, dialC.y);
-        CGContextAddLineToPoint(ctx, dialC.x + cos(curAng) * (rad - 48), dialC.y + sin(curAng) * (rad - 48));
+        CGContextAddLineToPoint(ctx, dialC.x + cos(curAng) * (rad - 52), dialC.y + sin(curAng) * (rad - 52));
         CGContextStrokePath(ctx);
         CGContextSetRGBFillColor(ctx, 242.0/255.0, 101.0/255.0, 34.0/255.0, 1.0);
         CGContextFillEllipseInRect(ctx, CGRectMake(dialC.x - 16, dialC.y - 16, 32, 32));
 
-        // Animated 3 rising steam wave ribbons above center
-        for (int s = 0; s < 3; s++) {
-            double bx = 420.0 + (double)s * 120.0;
-            CGContextSetRGBStrokeColor(ctx, 1.0, 1.0, 1.0, 0.28 + 0.14 * sin(localTime * 4.0 + s));
-            CGContextSetLineWidth(ctx, 5.0);
-            CGContextBeginPath(ctx);
-            for (int y = 0; y <= 14; y++) {
-                double yy = 1095.0 + (double)y * 9.0;
-                double xx = bx + sin(localTime * 5.5 + (double)y * 0.45 + (double)s) * 14.0;
-                if (y == 0) CGContextMoveToPoint(ctx, xx, yy);
-                else CGContextAddLineToPoint(ctx, xx, yy);
+        // 6 capacitor bank step indicator tiles (C1..C6) arranged horizontally around y = 1125
+        const CGFloat tileW = 92.0;
+        const CGFloat tileH = 46.0;
+        const CGFloat tileGap = 16.0;
+        const CGFloat totalW = 6.0 * tileW + 5.0 * tileGap;
+        const CGFloat startX = 540.0 - totalW * 0.5;
+        const CGFloat tileY = 1125.0;
+        for (int i = 0; i < 6; i++) {
+            CGFloat tx = startX + (CGFloat)i * (tileW + tileGap);
+            CGRect tileRect = CGRectMake(tx, tileY, tileW, tileH);
+            BOOL active = (normFill >= ((double)(i + 1) / 6.5));
+
+            DrawRoundedRectPath(ctx, tileRect, 8.0);
+            if (active) {
+                CGContextSetRGBFillColor(ctx, 242.0/255.0, 101.0/255.0, 34.0/255.0, 0.95);
+                CGContextFillPath(ctx);
+            } else {
+                CGContextSetRGBFillColor(ctx, 1.0, 1.0, 1.0, 0.10);
+                CGContextFillPath(ctx);
+                DrawRoundedRectPath(ctx, tileRect, 8.0);
+                CGContextSetRGBStrokeColor(ctx, 1.0, 1.0, 1.0, 0.25);
+                CGContextSetLineWidth(ctx, 2.0);
+                CGContextStrokePath(ctx);
             }
-            CGContextStrokePath(ctx);
+            NSString *stepLbl = [NSString stringWithFormat:@"C%d", i + 1];
+            DrawCenteredLabel(ctx, stepLbl, CGPointMake(CGRectGetMidX(tileRect), CGRectGetMidY(tileRect)), 22, 1, 1, 1, active ? 1.0 : 0.45);
         }
 
-        DrawCenteredLabel(ctx, @"2 - 36+ kW", CGPointMake(dialC.x, dialC.y - 82.0), 46, 1, 1, 1, 1);
-        DrawCenteredLabel(ctx, @"IP54 BOILER CONTROL", CGPointMake(dialC.x, dialC.y - 135.0), 22, 0.95, 0.40, 0.13, 1);
+        DrawCenteredLabel(ctx, [NSString stringWithFormat:@"cos φ %.2f", pfVal], CGPointMake(dialC.x, dialC.y - 82.0), 46, 1, 1, 1, 1);
+        DrawCenteredLabel(ctx, @"POWER FACTOR CORRECTION", CGPointMake(dialC.x, dialC.y - 135.0), 22, 0.95, 0.40, 0.13, 1);
 
     } else if (widget == SHWidgetVfdWave) {
         // Live animated 3-phase VFD oscilloscope + L1/L2/L3 frequency ramp bars

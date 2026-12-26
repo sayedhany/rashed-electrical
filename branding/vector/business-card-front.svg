@@ -23,7 +23,7 @@
 
   <!-- Core Scope -->
   <text x="68" y="286" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#FFFFFF">ELECTRICAL PANELS · ATS · VFD · PLC · BMS · FIRE</text>
-  <text x="68" y="320" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#F26522">INDUSTRIAL STEAM IRONS &amp; BOILER CONTROL UNITS</text>
+  <text x="68" y="320" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#F26522">DISTRIBUTION · MOTOR CONTROL · PFC · AS-BUILT CAD</text>
 
   <!-- Bottom Strip -->
   <text x="68" y="420" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">https://shh-electrical.vercel.app</text>

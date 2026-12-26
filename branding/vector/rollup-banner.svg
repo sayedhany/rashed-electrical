@@ -25,17 +25,17 @@
   <g transform="translate(65, 626)">
     <rect x="0" y="0" width="720" height="130" fill="#F4F6F9" stroke="#D8DEE6" stroke-width="2"/>
     <rect x="708" y="0" width="12" height="130" fill="#F26522"/>
-    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#0F233C">1. لوحات التوزيع والتحكم الصناعي</text>
-    <text x="684" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#5A6B7D">MDB · SDB · ATS · VFD · Star/Delta · Soft Starter · PLC/HMI</text>
-    <text x="28" y="114" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#0F233C">Distribution, Motor &amp; Automation Panels</text>
+    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#0F233C">1. لوحات التوزيع الرئيسية والفرعية والأتمتة</text>
+    <text x="684" y="84" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#5A6B7D">MDB · SDB · DB · لوحات التحكم الآلي PLC / HMI لخطوط الإنتاج</text>
+    <text x="28" y="114" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#0F233C">Main/Sub Distribution &amp; PLC/HMI Automation Panels</text>
   </g>
 
   <g transform="translate(65, 780)">
     <rect x="0" y="0" width="720" height="145" fill="#0F233C"/>
     <rect x="708" y="0" width="12" height="145" fill="#F26522"/>
-    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">2. مكاوي البخار الصناعية وغلايات الملابس</text>
-    <text x="684" y="86" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">تجميع وحدات 2–36+ كيلووات، حساسات نقص المياه، ولوحات IP54 للمغاسل</text>
-    <text x="28" y="124" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#F26522">Industrial Steam Irons &amp; Boiler Control Assemblies</text>
+    <text x="684" y="48" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">2. لوحات التحويل التلقائي ATS والمحركات</text>
+    <text x="684" y="86" text-anchor="end" font-family="Cairo, Tajawal, 'Noto Sans Arabic', sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">تحويل شبكات ومولدات 63–800A+، ستار/دلتا، سوفت ستارتر، وVFD للمصانع والآبار</text>
+    <text x="28" y="124" font-family="Outfit, Manrope, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#F26522">ATS, Star/Delta, Soft Starter &amp; VFD Pump/Motor Panels</text>
   </g>
 
   <g transform="translate(65, 950)">

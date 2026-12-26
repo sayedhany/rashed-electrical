@@ -30,7 +30,7 @@ export function RichDetailSections({
   return (
     <>
       {hasConfigs ? (
-        <section className="border-t border-[color:var(--color-line)] bg-slate">
+        <section data-analytics-section="configurations" className="border-t border-[color:var(--color-line)] bg-slate">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <h2 className="font-display text-2xl font-bold text-navy">
               {t.pages.configurationsLabel}
@@ -66,7 +66,7 @@ export function RichDetailSections({
       ) : null}
 
       {hasSpecs || hasSafety ? (
-        <section className="border-t border-[color:var(--color-line)] bg-white">
+        <section data-analytics-section="specifications" className="border-t border-[color:var(--color-line)] bg-white">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
             {hasSpecs ? (
               <div>
@@ -119,7 +119,7 @@ export function RichDetailSections({
       ) : null}
 
       {hasFaqs ? (
-        <section className="border-t border-[color:var(--color-line)] bg-white">
+        <section data-analytics-section="faq_details" className="border-t border-[color:var(--color-line)] bg-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <h2 className="font-display text-2xl font-bold text-navy">
               {t.pages.faqLabel}

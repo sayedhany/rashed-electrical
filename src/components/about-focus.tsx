@@ -3,7 +3,7 @@ import type { Messages } from "@/lib/messages";
 
 export function AboutFocus({ t }: { t: Messages }) {
   return (
-    <section className="bg-slate">
+    <section data-analytics-section="about_focus" className="bg-slate">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="sheet-index">02 — {t.about.whoTitle}</p>
         <h2 className="font-display mt-3 max-w-2xl text-2xl font-bold text-navy sm:text-3xl">

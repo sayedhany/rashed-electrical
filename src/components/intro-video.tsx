@@ -63,6 +63,8 @@ export function IntroVideo({
             ) : (
               <button
                 type="button"
+                data-track="overview_video_play"
+                data-track-event="video_start"
                 onClick={() => setPlaying(true)}
                 aria-label={t.introVideo.playLabel}
                 className="group relative block h-full w-full cursor-pointer text-start"

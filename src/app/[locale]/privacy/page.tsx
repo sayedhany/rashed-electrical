@@ -1,3 +1,4 @@
+import { AnalyticsSettings } from "@/components/analytics";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyWhatsapp } from "@/components/sticky-whatsapp";
@@ -82,6 +83,11 @@ export default async function PrivacyPage({
               </div>
             ))}
           </section>
+
+          <AnalyticsSettings
+            locale={locale}
+            className="mt-6 text-sm font-semibold text-navy"
+          />
 
           <section className="mt-10 border border-[color:var(--color-line)] bg-slate p-5">
             <h2 className="font-display text-lg font-semibold text-navy">

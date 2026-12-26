@@ -27,6 +27,7 @@ No `NEXT_PUBLIC_BASE_PATH` on Vercel (site is at the domain root). Optional:
 
 - `NEXT_PUBLIC_SITE_URL=https://shh-electrical.vercel.app` (also inferred from Vercel env)
 - `NEXT_PUBLIC_FORMSPREE_ID=…` and ad pixel IDs as needed
+- `NEXT_PUBLIC_GA_ID` optionally overrides the default Google Analytics 4 ID `G-5X87FQNNK8` — see [docs/ANALYTICS.md](docs/ANALYTICS.md)
 
 Google Search Console HTML verification file: `public/googlee3217a0f9a24ee38.html` →  
 `https://shh-electrical.vercel.app/googlee3217a0f9a24ee38.html`

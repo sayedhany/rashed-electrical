@@ -56,7 +56,7 @@ export function ProductDetail({
 
   return (
     <article>
-      <section className="relative isolate overflow-hidden bg-navy text-white">
+      <section data-analytics-section="product_header" className="relative isolate overflow-hidden bg-navy text-white">
         {product.image ? (
           <>
             <Image
@@ -99,7 +99,7 @@ export function ProductDetail({
         </div>
       </section>
 
-      <section className="bg-white">
+      <section data-analytics-section="product_details" className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
             <h2 className="font-display text-2xl font-bold text-navy">
@@ -167,7 +167,7 @@ export function ProductDetail({
 
       <RichDetailSections copy={copy} t={t} />
 
-      <section className="border-t border-[color:var(--color-line)] bg-slate">
+      <section data-analytics-section="product_gallery" className="border-t border-[color:var(--color-line)] bg-slate">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-bold text-navy">
             {t.pages.productGalleryLabel}
@@ -221,7 +221,7 @@ export function ProductDetail({
         </div>
       </section>
 
-      <section className="bg-white">
+      <section data-analytics-section="product_related" className="bg-white">
         <div className="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6">
           {matchingGuides.length > 0 ? (
             <div>

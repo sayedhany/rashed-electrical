@@ -8,6 +8,8 @@ import type { Messages } from "@/lib/messages";
 export function StickyWhatsapp({ t }: { locale: Locale; t: Messages }) {
   return (
     <a
+      data-analytics-section="sticky"
+      data-track="sticky_whatsapp"
       href={whatsappUrl(t.stickyWhatsapp.prefill)}
       target="_blank"
       rel="noopener noreferrer"

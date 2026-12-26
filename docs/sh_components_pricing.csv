@@ -1,0 +1,193 @@
+Category,Component_AR,Component_EN,Rating_Spec,Tier,Brand_Series,Unit,Price_Min_EGP,Price_Max_EGP,Typical_Mid_EGP,Used_For_Panels,Notes
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,6A-32A (4.5-6kA),Tier 1 (ممتازة),Schneider Resi9,قطعة,180,350,265,"distribution-sdb, dol, bms, fire-alarm",مناسب للتوزيع السكني والتجاري
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,6A-32A (10kA),Tier 1 (ممتازة),Schneider Acti9 iC60N,قطعة,350,700,525,"distribution-sdb, dol, star-delta, ats, plc, bms",قدرة قطع عالية 10kA للوحات الصناعية
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,6A-63A (6kA),Tier 1 (ممتازة),ABB S200,قطعة,170,350,260,"distribution-sdb, dol, plc, bms",القياسي 6kA يبدأ عادة من ~260 ج
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,10A-32A (4.5-6kA),Tier 2 (اقتصادية),CHINT NXB,قطعة,100,170,135,"distribution-sdb, dol, star-delta, ats, plc, bms",خيار اقتصادي شائع لخطوط الكنترول والتوزيع
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,63A,Tier 2 (اقتصادية),CHINT NXB,قطعة,170,220,195,"distribution-sdb, dol",تيار مرتفع أحادي القطب
+القواطع الكهربائية,قاطع فرعي أحادي MCB,MCB 1P,6A-32A,Tier 2 (اقتصادية),LS Metasol,قطعة,180,300,240,"distribution-sdb, dol, plc, bms",جودة كورية وسطية موثوقة
+القواطع الكهربائية,قاطع فرعي ثنائي MCB,MCB 2P,32A-63A,Tier 1 (ممتازة),Schneider Resi9 / Acti9,قطعة,500,1200,850,"distribution-sdb, plc, bms",لدوائر الأحادي الطور ودخل لوحة صغيرة
+القواطع الكهربائية,قاطع فرعي ثنائي MCB,MCB 2P,32A-63A,Tier 2 (اقتصادية),CHINT NXB,قطعة,220,280,250,"distribution-sdb, plc, bms",اقتصادي لدوائر 220V
+القواطع الكهربائية,قاطع فرعي ثلاثي MCB,MCB 3P,16A-63A,Tier 1 (ممتازة),Schneider Resi9,قطعة,800,1800,1300,"distribution-sdb, dol, pfc",يتغير السعر حسب الأمبير وسعة القطع
+القواطع الكهربائية,قاطع فرعي ثلاثي MCB,MCB 3P,16A-63A,Tier 1 (ممتازة),ABB S200,قطعة,1000,2500,1750,"distribution-sdb, dol, pfc",قدرة قطع صناعية
+القواطع الكهربائية,قاطع فرعي ثلاثي MCB,MCB 3P,40A-63A,Tier 2 (اقتصادية),CHINT NXB,قطعة,275,350,315,"distribution-sdb, dol, pfc",اقتصادي جداً للتوزيع الفرعي ومراحل PFC
+القواطع الكهربائية,قاطع فرعي ثلاثي MCB,MCB 3P,63A (6kA),Tier 2 (اقتصادية),LS Metasol,قطعة,1000,1450,1225,"distribution-sdb, dol, pfc",كوري بقدرة تحمل ممتازة
+القواطع الكهربائية,قاطع فرعي رباعي MCB,MCB 4P,63A,Tier 1 (ممتازة),Schneider / ABB,قطعة,1600,3000,2300,"distribution-sdb, ats",لفصل الفازات مع النيوترال
+القواطع الكهربائية,قاطع فرعي رباعي MCB,MCB 4P,63A,Tier 2 (اقتصادية),LS Metasol,قطعة,1450,1800,1625,"distribution-sdb, ats",4 بول كوري
+القواطع الكهربائية,قاطع فرعي رباعي MCB,MCB 4P,63A,Tier 2 (اقتصادية),CHINT NXB,قطعة,450,650,550,"distribution-sdb, ats",4 بول اقتصادي
+القواطع الكهربائية,قاطع تسريب أرضي RCCB 2P,RCCB 2P,25A-40A (30mA/300mA),Tier 1 (ممتازة),Schneider Resi9 / Acti9 iID,قطعة,2300,3200,2750,"distribution-sdb",حماية ضد الصعق الكهربائي
+القواطع الكهربائية,قاطع تسريب أرضي RCCB 2P,RCCB 2P,63A (30mA/300mA),Tier 1 (ممتازة),Schneider Resi9 / Acti9 iID,قطعة,3400,5100,4250,"distribution-sdb",تأكد من فئة AC أو A
+القواطع الكهربائية,قاطع تسريب أرضي RCCB 4P,RCCB 4P,25A-63A (30mA/300mA),Tier 1 (ممتازة),Schneider Resi9 / Acti9 iID,قطعة,2900,5200,4050,"distribution-sdb",لحماية المجموعات الثلاثية الطور
+القواطع الكهربائية,قاطع تسريب أرضي RCCB 2P,RCCB 2P,40A-63A,Tier 2 (اقتصادية),CHINT / LS,قطعة,850,1600,1225,"distribution-sdb",اقتصادي للمباني التجارية والورش
+القواطع الكهربائية,قاطع تسريب أرضي RCCB 4P,RCCB 4P,40A-63A,Tier 2 (اقتصادية),CHINT / LS,قطعة,1300,2400,1850,"distribution-sdb",3 فاز + نيوترال
+القواطع الكهربائية,قاطع حماية محرك MPCB,Motor Protection CB (MPCB),0.4A-14A,Tier 1 (ممتازة),Schneider TeSys GV2ME,قطعة,2850,3100,2975,"dol, firefighting",ملاحظة: GV2ME الأصلي في مصر ~2850-3600 ج وليس 350 ج
+القواطع الكهربائية,قاطع حماية محرك MPCB,Motor Protection CB (MPCB),13A-25A (GV2ME20-22),Tier 1 (ممتازة),Schneider TeSys GV2ME,قطعة,3100,3600,3350,"dol, star-delta, firefighting",يغطي محركات حتى ~11 kW (15 HP)
+القواطع الكهربائية,قاطع حماية محرك MPCB,Motor Protection CB (MPCB),0.4A-25A,Tier 2 (اقتصادية),LS Metasol MMS,قطعة,1200,2500,1850,"dol, star-delta, firefighting",بديل كوري عملي لـ GV2ME
+القواطع الكهربائية,قاطع حماية محرك MPCB,Motor Protection CB (MPCB),0.4A-25A,Tier 2 (اقتصادية),CHINT NS2,قطعة,800,1600,1200,"dol, firefighting",بديل اقتصادي لحماية المحركات
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,100A-125A,Tier 1 (ممتازة),Schneider EasyPact EZC,قطعة,3500,7000,5250,"star-delta, soft-starter, distribution-sdb, ats, firefighting",الفئة الاقتصادية داخل شنايدر
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,100A (25-36kA),Tier 1 (ممتازة),Schneider EasyPact CVS100,قطعة,11400,13500,12450,"distribution-mdb, distribution-sdb, ats, vfd-abb",قدرة قطع صناعية
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,حتى 160A (XT2),Tier 1 (ممتازة),ABB Tmax XT2,قطعة,8500,13500,11000,"distribution-mdb, distribution-sdb, ats, vfd-abb",يتغير حسب وحدة الفصل والـ kA
+القواطع الكهربائية,قاطع مقولب MCCB 3P متقدم,MCCB 3P Micrologic,100A-160A,Tier 1 (ممتازة),Schneider ComPacT NSX100/160,قطعة,17900,22000,19950,"distribution-mdb, ats, vfd-abb",للمشاريع الاستشارية ووحدات Micrologic
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,100A-125A,Tier 2 (اقتصادية),CHINT NXM / NM1,قطعة,2400,2700,2550,"star-delta, distribution-sdb, ats, vfd",اقتصادي واسع الانتشار
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,100A-125A,Tier 2 (اقتصادية),LS Metasol,قطعة,2650,4200,3425,"star-delta, distribution-sdb, ats, vfd",اعتمادية عالية في السوق المصري
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,160A,Tier 1 (ممتازة),Schneider EasyPact CVS160,قطعة,13000,16500,14750,"distribution-mdb, ats, pfc, vfd-abb",حسب kA ووحدة الفصل
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,160A,Tier 2 (اقتصادية),CHINT NXM / NM1,قطعة,4100,4600,4350,"distribution-mdb, ats, pfc, vfd",حسب سعة القطع 25/50kA
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,160A,Tier 2 (اقتصادية),LS Metasol,قطعة,4200,5800,5000,"distribution-mdb, ats, pfc, vfd",كوري
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,250A,Tier 1 (ممتازة),Schneider EasyPact CVS250,قطعة,17000,26000,21500,"distribution-mdb, ats, pfc, soft-starter",36kA تقريباً حسب الموديل
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,250A,Tier 2 (اقتصادية),CHINT NXM / NM1,قطعة,4500,5500,5000,"distribution-mdb, ats, pfc",بديل اقتصادي للوحات المتوسطة
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,250A,Tier 2 (اقتصادية),LS Metasol,قطعة,5500,7500,6500,"distribution-mdb, ats, pfc",كوري
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,400A,Tier 1 (ممتازة),Schneider EasyPact CVS400,قطعة,28000,38000,33000,"distribution-mdb, ats, pfc",تأكد من kA والملحقات
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,400A,Tier 2 (اقتصادية),CHINT NXM,قطعة,10000,11000,10500,"distribution-mdb, ats, pfc",للمقايسات الاقتصادية
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,400A,Tier 2 (اقتصادية),LS Metasol,قطعة,7500,12000,9750,"distribution-mdb, ats, pfc",حسب سعة القطع والضبط
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,630A (50kA),Tier 1 (ممتازة),Schneider EasyPact CVS630N,قطعة,39000,46000,42500,"distribution-mdb, ats, pfc",وحدة ETS إلكترونية أو TM-D
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,630A,Tier 2 (اقتصادية),CHINT NM8 / NXM,قطعة,13000,18000,15500,"distribution-mdb, ats, pfc",حسب سعة القطع
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,630A,Tier 2 (اقتصادية),LS Metasol,قطعة,13000,18000,15500,"distribution-mdb, ats, pfc",كوري
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,800A,Tier 1 (ممتازة),Schneider ComPacT NS800/NSX,قطعة,50000,95000,72500,"distribution-mdb, ats",يلزم عرض سعر مورد رسمي قبل التثبيت
+القواطع الكهربائية,قاطع مقولب MCCB 3P,MCCB 3P,800A,Tier 2 (اقتصادية),CHINT / LS,قطعة,25000,45000,35000,"distribution-mdb, ats",توفير 30%-50% مقارنة بشنايدر
+القواطع الكهربائية,قاطع رئيسي / هوائي ACB,ACB / Main Breaker,1000A,Tier 1 (ممتازة),Schneider ComPacT NS / Masterpact,قطعة,80000,150000,115000,"distribution-mdb",ثابت أم سحاب يغيّر السعر بشكل كبير
+القواطع الكهربائية,قاطع رئيسي / هوائي ACB,ACB / Main Breaker,1000A,Tier 2 (اقتصادية),CHINT NA1 / NM8,قطعة,45000,85000,65000,"distribution-mdb",يلزم عرض سعر مورد
+القواطع الكهربائية,قاطع رئيسي / هوائي ACB,ACB / Main Breaker,1600A,Tier 1 (ممتازة),Schneider ComPacT NS1600 / Masterpact,قطعة,130000,250000,190000,"distribution-mdb",السعر يبدأ من 130 ألف وقد يتجاوز 250 ألف للسحاب
+القواطع الكهربائية,قاطع رئيسي / هوائي ACB,ACB / Main Breaker,1600A,Tier 2 (اقتصادية),CHINT NA1,قطعة,75000,130000,102500,"distribution-mdb",يلزم عرض سعر مورد رسمي
+القواطع الكهربائية,سكينة فصل DIN 3P,Isolator Switch 3P (DIN),3P قياسي,Tier 1 (ممتازة),Schneider Acti9,قطعة,800,1800,1300,"distribution-sdb, plc, bms",عزل على سكة DIN
+القواطع الكهربائية,سكينة فصل رئيسية INS,Switch Disconnector INS,40A-100A,Tier 1 (ممتازة),Schneider ComPacT INS40-100,قطعة,3200,5000,4100,"vfd-abb, distribution-sdb, pfc",مناسبة لربط الباب (Door-Interlocked)
+القواطع الكهربائية,سكينة فصل رئيسية INS,Switch Disconnector INS,160A-400A,Tier 1 (ممتازة),Schneider ComPacT INS160-400,قطعة,6000,16000,11000,"vfd-abb, distribution-mdb, pfc",للأحمال المتوسطة والكبيرة
+القواطع الكهربائية,سكينة فصل Isolator,Isolator 3P/4P,63A-250A,Tier 2 (اقتصادية),CHINT NH40,قطعة,700,2500,1600,"distribution-sdb, pfc, vfd",اقتصادية
+القواطع الكهربائية,مانع صواعق SPD 1P+N,SPD 1P+N,Type 2,Tier 1 (ممتازة),Schneider Acti9 iPRD,قطعة,1800,3500,2650,"distribution-sdb, plc, bms",حماية دوائر التحكم الأحادية
+القواطع الكهربائية,مانع صواعق SPD 3P+N,SPD 3P+N,40kA,Tier 1 (ممتازة),Schneider Acti9 iPRD,قطعة,4500,9500,7000,"distribution-mdb, distribution-sdb, vfd-abb",تُطلب بعرض سعر للمشاريع حسب قدرة kA
+القواطع الكهربائية,مانع صواعق SPD 1P+N,SPD 1P+N,AC Surge Arrester,Tier 2 (اقتصادية),CHINT NU6,قطعة,600,1100,850,"distribution-sdb, vfd, plc",خيار اقتصادي
+القواطع الكهربائية,مانع صواعق SPD 3P+N,SPD 3P+N,AC Surge Arrester,Tier 2 (اقتصادية),CHINT NU6,قطعة,1200,2200,1700,"distribution-mdb, distribution-sdb, vfd",خيار اقتصادي ثلاثي الطور
+الكونتاكتورات والأوفرلود,كونتاكتور 9-12A,Contactor 9-12A AC-3,Coil 220V M7 (حتى 5.5 HP),Tier 1 (ممتازة),Schneider LC1D09/D12,قطعة,1100,1700,1400,"dol, firefighting",TeSys D الأكثر اعتمادية
+الكونتاكتورات والأوفرلود,كونتاكتور 9-12A اقتصادي,Contactor 9-12A AC-3,Coil 220V,Tier 1 (ممتازة),Schneider LC1E,قطعة,850,1350,1100,"dol, firefighting",أقل 15%-25% من LC1D
+الكونتاكتورات والأوفرلود,كونتاكتور 9-12A,Contactor 9-12A AC-3,Coil 220V,Tier 1 (ممتازة),ABB AX / AF,قطعة,1500,2200,1850,"dol, firefighting",جودة أوروبية عالية
+الكونتاكتورات والأوفرلود,كونتاكتور 9-12A,Contactor 9-12A AC-3,Coil 220V,Tier 2 (اقتصادية),LS Metasol MC-9b/12b,قطعة,850,1150,1000,"dol, firefighting",كوري ممتاز
+الكونتاكتورات والأوفرلود,كونتاكتور 9-12A,Contactor 9-12A AC-3,Coil 220V,Tier 2 (اقتصادية),CHINT NXC-09/12,قطعة,550,750,650,"dol, firefighting",الأكثر اقتصادية
+الكونتاكتورات والأوفرلود,كونتاكتور 18-25A,Contactor 18A AC-3,Coil 220V M7 (حتى 10 HP),Tier 1 (ممتازة),Schneider LC1D18,قطعة,1600,2100,1850,"dol, star-delta, firefighting",TeSys D
+الكونتاكتورات والأوفرلود,كونتاكتور 25A,Contactor 25A AC-3,Coil 220V M7 (حتى 15 HP),Tier 1 (ممتازة),Schneider LC1D25,قطعة,2300,3100,2700,"dol, star-delta, firefighting",TeSys D
+الكونتاكتورات والأوفرلود,كونتاكتور 18-25A,Contactor 18-25A AC-3,Coil 220V,Tier 1 (ممتازة),ABB AX18/25,قطعة,2000,3200,2600,"dol, star-delta",متوفر لدى إنكوتك/AGEC
+الكونتاكتورات والأوفرلود,كونتاكتور 18-22A,Contactor 18-22A AC-3,Coil 220V,Tier 2 (اقتصادية),LS Metasol MC-18b/22b,قطعة,1200,1600,1400,"dol, star-delta, firefighting",كوري
+الكونتاكتورات والأوفرلود,كونتاكتور 18-25A,Contactor 18-25A AC-3,Coil 220V,Tier 2 (اقتصادية),CHINT NXC-18/25,قطعة,800,1200,1000,"dol, star-delta, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,كونتاكتور 32A,Contactor 32A AC-3,Coil 220V M7 (حتى 20 HP),Tier 1 (ممتازة),Schneider LC1D32,قطعة,3000,3800,3400,"star-delta, firefighting",TeSys D
+الكونتاكتورات والأوفرلود,كونتاكتور 40A,Contactor 40A AC-3,Coil 220V M7 (حتى 25 HP),Tier 1 (ممتازة),Schneider LC1D40A,قطعة,5100,5800,5450,"star-delta, firefighting",TeSys D EverLink
+الكونتاكتورات والأوفرلود,كونتاكتور 32-40A,Contactor 32-40A AC-3,Coil 220V,Tier 2 (اقتصادية),LS Metasol MC-32a/40a,قطعة,1500,2200,1850,"star-delta, firefighting",كوري
+الكونتاكتورات والأوفرلود,كونتاكتور 32-40A,Contactor 32-40A AC-3,Coil 220V,Tier 2 (اقتصادية),CHINT NXC-32/40,قطعة,1200,1600,1400,"star-delta, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,كونتاكتور 50A,Contactor 50A AC-3,Coil 220V M7 (حتى 30 HP),Tier 1 (ممتازة),Schneider LC1D50A,قطعة,6000,6500,6250,"star-delta, firefighting, soft-starter",TeSys D
+الكونتاكتورات والأوفرلود,كونتاكتور 65A,Contactor 65A AC-3,Coil 220V M7 (حتى 40 HP),Tier 1 (ممتازة),Schneider LC1D65A,قطعة,7500,8200,7850,"star-delta, firefighting, soft-starter",TeSys D
+الكونتاكتورات والأوفرلود,كونتاكتور 50-65A,Contactor 50-65A AC-3,Coil 220V,Tier 2 (اقتصادية),LS Metasol MC-50a/65a,قطعة,2300,3200,2750,"star-delta, firefighting",كوري
+الكونتاكتورات والأوفرلود,كونتاكتور 50-65A,Contactor 50-65A AC-3,Coil 220V,Tier 2 (اقتصادية),CHINT NXC-50/65,قطعة,1650,2300,1975,"star-delta, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,كونتاكتور 95A,Contactor 95A AC-3,Coil 220V (حتى 60 HP),Tier 1 (ممتازة),Schneider LC1D95,قطعة,11000,13500,12250,"star-delta, ats, firefighting",متوفر بالطلب أو لدى الموزعين
+الكونتاكتورات والأوفرلود,كونتاكتور 115A,Contactor 115A AC-3,Coil 220V (حتى 75 HP),Tier 1 (ممتازة),Schneider LC1D115,قطعة,15000,18500,16750,"star-delta, ats, firefighting",للقدرات الثقيلة
+الكونتاكتورات والأوفرلود,كونتاكتور 150A,Contactor 150A AC-3,Coil 220V (حتى 100 HP),Tier 1 (ممتازة),Schneider LC1D150,قطعة,20000,25000,22500,"star-delta, ats, firefighting",للقدرات الثقيلة
+الكونتاكتورات والأوفرلود,كونتاكتور 95-150A,Contactor 100A-150A,Coil 220V,Tier 2 (اقتصادية),LS Metasol MC-100a/130a/150a,قطعة,5500,12000,8750,"star-delta, ats, firefighting",كوري بديل تنافسي
+الكونتاكتورات والأوفرلود,كونتاكتور 95-150A,Contactor 100A-160A,Coil 220V,Tier 2 (اقتصادية),CHINT NXC-100/120/160,قطعة,4000,9500,6750,"star-delta, ats, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,أوفرلود حراري (حتى 32A),Thermal Overload Relay,Up to 32A,Tier 1 (ممتازة),Schneider LRD06-22,قطعة,1600,2300,1950,"dol, star-delta, firefighting",اختر النطاق ليقع FLA وسط التدريج
+الكونتاكتورات والأوفرلود,أوفرلود حراري (حتى 32A),Thermal Overload Relay,Up to 32A,Tier 1 (ممتازة),ABB TA/TF,قطعة,900,2000,1450,"dol, star-delta",متوافق مع كونتاكتورات ABB
+الكونتاكتورات والأوفرلود,أوفرلود حراري (حتى 32A),Thermal Overload Relay,Up to 32A,Tier 2 (اقتصادية),LS Metasol MT-32,قطعة,600,1200,900,"dol, star-delta, firefighting",كوري
+الكونتاكتورات والأوفرلود,أوفرلود حراري (حتى 32A),Thermal Overload Relay,Up to 25-32A,Tier 2 (اقتصادية),CHINT NXR-25,قطعة,450,850,650,"dol, star-delta, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,أوفرلود حراري (40-80A+),Thermal Overload Relay,40A-80A+,Tier 1 (ممتازة),Schneider LRD33/35,قطعة,2800,4500,3650,"star-delta, firefighting",يُضبط على 0.58×FLA داخل مسار الدلتا
+الكونتاكتورات والأوفرلود,أوفرلود حراري (40-95A),Thermal Overload Relay,40A-95A,Tier 2 (اقتصادية),LS Metasol MT-63/95,قطعة,1300,2200,1750,"star-delta, firefighting",كوري
+الكونتاكتورات والأوفرلود,أوفرلود حراري (40-100A),Thermal Overload Relay,40A-100A,Tier 2 (اقتصادية),CHINT NXR-63/100,قطعة,900,1600,1250,"star-delta, firefighting",اقتصادي
+الكونتاكتورات والأوفرلود,إنترلوك ميكانيكي + نقط مساعدة,Mech Interlock + Aux Block,LAD9V2 / LADN,Tier 1 (ممتازة),Schneider,طقم,450,1200,825,"star-delta, ats",إلزامي مع الإنترلوك الكهربائي
+الكونتاكتورات والأوفرلود,تايمر هوائي على الكونتاكتور,Pneumatic Timer Block,LADT0,Tier 1 (ممتازة),Schneider,قطعة,400,700,550,"star-delta",للتطبيقات البسيطة
+الكونتاكتورات والأوفرلود,إنترلوك ميكانيكي + نقط مساعدة,Mech Interlock + Aux Block,قياسي,Tier 2 (اقتصادية),LS / CHINT,طقم,200,550,375,"star-delta, ats",للفئة الاقتصادية
+الإنفرترات والسوفت ستارتر,إنفرتر 0.75-2.2 kW,VFD Inverter,0.75-2.2 kW (1-3 HP),Tier 1 (ممتازة),Schneider Altivar ATV12/ATV320,قطعة,8500,25000,16750,"vfd-abb",يتفاوت بين 220V و380V
+الإنفرترات والسوفت ستارتر,إنفرتر 0.75-2.2 kW,VFD Inverter,0.75-2.2 kW (1-3 HP),Tier 1 (ممتازة),Siemens SINAMICS V20,قطعة,12000,35000,23500,"vfd-abb",أحادي أو ثلاثي الطور
+الإنفرترات والسوفت ستارتر,إنفرتر 0.75-2.2 kW,VFD Inverter,0.75-2.2 kW (1-3 HP),Tier 2 (اقتصادية),Delta MS300,قطعة,8000,18000,13000,"vfd",Compact Vector Control
+الإنفرترات والسوفت ستارتر,إنفرتر 0.75-2.2 kW,VFD Inverter,0.75-2.2 kW (1-3 HP),Tier 2 (اقتصادية),LS iG5A,قطعة,7000,15000,11000,"vfd",من الأكثر انتشاراً في مصر
+الإنفرترات والسوفت ستارتر,إنفرتر 4 kW,VFD Inverter,4 kW (5.5 HP),Tier 1 (ممتازة),ABB ACS580,قطعة,35000,45000,40000,"vfd-abb",فئة صناعية للطلمبات والمراوح
+الإنفرترات والسوفت ستارتر,إنفرتر 4-7.5 kW,VFD Inverter,5.5-7.5 kW (7.5-10 HP),Tier 1 (ممتازة),Schneider ATV320,قطعة,35000,55000,45000,"vfd-abb",يدعم أحمال الآلات والضخ
+الإنفرترات والسوفت ستارتر,إنفرتر 4-7.5 kW,VFD Inverter,4 kW+,Tier 1 (ممتازة),Siemens SINAMICS V20,قطعة,35000,60000,47500,"vfd-abb",يلزم تأكيد الكود الدقيق
+الإنفرترات والسوفت ستارتر,إنفرتر 4-7.5 kW,VFD Inverter,4-7.5 kW (5.5-10 HP),Tier 2 (اقتصادية),Delta MS300,قطعة,20000,40000,30000,"vfd",مناسب للآبار والضغط الثابت PID
+الإنفرترات والسوفت ستارتر,إنفرتر 4-7.5 kW,VFD Inverter,4-7.5 kW (5.5-10 HP),Tier 2 (اقتصادية),LS iG5A / S100,قطعة,18000,36000,27000,"vfd",كوري موثوق
+الإنفرترات والسوفت ستارتر,إنفرتر 11-22 kW,VFD Inverter,11-22 kW (15-30 HP),Tier 1 (ممتازة),ABB ACS580,قطعة,60000,115000,87500,"vfd-abb",يشترط عرض سعر مورد رسمي قبل التثبيت
+الإنفرترات والسوفت ستارتر,إنفرتر 11-22 kW,VFD Inverter,11-22 kW (15-30 HP),Tier 1 (ممتازة),Schneider ATV320/ATV340,قطعة,55000,95000,75000,"vfd-abb",يشترط تأكيد Heavy/Normal Duty
+الإنفرترات والسوفت ستارتر,إنفرتر 11-22 kW,VFD Inverter,11-22 kW (15-30 HP),Tier 2 (اقتصادية),Delta MS300 / C2000,قطعة,42000,85000,63500,"vfd",للطلمبات الصناعية والآبار العميقة
+الإنفرترات والسوفت ستارتر,إنفرتر 11-22 kW,VFD Inverter,11-22 kW (15-30 HP),Tier 2 (اقتصادية),LS G100 / S100,قطعة,42500,80000,61250,"vfd",يلزم تأكيد الكود والتيار
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 15 kW,Soft Starter,15 kW (30A),Tier 1 (ممتازة),ABB PSR30-600-70,قطعة,17000,20000,18500,"soft-starter",مدمج بكونتاكتور bypass داخلي
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 15 kW,Soft Starter,15 kW (30A),Tier 2 (اقتصادية),CHINT NJR2 / Lovato ADX,قطعة,11000,16000,13500,"soft-starter",خيار اقتصادي
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 22-30 kW,Soft Starter,30 kW (60A),Tier 1 (ممتازة),ABB PSR60,قطعة,28000,34000,31000,"soft-starter",للتطبيقات القياسية
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 22-30 kW,Soft Starter,22-30 kW,Tier 1 (ممتازة),ABB PSE,قطعة,35000,55000,45000,"soft-starter",بشاشة وحماية إلكترونية متقدمة
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 22-30 kW,Soft Starter,47A-62A,Tier 1 (ممتازة),Schneider ATS22D47Q/D62Q,قطعة,63000,131000,97000,"soft-starter",فارق كبير بين سعر اللستة وخصم الموزع
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 22-30 kW,Soft Starter,22-30 kW,Tier 2 (اقتصادية),CHINT / Lovato,قطعة,20000,35000,27500,"soft-starter",بديل اقتصادي للآبار والطلمبات
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 45-90 kW,Soft Starter,88A-170A,Tier 1 (ممتازة),Schneider ATS22D88Q / ATS480,قطعة,105000,276000,190500,"soft-starter",لستة/صافي — يلزم عرض سعر رسمي
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 45-90 kW,Soft Starter,105A+,Tier 1 (ممتازة),ABB PSE105+,قطعة,65000,140000,102500,"soft-starter",يلزم عرض سعر مورد رسمي
+الإنفرترات والسوفت ستارتر,سوفت ستارتر 45-90 kW,Soft Starter,45-90 kW,Tier 2 (اقتصادية),CHINT / Lovato,قطعة,40000,85000,62500,"soft-starter",يلزم تأكيد الأمبير الكامل للمحرك
+مكونات ATS,مفتاح تحويل ATS مدمج,Integrated ATS Switch,63A-125A (4P),Tier 2 (اقتصادية),CHINT NZ7,قطعة,2500,6500,4500,"ats",مدمج مع آلية التحويل
+مكونات ATS,مفتاح تحويل ATS مدمج,Integrated ATS Switch,250A+ (4P),Tier 2 (اقتصادية),CHINT NZ7,قطعة,9000,15000,12000,"ats",قد يرتفع عن 15000 للأمبيرات الأعلى
+مكونات ATS,مفتاح قلاب موتوريزد 4P,Motorized Changeover 4P,63A-125A,Tier 1 (ممتازة),ABB OT / Socomec / Schneider,قطعة,18000,35000,26500,"ats",مع ذراع يدوي للطوارئ
+مكونات ATS,مفتاح قلاب موتوريزد 4P,Motorized Changeover 4P,63A-125A,Tier 2 (اقتصادية),اقتصادي (Motorized),قطعة,6000,15000,10500,"ats",بديل عملي وسط بين NZ7 والمستورد الأوروبي
+مكونات ATS,مفتاح قلاب موتوريزد 4P,Motorized Changeover 4P,250A-630A+,Tier 1 (ممتازة),ABB / Socomec / Schneider,قطعة,45000,110000,77500,"ats",يلزم عرض سعر رسمي حسب الأمبير
+مكونات ATS,مفتاح قلاب موتوريزد 4P,Motorized Changeover 4P,250A-630A+,Tier 2 (اقتصادية),اقتصادي (Motorized),قطعة,20000,45000,32500,"ats",للقدرات المتوسطة والكبيرة
+مكونات ATS,كنترولر ATS / AMF,ATS / AMF Controller,AMF Digital,Tier 1 (ممتازة),Deep Sea DSE4520 MKII,قطعة,4000,7500,5750,"ats, firefighting",أصلي — احذر النسخ المقلدة Copy
+مكونات ATS,كنترولر ATS رقمي,ATS Controller,ATL600 / ATL610,Tier 1 (ممتازة),Lovato ATL,قطعة,6000,12000,9000,"ats",يدعم RS485 ومراقبة الشبكة
+مكونات ATS,كنترولر ATS رقمي,ATS Controller,اقتصادي,Tier 2 (اقتصادية),Tense / Smartgen / CHINT,قطعة,2000,4500,3250,"ats",متوفر لدى السهيلي وجرين باور
+مكونات ATS,شاحن بطارية مولد,Automatic Battery Charger,12/24V,Tier 1 (ممتازة),Deep Sea / Mean Well,قطعة,2000,3500,2750,"ats, firefighting",متخصص للوحات المولدات
+مكونات ATS,شاحن بطارية مولد,Automatic Battery Charger,12/24V (5A-10A),Tier 2 (اقتصادية),Smartgen / قياسي,قطعة,1200,2500,1850,"ats, firefighting",قياسي للوحات التحكم
+الأتمتة والتحكم,وحدة تحكم PLC Siemens,PLC Siemens S7-1200,CPU 1211C/1212C/1214C,Tier 1 (ممتازة),Siemens S7-1200,قطعة,11000,35000,23000,"plc",تأكد من نوع الخرج والمداخل التماثلية
+الأتمتة والتحكم,وحدة تحكم PLC Schneider,PLC Modicon M221,16 I/O,Tier 1 (ممتازة),Schneider M221,قطعة,28000,38000,33000,"plc",متضمن منفذ Ethernet غالباً
+الأتمتة والتحكم,وحدة تحكم PLC Schneider,PLC Modicon M221,40 I/O,Tier 1 (ممتازة),Schneider M221,قطعة,45000,55000,50000,"plc",لتطبيقات الماكينات المتوسطة
+الأتمتة والتحكم,وحدة تحكم PLC Omron,PLC Omron CP1E,30-60 I/O,Tier 1 (ممتازة),Omron CP1E,قطعة,15000,30000,22500,"plc",متوفر لدى إنجاز أوتوميشن بالعاشر
+الأتمتة والتحكم,وحدة تحكم PLC Delta,PLC Delta DVP,SS2 / ES2,Tier 2 (اقتصادية),Delta DVP,قطعة,3000,12000,7500,"plc",أكثر خيار اقتصادي شائع في مصر
+الأتمتة والتحكم,شاشة لمس HMI 7 بوصة,HMI Touchscreen 7 inch,7 inch,Tier 1 (ممتازة),Siemens / Schneider / Omron,قطعة,18000,32000,25000,"plc",يلزم تأكيد الكود وبروتوكول الاتصال
+الأتمتة والتحكم,شاشة لمس HMI 7 بوصة,HMI Touchscreen 7 inch,7 inch,Tier 2 (اقتصادية),Delta DOP-107 / Weintek,قطعة,7000,18000,12500,"plc",شائعة جداً مع PLC دلتا
+الأتمتة والتحكم,باور سبلاي 24VDC,Power Supply 24VDC,2A-10A,Tier 1 (ممتازة),Schneider Phaseo / Siemens SITOP,قطعة,4500,9500,7000,"plc, bms, fire-alarm",للمشاريع التي تشترط براند أوروبي كامل
+الأتمتة والتحكم,باور سبلاي 24VDC (2-5A),Power Supply 24VDC,2A-5A,Tier 2 (اقتصادية),Mean Well MDR / NDR,قطعة,1000,3500,2250,"plc, bms, ats, fire-alarm",موثوق ويُستخدم حتى في لوحات Tier 1
+الأتمتة والتحكم,باور سبلاي 24VDC (10A),Power Supply 24VDC,10A,Tier 2 (اقتصادية),Mean Well NDR,قطعة,3500,5500,4500,"plc, bms, fire-alarm",متوفر لدى AGEC / ISC Misr
+الأتمتة والتحكم,محول تحكم 24VAC,Control Transformer 24VAC,50VA-150VA,مشترك (Shared),محلي / مراد النخيلي,قطعة,600,1800,1200,"bms",لتغذية وحدات DDC في لوحات BMS
+الأتمتة والتحكم,ريلاي عزل 8 بن,Interface Relay 8-Pin,24VDC / 220VAC (DPDT),Tier 1 (ممتازة),Omron MY2N,قطعة,250,450,350,"plc, bms, fire-alarm",راجع وجود القاعدة واللمبة
+الأتمتة والتحكم,ريلاي عزل 14 بن,Interface Relay 14-Pin,24VDC / 220VAC (4PDT),Tier 1 (ممتازة),Omron MY4N,قطعة,350,600,475,"plc, bms, fire-alarm",موثوقية عالية جداً
+الأتمتة والتحكم,ريلاي عزل 8/14 بن,Interface Relay 8/14-Pin,RXM2 / RXM4 (بدون القاعدة),Tier 1 (ممتازة),Schneider Harmony RXM,قطعة,300,700,500,"plc, bms, fire-alarm",سعر القاعدة المنفصلة 150-300 ج
+الأتمتة والتحكم,قاعدة ريلاي RXM,Relay Socket,8/14-Pin,Tier 1 (ممتازة),Schneider RXM Socket,قطعة,150,300,225,"plc, bms, fire-alarm",تُحسب منفصلة عن الريلاي
+الأتمتة والتحكم,ريلاي عزل 8/14 بن بالقاعدة,Interface Relay + Socket,24VDC / 220VAC,Tier 2 (اقتصادية),CHINT / اقتصادي,قطعة,120,250,185,"plc, bms, fire-alarm",شامل القاعدة
+الحماية والقياس وPFC,ريلاي حماية فازات أساسي,Phase Failure/Sequence Relay,3-Phase,Tier 1 (ممتازة),Schneider RM17TG20,قطعة,3000,5200,4100,"dol, star-delta, soft-starter, ats, firefighting",تتابع وفقد فاز
+الحماية والقياس وPFC,ريلاي حماية فازات متعدد الوظائف,Multi-Function Voltage/Phase Relay,3-Phase,Tier 1 (ممتازة),Schneider RM17TE00,قطعة,4600,6400,5500,"dol, star-delta, soft-starter, ats",ارتفاع/انخفاض جهد + فقد وانعكاس فاز
+الحماية والقياس وPFC,ريلاي حماية فازات,Phase/Voltage Relay,PMV Series,Tier 2 (اقتصادية),Lovato PMV,قطعة,2150,3500,2825,"dol, star-delta, soft-starter, ats",جودة إيطالية بسعر متوسط
+الحماية والقياس وPFC,ريلاي حماية فازات,Phase Protection Relay,FK-14,Tier 2 (اقتصادية),Tense FK-14,قطعة,930,1250,1090,"dol, star-delta, soft-starter, ats, firefighting",تركي الأكثر انتشاراً اقتصادياً
+الحماية والقياس وPFC,تايمر ستار/دلتا إلكتروني,Star-Delta Timer,RE22R2QEMR,Tier 1 (ممتازة),Schneider Harmony RE22,قطعة,2400,4200,3300,"star-delta, firefighting",زمن تبديل آمن بين الستار والدلتا
+الحماية والقياس وPFC,تايمر ستار/دلتا إلكتروني,Star-Delta Timer,إلكتروني,Tier 2 (اقتصادية),Entes / Tense / KRK,قطعة,1500,2800,2150,"star-delta, firefighting",خيار تركي اقتصادي وموثوق
+الحماية والقياس وPFC,عداد فولت / أمبير رقمي للوحة,Digital Panel Meter,Volt / Amp,Tier 1 (ممتازة),Schneider / Lovato,قطعة,1600,3500,2550,"star-delta, ats, distribution-mdb",قراءة رقمية دقيقة
+الحماية والقياس وPFC,عداد فولت / أمبير رقمي للوحة,Digital Panel Meter,DIN 3-in-1 / 7x7 / 9x9,Tier 2 (اقتصادية),صيني رقمي / اقتصادي,قطعة,150,450,300,"star-delta, ats, soft-starter",يشمل CT صغير في بعض موديلات 100A
+الحماية والقياس وPFC,محلل طاقة 3 فاز,Power Analyzer,3-Phase Modbus,Tier 1 (ممتازة),Schneider PM2100 / PM2200,قطعة,12000,25000,18500,"distribution-mdb, ats, pfc",يتجاوز 25000 للموديلات المتقدمة
+الحماية والقياس وPFC,محلل طاقة 3 فاز,Power Analyzer,3-Phase,Tier 2 (اقتصادية),Lovato / Entes / Tense,قطعة,5000,15000,10000,"distribution-mdb, ats, pfc",يلزم تأكيد الحاجة إلى Modbus
+الحماية والقياس وPFC,محول تيار CT,Current Transformer (CT),حسب النسبة,Tier 1 (ممتازة),Schneider / ABB,قطعة,1800,4000,2900,"distribution-mdb, ats, pfc, star-delta",دقة قياس عالية
+الحماية والقياس وPFC,محول تيار CT,Current Transformer (CT),100/5A - 600/5A,Tier 2 (اقتصادية),Entes / Tense / Shupa,قطعة,400,1500,950,"distribution-mdb, ats, pfc, star-delta",قياسي للوحات المصرية
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 25 kVAR,PFC Capacitor 25 kVAR,400/440V Standard,Tier 1 (ممتازة),Schneider VarPlus Std,قطعة,4500,5500,5000,"pfc",للشبكات الخالية من التوافقيات العالية
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 25 kVAR,PFC Capacitor 25 kVAR,400/440V Heavy Duty,Tier 1 (ممتازة),Schneider VarPlus HD,قطعة,5800,7000,6400,"pfc",موصى به للمصانع والأحمال الثقيلة
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 25 kVAR,PFC Capacitor 25 kVAR,400/440V,Tier 1 (ممتازة),Epcos / TDK,قطعة,4000,5500,4750,"pfc",متوفر لدى EGYelectronics (زهراء المعادي)
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 25 kVAR,PFC Capacitor 25 kVAR,400/440V,Tier 2 (اقتصادية),CHINT,قطعة,2500,3500,3000,"pfc",خيار اقتصادي
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 50 kVAR,PFC Capacitor 50 kVAR,400/440V Heavy Duty,Tier 1 (ممتازة),Schneider VarPlus HD,قطعة,10000,13000,11500,"pfc",440V/525V أغلى من 400V
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 50 kVAR,PFC Capacitor 50 kVAR,400/440V,Tier 1 (ممتازة),Epcos / TDK,قطعة,8500,11000,9750,"pfc",جودة ممتازة وتحمل توافقيات
+الحماية والقياس وPFC,مكثف تحسين معامل قدرة 50 kVAR,PFC Capacitor 50 kVAR,400/440V,Tier 2 (اقتصادية),CHINT,قطعة,5000,7000,6000,"pfc",خيار اقتصادي
+الحماية والقياس وPFC,كونتاكتور مكثفات 16.7 kVAR,Capacitor-Duty Contactor,16.7 kVAR,Tier 1 (ممتازة),Schneider LC1DGK,قطعة,4400,5500,4950,"pfc",مزود بمقاومات إخماد تيار الشحن
+الحماية والقياس وPFC,كونتاكتور مكثفات 25 kVAR,Capacitor-Duty Contactor,25 kVAR,Tier 1 (ممتازة),Schneider LC1DMKM7,قطعة,8000,10400,9200,"pfc",TeSys D للمكثفات
+الحماية والقياس وPFC,كونتاكتور مكثفات 40-50 kVAR,Capacitor-Duty Contactor,40 kVAR,Tier 1 (ممتازة),Schneider LC1DTKM7,قطعة,8100,11500,9800,"pfc",مزود بمقاومات إخماد
+الحماية والقياس وPFC,كونتاكتور مكثفات 12.5-25 kVAR,Capacitor-Duty Contactor,CJ19-25/32/43,Tier 2 (اقتصادية),CHINT CJ19,قطعة,800,2500,1650,"pfc",CJ19-25: 800-1400 / CJ19-32/43: 1500-2500
+الحماية والقياس وPFC,كونتاكتور مكثفات 40-50 kVAR,Capacitor-Duty Contactor,CJ19-63/95,Tier 2 (اقتصادية),CHINT CJ19,قطعة,3500,6500,5000,"pfc",CJ19-63: 3500-4500 / CJ19-95: 4800-6500
+الحماية والقياس وPFC,منظم معامل قدرة 6 مراحل,PFC Regulator 6 Steps,VPL06N,Tier 1 (ممتازة),Schneider VarPlus Logic,قطعة,20000,24000,22000,"pfc",رقمي متقدم
+الحماية والقياس وPFC,منظم معامل قدرة 12 مرحلة,PFC Regulator 12 Steps,VPL12N,Tier 1 (ممتازة),Schneider VarPlus Logic,قطعة,28000,38000,33000,"pfc",للوحات الكبيرة
+الحماية والقياس وPFC,منظم معامل قدرة 5-8 مراحل,PFC Regulator,DCRL Series,Tier 2 (اقتصادية),Lovato DCRL,قطعة,8000,15000,11500,"pfc",إيطالي بسعر وسطى وقابل للتوسعة
+الحماية والقياس وPFC,منظم معامل قدرة 6-12 مرحلة,PFC Regulator,6-12 Steps Digital,Tier 2 (اقتصادية),Entes / Tense,قطعة,4500,9500,7000,"pfc",تركي منتشر جداً في مصر
+الصاج والخامات المشتركة,صندوق صاج حائطي 30×40 سم,Wall Enclosure 30x40 cm,IP54 محلي,مشترك (Shared),محلي IP54,قطعة,550,700,625,"dol",دهان إلكتروستاتيك
+الصاج والخامات المشتركة,صندوق صاج حائطي 40×60 سم,Wall Enclosure 40x60 cm,IP54 محلي,Tier 2 (اقتصادية),محلي IP54,قطعة,900,1200,1050,"dol, bms, fire-alarm",لون RAL 3000 للحريق يضيف 10%-15%
+الصاج والخامات المشتركة,صندوق صاج حائطي 40×60 سم,Wall Enclosure 40x60 cm,IP65/IP66 مستورد,Tier 1 (ممتازة),Himel,قطعة,1800,2400,2100,"dol, bms, plc",حسب العمق 15/20/25 سم
+الصاج والخامات المشتركة,صندوق صاج حائطي 60×80 سم,Wall Enclosure 60x80 cm,IP54 محلي,Tier 2 (اقتصادية),محلي IP54,قطعة,1600,2000,1800,"star-delta, ats, distribution-sdb, vfd, plc",متاح في ورش الحرفيين والمصانع المحلية
+الصاج والخامات المشتركة,صندوق صاج حائطي 60×80 سم,Wall Enclosure 60x80 cm,IP65/IP66 مستورد,Tier 1 (ممتازة),Himel,قطعة,4500,5000,4750,"star-delta, ats, distribution-sdb, vfd-abb, plc",حسب العمق 20/25 سم
+الصاج والخامات المشتركة,كابينة صاج أرضية 180×80×40-60 سم,Floor-Standing Cabinet 180x80,IP54 (1.5-2mm),Tier 2 (اقتصادية),مصانع محلية (العبور/العاشر),قطعة,12000,25000,18500,"distribution-mdb, pfc, ats, vfd, firefighting",السعر حسب سمك الصاج ووجود Plinth
+الصاج والخامات المشتركة,كابينة صاج أرضية معتمدة / ريتال,Floor-Standing Cabinet 180x80+,2-Door / IP54-IP65,Tier 1 (ممتازة),Prisma / Rittal / Heavy,قطعة,25000,55000,40000,"distribution-mdb, pfc, ats, vfd-abb, plc",يلزم عرض سعر مصنع/وكيل
+الصاج والخامات المشتركة,بارات نحاس أحمر إلكتروني,Electrolytic Copper Busbar,C110 (99.9%),مشترك (Shared),السبتية / الصباغ,كجم,470,550,510,"distribution-mdb, distribution-sdb, ats, pfc, star-delta",الكثافة 8.96 g/cm3 — راجع جدول أوزان البارات
+الصاج والخامات المشتركة,سلك السويدي 1.5 مم²,Elsewedy Wire 1.5 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,1265,1685,1475,All Products,حوالي 13-17 ج/متر
+الصاج والخامات المشتركة,سلك السويدي 2.5 مم²,Elsewedy Wire 2.5 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,2305,2620,2463,All Products,حوالي 23-26 ج/متر
+الصاج والخامات المشتركة,سلك السويدي 4 مم²,Elsewedy Wire 4 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,3560,4345,3953,"dol, star-delta, distribution-sdb, vfd",حوالي 36-43 ج/متر
+الصاج والخامات المشتركة,سلك السويدي 6 مم²,Elsewedy Wire 6 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,5265,6130,5698,"star-delta, distribution-sdb, ats, vfd",حوالي 53-61 ج/متر
+الصاج والخامات المشتركة,سلك السويدي 10 مم²,Elsewedy Wire 10 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,9320,9400,9360,"star-delta, ats, pfc, distribution-sdb",حوالي 93-94 ج/متر
+الصاج والخامات المشتركة,سلك السويدي 16 مم²,Elsewedy Wire 16 mm²,لفة 100 متر (شعر/مجدول),مشترك (Shared),Elsewedy,لفة 100م,14680,17545,16113,"pfc, ats, distribution-mdb, soft-starter",حوالي 147-175 ج/متر
+الإكسسوارات والتجميع,داكت مثقب PVC صغير,Slotted PVC Duct 25x25 mm,عود 2 متر,مشترك (Shared),قياسي (نجيب الريحاني),عود 2م,35,70,53,All Products,للوحات الكنترول الصغيرة
+الإكسسوارات والتجميع,داكت مثقب PVC متوسط,Slotted PVC Duct 40x40 / 60x40 mm,عود 2 متر,مشترك (Shared),قياسي (نجيب الريحاني),عود 2م,90,180,135,All Products,الأكثر استخداماً في الورشة
+الإكسسوارات والتجميع,داكت مثقب PVC كبير,Slotted PVC Duct 80x60 mm+,عود 2 متر,مشترك (Shared),قياسي (نجيب الريحاني),عود 2م,200,400,300,"distribution-mdb, ats, pfc, vfd-abb, plc",للمسارات المزدحمة
+الإكسسوارات والتجميع,سكة أوميجا DIN Rail,DIN Rail 2m,عود 2 متر,مشترك (Shared),قياسي,عود 2م,60,120,90,All Products,ألومنيوم أو صاج مثقب
+الإكسسوارات والتجميع,روزيتات DIN قياسية,DIN Terminal Block,2.5-6 mm²,مشترك (Shared),DEGSON / قياسي,قطعة,15,40,28,All Products,لإشارات التحكم والكنترول
+الإكسسوارات والتجميع,روزيتات باور,Power Terminal Block,High Amp,مشترك (Shared),DEGSON / قياسي,قطعة,60,250,155,"distribution-sdb, star-delta, vfd, soft-starter",حسب الأمبير والمقطع
+الإكسسوارات والتجميع,بوش بوتن / سلكتر / طوارئ / لمبة LED,Pushbutton / Selector / E-Stop / Lamp,22 mm,Tier 1 (ممتازة),Schneider Harmony,قطعة,150,400,275,All Products,حسب النقاط المساعدة ونوع الرأس
+الإكسسوارات والتجميع,بوش بوتن / سلكتر / طوارئ / لمبة LED,Pushbutton / Selector / E-Stop / Lamp,22 mm,Tier 2 (اقتصادية),اقتصادي,قطعة,60,120,90,All Products,متوفر لدى أولاد عبيد بنجيب الريحاني
+الإكسسوارات والتجميع,مروحة تبريد لوحة بفلتر,Panel Cooling Fan + Filter,220V (8x8 / 12x12 cm),Tier 1 (ممتازة),صناعي معتمد,قطعة,600,1500,1050,"vfd-abb, soft-starter, pfc, star-delta",متانة وسحب هواء أعلى
+الإكسسوارات والتجميع,مروحة تبريد لوحة بفلتر,Panel Cooling Fan + Filter,220V (8x8 / 12x12 cm),Tier 2 (اقتصادية),صيني قياسي,قطعة,250,500,375,"vfd, soft-starter, pfc, star-delta",للتطبيقات القياسية
+الإكسسوارات والتجميع,ثرموستات لوحة كهرباء,Panel Thermostat (DIN Rail),NO/NC,مشترك (Shared),قياسي / Omron / Delixi,قطعة,400,1200,800,"vfd, vfd-abb, soft-starter, pfc",للتحكم التلقائي في المراوح
+الإكسسوارات والتجميع,حزمة مستهلكات التجميع,Consumables Kit,فيرولات / ترامل / ترقيم / أفيز / شرنك,مشترك (Shared),قياسي (نجيب الريحاني),طقم,300,600,450,All Products,القاعدة العملية: 5%-8% من المواد وبحد أدنى 300-600 ج للوحة الصغيرة

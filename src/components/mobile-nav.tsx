@@ -63,10 +63,11 @@ export function MobileNav({
   const drawer =
     open
       ? createPortal(
-          <div className="md:hidden">
+          <div data-analytics-section="mobile_menu" className="md:hidden">
             <button
               type="button"
               className="fixed inset-0 z-[90] bg-navy/60"
+              data-track="mobile_menu_backdrop_close"
               aria-label={t.nav.close}
               onClick={() => setOpen(false)}
             />
@@ -87,6 +88,7 @@ export function MobileNav({
                 </p>
                 <button
                   ref={closeRef}
+                  data-track="mobile_menu_close"
                   type="button"
                   className="inline-flex size-10 items-center justify-center border border-white/35 text-white hover:border-white hover:bg-white/10"
                   aria-label={t.nav.close}
@@ -159,6 +161,7 @@ export function MobileNav({
       <button
         type="button"
         className="inline-flex size-9 items-center justify-center border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
+        data-track={open ? "mobile_menu_close" : "mobile_menu_open"}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? t.nav.close : t.nav.menu}

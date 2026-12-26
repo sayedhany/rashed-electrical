@@ -44,6 +44,8 @@ export function Gallery({ locale, t }: { locale: Locale; t: Messages }) {
                 >
                   <button
                     type="button"
+                    data-track={`gallery_preview_${index + 1}`}
+                    data-track-event="image_preview"
                     onClick={() => setActiveIndex(index)}
                     aria-label={`${t.pages.previewPhoto}: ${alt}`}
                     className="relative block h-full w-full cursor-zoom-in text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange"

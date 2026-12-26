@@ -349,7 +349,7 @@ def build_reels_spec() -> list[dict]:
                         "تصميم وتجميع واختبار وتشغيل للمصانع والمقاولين في القاهرة الكبرى",
                     ),
                     "secondaryHtml": make_spec_cards_block([
-                        "لوحات توزيع · تحكم محركات · ATS · VFD · PLC · BMS · فاير · مكاوي بخار",
+                        "لوحات توزيع · تحكم محركات · ATS · VFD · PLC · BMS · فاير · PFC",
                     ]),
                 },
                 {
@@ -378,17 +378,17 @@ def build_reels_spec() -> list[dict]:
                     "primaryHtml": make_headline_block(
                         "FULL INDUSTRIAL SCOPE",
                         "من التوزيع الرئيسي",
-                        "حتى الأتمتة والبخار",
+                        "حتى الأتمتة والفاير و PFC",
                     ),
                     "secondaryHtml": make_chip_grid_block([
                         "MDB / SDB",
                         "ATS",
+                        "DOL / Star-Delta",
                         "VFD / Soft Starter",
                         "PLC / HMI",
                         "BMS Panels",
-                        "Fire &amp; PFC",
-                        "مكاوي بخار",
-                        "غلايات 2–36+ kW",
+                        "Fire Alarm &amp; Pump",
+                        "PFC Capacitors",
                     ]),
                 },
                 {
@@ -427,90 +427,90 @@ def build_reels_spec() -> list[dict]:
             ],
         },
         {
-            "filename": "reel-02-steam-irons-boilers-1080x1920.mp4",
+            "filename": "reel-02-fire-panels-1080x1920.mp4",
             "musicSeed": 1,
             "scenes": [
                 {
                     "duration": 3.5,
-                    "photo": "public/products/steam-iron-pressing.jpg",
+                    "photo": "public/products/firefighting.jpg",
                     "motion": "zoom_in",
                     "photoDim": 0.46,
                     "isCta": False,
                     "primaryHtml": make_headline_block(
-                        "STEAM IRONS &amp; BOILERS",
-                        "مكاوي البخار والغلايات الصناعية",
-                        "لتشغيل المصانع والمغاسل 24 ساعة",
-                        "تجميع كامل بالورشة لمصانع الملابس والمغاسل التجارية والمستشفيات والفنادق",
+                        "FIRE ALARM &amp; FIREFIGHTING",
+                        "لوحات الإنذار ومكافحة الحريق",
+                        "لمقاولي التكييف والفاير",
+                        "تجميع لوحات واجهة الإنذار ولوحات طلمبات ومناطق مكافحة الحريق بالورشة",
                     ),
                     "secondaryHtml": make_spec_cards_block([
-                        "وحدات كاملة أو لوحات تحكم بديلة للغلايات القائمة",
+                        "ربط آمن مع لوحة الإنذار الرئيسية (FACP) ونظام الـ BMS",
                     ]),
                 },
                 {
                     "duration": 3.5,
-                    "photo": "public/products/steam-iron-boiler.jpg",
+                    "photo": "public/products/fire-alarm.jpg",
                     "motion": "pan_right",
                     "photoDim": 0.44,
                     "isCta": False,
                     "primaryHtml": make_headline_block(
-                        "2–36+ kW BOILER UNITS",
-                        'وحدات غلايات <span class="ltr">2–36+ kW</span>',
-                        "لخطوط الكي والإنتاج المستمر",
+                        "FACP &amp; BMS INTERFACE",
+                        "لوحات واجهة الإنذار",
+                        '<span class="ltr">Isolation Relays &amp; Dry Contacts</span>',
                     ),
                     "secondaryHtml": make_spec_cards_block([
-                        "تسخين مستقر لتحمل ورديات العمل الطويلة",
-                        "متوفرة بقدرات مختلفة حسب عدد المكاوي",
-                        "خدمة وتوريد سريع لمناطق القاهرة الكبرى الصناعية",
+                        'ريلايات عزل ونقاط تلامس جافة للربط مع <span class="ltr">FACP</span> و <span class="ltr">BMS</span>',
+                        "إشارات فصل التكييف والتهوية وتأكيد حالة التشغيل",
+                        "تنظيم واضح لمناطق الإنذار وسهولة تتبع الأعطال",
                     ]),
                 },
                 {
                     "duration": 3.5,
-                    "photo": "public/products/steam-iron-panel.jpg",
+                    "photo": "public/products/fire-alarm-2.jpg",
                     "motion": "zoom_in",
                     "photoDim": 0.44,
                     "isCta": False,
                     "primaryHtml": make_headline_block(
-                        "IP54 CONTROL PANEL",
-                        'لوحات تحكم <span class="ltr">IP54</span>',
-                        "مخصصة لبيئة البخار والحرارة",
+                        "FIREFIGHTING PUMP CONTROL",
+                        "تحكم طلمبات ومناطق المكافحة",
+                        "جاهزة للتركيب والاختبار",
                     ),
                     "secondaryHtml": make_spec_cards_block([
-                        'تحكم حرارة دقيق <span class="ltr">(PID / Thermostat)</span>',
-                        'مفتاح ضغط <span class="ltr">(Pressure Switch)</span> وحماية سخان',
-                        "أسلاك سيليكون حرارية مرقّمة بالكامل",
+                        "لوحات تحكم طلمبات الحريق والجوكر والمناطق",
+                        "مؤشرات حالة وأعطال واضحة على باب اللوحة",
+                        "حماية كهربائية كاملة ومكونات أصلية بفئتين",
                     ]),
                 },
                 {
                     "duration": 3.5,
-                    "photo": "public/products/steam-iron.jpg",
+                    "photo": "public/workshop/wiring-detail.jpg",
                     "motion": "zoom_out",
                     "photoDim": 0.45,
                     "isCta": False,
                     "primaryHtml": make_headline_block(
-                        "SAFETY &amp; PROTECTION",
-                        "حماية كاملة ضد نقص المياه",
-                        "ومكونات أصلية بفئتين",
+                        "WORKSHOP QA &amp; DOCS",
+                        "تجميع بدون عشوائية",
+                        "وتوثيق كامل قبل التسليم",
                     ),
                     "secondaryHtml": make_spec_cards_block([
-                        "فصل تلقائي فوري عند انخفاض مستوى المياه",
-                        "تنفيذ اقتصادي أو ممتاز حسب ميزانية المصنع",
-                        "مخطط <span class=\"ltr\">As-Built</span> واختبار ورشة وضمان سنة",
+                        "أسلاك مرقّمة وفيرولات معزولة ومجاري كابلات مرتبة",
+                        'مخطط <span class="ltr">As-Built</span> مطبوع داخل باب اللوحة',
+                        "اختبار عزل واستمرارية بالورشة + ضمان تجميع سنة",
                     ]),
                 },
                 {
                     "duration": 4.0,
-                    "photo": "public/products/steam-iron-boiler.jpg",
+                    "photo": "public/workshop/switchgear.jpg",
                     "motion": "zoom_out",
                     "photoDim": 0.88,
                     "isCta": True,
                     "primaryHtml": make_cta_primary(
-                        "جهّز خط الكي والغلاية بأمان",
-                        "توريد وتجميع مكاوي بخار وغلايات ولوحات IP54 بديلة للمصانع والمغاسل",
+                        "نفّذ لوحات الحريق بمواصفات هندسية",
+                        "تجميع لوحات واجهة إنذار وطلمبات مكافحة حريق بفئتين (اقتصادي / ممتاز)",
                     ),
                     "secondaryHtml": make_cta_secondary(
                         "اطلب مقايسة الآن",
-                        "shh-electrical.vercel.app/ar/steam-iron/",
-                        "حماية نقص المياه · أسلاك سيليكون حرارية · ضمان تجميع سنة",
+                        "shh-electrical.vercel.app/ar/fire/",
+                        "ريلايات عزل · مخطط As-Built · اختبار ورشة · ضمان تجميع سنة",
                     ),
                 },
             ],
@@ -740,9 +740,14 @@ def ensure_compositor() -> None:
         )
 
 
-def prepare_work_dir(work_dir: Path) -> list[tuple[Path, Path]]:
+def prepare_work_dir(
+    work_dir: Path,
+    only_filters: list[str] | None = None,
+) -> list[tuple[Path, Path]]:
     work_dir.mkdir(parents=True, exist_ok=True)
     reels = build_reels_spec()
+    if only_filters:
+        reels = [r for r in reels if any(f in r["filename"] for f in only_filters)]
     layer_idx = 0
     header_png = render_png(make_header_overlay(), work_dir / "header.png", work_dir, layer_idx)
     layer_idx += 1
@@ -818,12 +823,20 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare-only", type=Path, help="Render Chrome PNG layers & manifests into dir")
     parser.add_argument("--encode-only", type=Path, help="Encode MP4 reels from prepared dir")
+    parser.add_argument(
+        "--only",
+        type=str,
+        default=None,
+        help="Comma-separated substring filter on reel filenames (default: all reels)",
+    )
     args = parser.parse_args()
+
+    only_filters = [s.strip() for s in args.only.split(",") if s.strip()] if args.only else None
 
     OUT.mkdir(parents=True, exist_ok=True)
 
     if args.prepare_only:
-        prepare_work_dir(args.prepare_only)
+        prepare_work_dir(args.prepare_only, only_filters=only_filters)
         return
 
     if args.encode_only:
@@ -833,7 +846,7 @@ def main() -> None:
     ensure_compositor()
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         tmp_dir = Path(tmp)
-        prepare_work_dir(tmp_dir)
+        prepare_work_dir(tmp_dir, only_filters=only_filters)
         encode_work_dir(tmp_dir)
 
 

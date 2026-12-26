@@ -694,3 +694,13 @@ html[lang="ar"] .nav-link-anim::after {
     box-shadow: none;
   }
 }
+
+body.analytics-banner-open .wa-pulse {
+  bottom: calc(var(--analytics-banner-height, 0px) + 0.75rem);
+}
+
+@media print {
+  body.analytics-banner-open .wa-pulse {
+    bottom: 0.75rem;
+  }
+}

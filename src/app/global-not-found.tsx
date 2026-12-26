@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/analytics";
 import { cairo, outfit } from "@/lib/fonts";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -55,6 +56,7 @@ export default function GlobalNotFound() {
             </Link>
           </div>
         </main>
+        <Analytics locale="ar" notFound />
       </body>
     </html>
   );

@@ -73,6 +73,7 @@ export function ImageLightbox({
 
   return (
     <div
+      data-analytics-section="image_lightbox"
       role="dialog"
       aria-modal="true"
       aria-label={current.alt}
@@ -95,6 +96,7 @@ export function ImageLightbox({
         </div>
         <button
           type="button"
+          data-track="image_lightbox_close"
           onClick={onClose}
           aria-label={labels.close}
           className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-white/25 text-white transition hover:border-orange hover:bg-orange"
@@ -136,6 +138,7 @@ export function ImageLightbox({
                 e.stopPropagation();
                 goPrev();
               }}
+              data-track="image_lightbox_previous"
               aria-label={labels.prev}
               className="absolute start-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-navy/80 text-white transition hover:border-orange hover:bg-orange sm:start-6"
             >
@@ -156,6 +159,7 @@ export function ImageLightbox({
                 e.stopPropagation();
                 goNext();
               }}
+              data-track="image_lightbox_next"
               aria-label={labels.next}
               className="absolute end-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-navy/80 text-white transition hover:border-orange hover:bg-orange sm:end-6"
             >
@@ -184,7 +188,8 @@ export function ImageLightbox({
               key={`${item.src}-${i}`}
               type="button"
               onClick={() => onChangeIndex(i)}
-              aria-label={`${labels.preview} ${i + 1}`}
+              data-track={`image_lightbox_thumbnail_${i + 1}`}
+                aria-label={`${labels.preview} ${i + 1}`}
               className={`relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden border-2 transition ${
                 i === index
                   ? "border-orange opacity-100"
@@ -244,6 +249,8 @@ export function PreviewableGalleryGrid({
             <button
               type="button"
               onClick={() => setActiveIndex(index)}
+              data-track={`image_preview_${index + 1}`}
+              data-track-event="image_preview"
               aria-label={`${labels.preview}: ${item.alt}`}
               className="relative block h-full w-full cursor-zoom-in text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange"
             >
