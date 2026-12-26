@@ -28,17 +28,21 @@ import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
 const copy = {
   en: {
     title: "Analytics cookies",
-    body: "Allow Google Analytics cookies to help us understand visits and improve this website? Your quote form details are excluded.",
-    accept: "Accept analytics",
-    reject: "Reject analytics",
+    body: "We use Google Analytics cookies to help us understand visits and improve this website. Your quote form details are excluded.",
+    accept: "Enable analytics",
+    reject: "Disable analytics",
+    enabled: "Analytics is currently enabled.",
+    disabled: "Analytics is currently disabled.",
     privacy: "Privacy policy",
     settings: "Analytics settings",
   },
   ar: {
     title: "ملفات تعريف الارتباط التحليلية",
-    body: "هل تسمح بملفات تعريف الارتباط الخاصة بـ Google Analytics لمساعدتنا على فهم الزيارات وتحسين الموقع؟ لا تشمل التحليلات بيانات نموذج المقايسة.",
-    accept: "قبول التحليلات",
-    reject: "رفض التحليلات",
+    body: "نستخدم ملفات تعريف الارتباط الخاصة بـ Google Analytics لمساعدتنا على فهم الزيارات وتحسين الموقع. لا تشمل التحليلات بيانات نموذج المقايسة.",
+    accept: "تفعيل التحليلات",
+    reject: "تعطيل التحليلات",
+    enabled: "التحليلات مفعّلة حالياً.",
+    disabled: "التحليلات معطّلة حالياً.",
     privacy: "سياسة الخصوصية",
     settings: "إعدادات التحليلات",
   },
@@ -385,7 +389,7 @@ function ConsentBanner({ locale }: { locale: Locale }) {
     () => true,
     () => false,
   );
-  const visible = mounted && (consent === "unknown" || settingsOpen);
+  const visible = mounted && settingsOpen;
   const ref = useRef<HTMLDivElement>(null);
   const t = copy[locale];
 
@@ -441,7 +445,7 @@ function ConsentBanner({ locale }: { locale: Locale }) {
         <div className="max-w-3xl text-sm leading-relaxed">
           <p className="font-display font-semibold">{t.title}</p>
           <p className="mt-1 text-white/85">
-            {t.body}{" "}
+            {consent === "denied" ? t.disabled : t.enabled} {t.body}{" "}
             <Link
               href={`/${locale}/privacy/`}
               className="font-semibold text-white underline underline-offset-4"

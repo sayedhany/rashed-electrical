@@ -16,7 +16,6 @@ export const analyticsEnabled = GA_ID.length > 0;
 
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 const CONSENT_KEY = "sh-analytics-consent-v1";
-const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 const PANELS = new Set([
   "distribution",
   "motor-pump",
@@ -128,19 +127,15 @@ export function sanitizeUrl(raw: string): string {
 function readConsent(): AnalyticsConsent {
   try {
     const raw = window.localStorage.getItem(CONSENT_KEY);
-    if (!raw) return "unknown";
-    const saved = JSON.parse(raw) as { value?: string; at?: number };
-    if (
-      (saved.value === "granted" || saved.value === "denied") &&
-      typeof saved.at === "number" &&
-      Date.now() - saved.at < CONSENT_MAX_AGE
-    ) {
-      return saved.value;
+    if (raw) {
+      const saved = JSON.parse(raw) as { value?: string; at?: number };
+      // Analytics is enabled by default unless the visitor has opted out.
+      if (saved?.value === "denied") return "denied";
     }
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return "unknown";
+  return "granted";
 }
 
 export function getConsent(): AnalyticsConsent {
@@ -364,8 +359,7 @@ function initialize(page: PageState) {
     ad_user_data: "denied",
     ad_personalization: "denied",
   };
-  gtag("consent", "default", { ...advertising, analytics_storage: "denied" });
-  gtag("consent", "update", { ...advertising, analytics_storage: "granted" });
+  gtag("consent", "default", { ...advertising, analytics_storage: "granted" });
 
   const context = pageContext(page);
   gtag("set", {
@@ -377,7 +371,7 @@ function initialize(page: PageState) {
   gtag("js", new Date());
 
   const attribution: AnalyticsParams = {};
-  // Preserve the original campaign if the visitor navigated before consenting.
+  // Preserve the original campaign if the visitor navigated before analytics initialized.
   if (landing && landing.location !== page.location) {
     const params = new URL(landing.location).searchParams;
     for (const [key, field] of Object.entries(CAMPAIGNS)) {

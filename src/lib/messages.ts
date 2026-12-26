@@ -531,11 +531,11 @@ const en = {
       },
       {
         title: "Sharing",
-        body: "We do not sell your contact details. We may share information with WhatsApp/Meta when you open a WhatsApp chat, with our form-delivery provider (Formspree) when you submit the quote form, with email providers when you email us, with Google when you consent to Google Analytics, and with advertising platforms when pixels are active. Component brands listed on the site are not recipients of your form data unless you ask us to involve them.",
+        body: "We do not sell your contact details. We may share information with WhatsApp/Meta when you open a WhatsApp chat, with our form-delivery provider (Formspree) when you submit the quote form, with email providers when you email us, with Google when Google Analytics is enabled, and with advertising platforms when pixels are active. Component brands listed on the site are not recipients of your form data unless you ask us to involve them.",
       },
       {
         title: "Google Analytics",
-        body: "When Google Analytics is enabled and you accept analytics cookies, we use Google Analytics 4 to measure page views, clicks, scrolling, visible sections, catalog downloads, video plays, language changes, and progress through the quote form. Google receives information such as your browser, device, approximate location, and the pages visited, and may process it outside Egypt. We do not intentionally send your name, phone number, project location, or quote notes to Google Analytics. Analytics loads only after you accept, and advertising storage for Google Analytics remains disabled. You can withdraw or change your choice at any time using Analytics settings in the footer or on this page. Your choice is saved in your browser for up to 180 days.",
+        body: "When Google Analytics is enabled, we use Google Analytics 4 by default to measure page views, clicks, scrolling, visible sections, catalog downloads, video plays, language changes, and progress through the quote form. Google receives information such as your browser, device, approximate location, and the pages visited, and may process it outside Egypt. We do not intentionally send your name, phone number, project location, or quote notes to Google Analytics. Analytics loads automatically when you visit, and advertising storage for Google Analytics remains disabled. You can disable or re-enable analytics at any time using Analytics settings in the footer or on this page. If you disable analytics, your choice is saved in your browser until you change it or clear your browser data.",
       },
       {
         title: "Retention",
@@ -1091,11 +1091,11 @@ const ar = {
       },
       {
         title: "المشاركة",
-        body: "لا نبيع بيانات التواصل. قد تُشارك المعلومات مع واتساب/Meta عند فتح محادثة واتساب، ومع مزوّد توصيل النماذج (Formspree) عند إرسال نموذج المقايسة، ومع مزوّد البريد عند مراسلتنا، ومع Google عند موافقتك على Google Analytics، ومع منصات الإعلان عند تفعيل البكسل. ماركات المكونات المعروضة في الموقع لا تستلم بيانات نموذجك إلا إذا طلبت إشراكها.",
+        body: "لا نبيع بيانات التواصل. قد تُشارك المعلومات مع واتساب/Meta عند فتح محادثة واتساب، ومع مزوّد توصيل النماذج (Formspree) عند إرسال نموذج المقايسة، ومع مزوّد البريد عند مراسلتنا، ومع Google عند تفعيل Google Analytics، ومع منصات الإعلان عند تفعيل البكسل. ماركات المكونات المعروضة في الموقع لا تستلم بيانات نموذجك إلا إذا طلبت إشراكها.",
       },
       {
         title: "Google Analytics",
-        body: "عند تفعيل Google Analytics وموافقتك على ملفات تعريف الارتباط التحليلية، نستخدم Google Analytics 4 لقياس مشاهدات الصفحات والنقرات والتمرير والأقسام التي تظهر لك وتنزيل الكتالوج وتشغيل الفيديو وتغيير اللغة ومراحل استخدام نموذج طلب المقايسة. تتلقى Google معلومات مثل نوع المتصفح والجهاز والموقع التقريبي والصفحات التي زرتها، وقد تعالجها خارج مصر. لا نرسل عمداً اسمك أو رقم هاتفك أو موقع مشروعك أو ملاحظات المقايسة إلى Google Analytics. لا يتم تحميل التحليلات إلا بعد موافقتك، ويظل تخزين بيانات الإعلانات الخاص بـ Google Analytics معطلاً. يمكنك سحب موافقتك أو تغيير اختيارك في أي وقت من خلال إعدادات التحليلات في أسفل الموقع أو في هذه الصفحة. يُحفظ اختيارك في متصفحك لمدة تصل إلى 180 يوماً.",
+        body: "عند تفعيل Google Analytics، نستخدم Google Analytics 4 افتراضياً لقياس مشاهدات الصفحات والنقرات والتمرير والأقسام التي تظهر لك وتنزيل الكتالوج وتشغيل الفيديو وتغيير اللغة ومراحل استخدام نموذج طلب المقايسة. تتلقى Google معلومات مثل نوع المتصفح والجهاز والموقع التقريبي والصفحات التي زرتها، وقد تعالجها خارج مصر. لا نرسل عمداً اسمك أو رقم هاتفك أو موقع مشروعك أو ملاحظات المقايسة إلى Google Analytics. يتم تحميل التحليلات تلقائياً عند زيارتك، ويظل تخزين بيانات الإعلانات الخاص بـ Google Analytics معطلاً. يمكنك تعطيل التحليلات أو إعادة تفعيلها في أي وقت من خلال إعدادات التحليلات في أسفل الموقع أو في هذه الصفحة. إذا عطّلت التحليلات، يُحفظ اختيارك في متصفحك إلى أن تغيّره أو تمسح بيانات المتصفح.",
       },
       {
         title: "الاحتفاظ",

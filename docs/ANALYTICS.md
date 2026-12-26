@@ -7,11 +7,11 @@ The site uses GA4 only, with Measurement ID `G-5X87FQNNK8`. This ID is the defau
 1. In [Google Analytics](https://analytics.google.com/), open the **Web** data stream for `https://shh-electrical.vercel.app` (`G-5X87FQNNK8`).
 2. In the web data stream, turn **Enhanced measurement off**. The site records these interactions itself. Leaving Enhanced measurement on can duplicate events and allow automatic outbound-click tracking to collect link URLs.
 3. Deploy the site.
-4. Open the live site, accept analytics, and check **Reports → Realtime**.
+4. Open the live site and check **Reports → Realtime**.
 
 To use a different stream, set `NEXT_PUBLIC_GA_ID` in Vercel and redeploy. `NEXT_PUBLIC_*` values are embedded during the build. If you also deploy through GitHub Actions, pass the same variable to the build step.
 
-Local and preview visits are also sent to this stream if the visitor accepts analytics. Use a separate test ID in `.env.local` to keep test visits out of production reports.
+Local and preview visits are also sent to this stream unless the visitor has disabled analytics. Use a separate test ID in `.env.local` to keep test visits out of production reports.
 
 ## Events
 
@@ -84,6 +84,6 @@ Use `data-track-event` to send an additional named event. Never put customer inf
 
 ## Privacy
 
-Google Analytics loads only after the visitor accepts. Visitors can change their choice through **Analytics settings** in the footer or on the privacy page. Withdrawing consent disables GA4 and removes its cookies.
+Google Analytics loads automatically by default. Visitors can disable or re-enable it through **Analytics settings** in the footer or on the privacy page. Disabling analytics stops GA4 and removes its cookies. The browser remembers this choice until the visitor changes it or clears its storage.
 
 The implementation does not send names, phone numbers, project locations, quote notes, or prefilled WhatsApp messages. Page URLs retain only approved campaign and product-selection parameters. Unknown 404 paths are reported as `/404/`.
