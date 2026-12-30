@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sh-navy: #0F233C;
+  --color-sh-navy-light: #193456;
+  --color-sh-orange: #F26522;
+  --color-sh-orange-hover: #D95516;
+  --color-sh-slate: #F4F6F9;
+  --color-sh-muted: #5A6B7D;
+  --font-sans: "Cairo", "Outfit", system-ui, -apple-system, sans-serif;
+  --font-latin: "Outfit", "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F6F9;
+    color: #0F233C;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-latin);
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+/* Clean scrollbars for Kanban columns */
+.kanban-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 6px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: #E8EDF3;
+  border-radius: 9999px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: #B8C5D4;
+  border-radius: 9999px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8B9DB1;
+}
