@@ -59,6 +59,40 @@ function formatUnitLabel(unit: PowerUnit): string {
 
 const noopSubscribe = () => () => {};
 const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+const trackerSupabaseUrl = process.env.NEXT_PUBLIC_TRACKER_SUPABASE_URL?.trim();
+const trackerSupabaseKey =
+  process.env.NEXT_PUBLIC_TRACKER_SUPABASE_ANON_KEY?.trim();
+
+async function sendLeadToTracker(payload: {
+  p_customer_name: string;
+  p_phone_whatsapp: string;
+  p_area: string;
+  p_panel_type: string;
+  p_power_rating: string;
+  p_tier_preference: string;
+  p_notes: string;
+  p_locale: string;
+}): Promise<void> {
+  if (!trackerSupabaseUrl || !trackerSupabaseKey) return;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 4000);
+  try {
+    await fetch(`${trackerSupabaseUrl}/rest/v1/rpc/submit_website_quote`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: trackerSupabaseKey,
+      },
+      body: JSON.stringify(payload),
+      keepalive: true,
+      signal: controller.signal,
+    });
+  } catch {
+    // Non-blocking: never prevent Formspree or WhatsApp handoff.
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
 
 function QuoteWhatsappLink({
   summary,
@@ -284,8 +318,23 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
       return;
     }
 
+    const powerText = power.trim()
+      ? `${power.trim()} ${formatUnitLabel(unit)}`
+      : "";
+    const trackerPayload = {
+      p_customer_name: name.trim(),
+      p_phone_whatsapp: phone.trim(),
+      p_area: location.trim(),
+      p_panel_type: panelType,
+      p_power_rating: powerText,
+      p_tier_preference: tier,
+      p_notes: `${voltageLabel}${notes.trim() ? ` — ${notes.trim()}` : ""}`,
+      p_locale: locale,
+    };
+
     if (formspreeId) {
       setStatus("sending");
+      void sendLeadToTracker(trackerPayload);
       try {
         const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
@@ -332,6 +381,7 @@ export function QuoteForm({ locale, t, compact = false }: Props) {
       return;
     }
 
+    await sendLeadToTracker(trackerPayload);
     completedRef.current = true;
     trackEvent("quote_whatsapp_handoff", {
       ...formAnalytics,
