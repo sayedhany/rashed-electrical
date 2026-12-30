@@ -324,3 +324,86 @@ create policy "sh_attachments_read" on storage.objects
 drop policy if exists "sh_attachments_upload" on storage.objects;
 create policy "sh_attachments_upload" on storage.objects
   for insert with check (bucket_id = 'sh-attachments' and auth.role() = 'authenticated');
+
+-- ============================================================================
+-- Secure RPC for Public Marketing Site Quote Form -> Inquiries Pipeline
+-- ============================================================================
+create or replace function public.submit_website_quote(
+  p_customer_name text,
+  p_phone_whatsapp text,
+  p_area text default '',
+  p_panel_type text default 'distribution',
+  p_power_rating text default '',
+  p_tier_preference text default 'both',
+  p_notes text default '',
+  p_locale text default 'ar'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_name text := left(trim(coalesce(p_customer_name, '')), 140);
+  v_phone text := left(trim(coalesce(p_phone_whatsapp, '')), 60);
+  v_area text := left(trim(coalesce(p_area, '')), 120);
+  v_power text := left(trim(coalesce(p_power_rating, '')), 80);
+  v_notes text := left(trim(coalesce(p_notes, '')), 2000);
+  v_panel text;
+  v_tier text;
+  v_year text := to_char(current_date, 'YYYY');
+  v_seq int;
+  v_code text;
+  v_id uuid;
+begin
+  if length(v_name) < 2 or length(v_phone) < 6 then
+    raise exception 'Invalid name or phone';
+  end if;
+
+  v_panel := case lower(trim(coalesce(p_panel_type, '')))
+    when 'distribution' then 'distribution'
+    when 'motor-pump' then 'motor'
+    when 'motor' then 'motor'
+    when 'ats' then 'ats'
+    when 'vfd' then 'vfd'
+    when 'plc' then 'plc'
+    when 'bms' then 'bms'
+    when 'fire' then 'fire'
+    when 'pfc' then 'pfc'
+    else 'custom'
+  end;
+
+  v_tier := case lower(trim(coalesce(p_tier_preference, '')))
+    when 'tier1' then 'tier1'
+    when 'tier2' then 'tier2'
+    else 'both'
+  end;
+
+  select coalesce(max(substring(code from '(\d+)$')::int), 0) + 1
+    into v_seq
+    from public.inquiries
+    where code like 'SH-INQ-' || v_year || '-%';
+
+  v_code := 'SH-INQ-' || v_year || '-' || lpad(v_seq::text, 3, '0');
+
+  insert into public.inquiries (
+    code, customer_name, company_name, phone_whatsapp, area,
+    source, panel_type, power_rating, tier_preference,
+    stage, next_followup_at, estimated_value_egp, notes, assigned_to
+  ) values (
+    v_code, v_name, '', v_phone, v_area,
+    'website', v_panel, v_power, v_tier,
+    'new', current_date, 0,
+    case when v_notes <> '' then v_notes else 'طلب عبر الموقع (' || coalesce(p_locale, 'ar') || ')' end,
+    'السيد هاني'
+  ) returning id into v_id;
+
+  insert into public.activities (entity_type, entity_id, kind, summary)
+  values ('inquiry', v_id, 'note', 'طلب مقايسة جديد من فورم الموقع الإلكتروني (' || v_code || ').');
+
+  return jsonb_build_object('ok', true, 'code', v_code);
+end;
+$$;
+
+revoke all on function public.submit_website_quote(text, text, text, text, text, text, text, text) from public;
+grant execute on function public.submit_website_quote(text, text, text, text, text, text, text, text) to anon, authenticated;

@@ -72,11 +72,17 @@ export function AuthGate({ children }: { children: ReactNode }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           {isSignup && (
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#0F233C]">
+              <label
+                htmlFor="sh-full-name"
+                className="mb-1 block text-xs font-semibold text-[#0F233C]"
+              >
                 الاسم الكامل
               </label>
               <input
+                id="sh-full-name"
+                name="full_name"
                 type="text"
+                autoComplete="name"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -87,11 +93,17 @@ export function AuthGate({ children }: { children: ReactNode }) {
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#0F233C]">
+            <label
+              htmlFor="sh-email"
+              className="mb-1 block text-xs font-semibold text-[#0F233C]"
+            >
               البريد الإلكتروني
             </label>
             <input
+              id="sh-email"
+              name="email"
               type="email"
+              autoComplete="email"
               required
               dir="ltr"
               value={email}
@@ -102,11 +114,17 @@ export function AuthGate({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#0F233C]">
+            <label
+              htmlFor="sh-password"
+              className="mb-1 block text-xs font-semibold text-[#0F233C]"
+            >
               كلمة المرور
             </label>
             <input
+              id="sh-password"
+              name="password"
               type="password"
+              autoComplete={isSignup ? "new-password" : "current-password"}
               required
               minLength={6}
               dir="ltr"
