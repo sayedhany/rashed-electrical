@@ -36,21 +36,34 @@ export function PipelinePage() {
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
   const [newOpen, setNewOpen] = useState(false);
 
+  function getPrimaryQuote(inquiryId: string) {
+    const list = quotations.filter((qt) => qt.inquiry_id === inquiryId);
+    return list.find((qt) => qt.status !== "superseded") ?? list[0] ?? null;
+  }
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return inquiries.filter((i) => {
       if (panelFilter !== "all" && i.panel_type !== panelFilter) return false;
       if (sourceFilter !== "all" && i.source !== sourceFilter) return false;
       if (!q) return true;
-      return (
+      const matchesInquiry =
         i.customer_name.toLowerCase().includes(q) ||
         i.company_name.toLowerCase().includes(q) ||
         i.code.toLowerCase().includes(q) ||
         i.area.toLowerCase().includes(q) ||
-        i.phone_whatsapp.includes(q)
+        i.phone_whatsapp.includes(q) ||
+        (i.power_rating ?? "").toLowerCase().includes(q) ||
+        (i.notes ?? "").toLowerCase().includes(q);
+      if (matchesInquiry) return true;
+      return quotations.some(
+        (qt) =>
+          qt.inquiry_id === i.id &&
+          (qt.quote_number.toLowerCase().includes(q) ||
+            qt.title.toLowerCase().includes(q)),
       );
     });
-  }, [inquiries, search, panelFilter, sourceFilter]);
+  }, [inquiries, quotations, search, panelFilter, sourceFilter]);
 
   const liveSelected = selectedInquiry
     ? inquiries.find((i) => i.id === selectedInquiry.id) ?? null
@@ -146,7 +159,7 @@ export function PipelinePage() {
           {INQUIRY_STAGES.map((stage, stageIdx) => {
             const items = filtered.filter((i) => i.stage === stage.id);
             const sumValue = items.reduce((s, i) => {
-              const q = quotations.find((qt) => qt.inquiry_id === i.id);
+              const q = getPrimaryQuote(i.id);
               return s + Number(q?.selected_price_egp || i.estimated_value_egp || 0);
             }, 0);
             return (
@@ -175,7 +188,7 @@ export function PipelinePage() {
                     </div>
                   ) : (
                     items.map((inq) => {
-                      const q = quotations.find((qt) => qt.inquiry_id === inq.id);
+                      const q = getPrimaryQuote(inq.id);
                       const due = formatRelativeDue(inq.next_followup_at);
                       const waUrl = buildWhatsAppUrl(
                         inq.phone_whatsapp,
@@ -295,7 +308,7 @@ export function PipelinePage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.map((inq) => {
-                const q = quotations.find((qt) => qt.inquiry_id === inq.id);
+                const q = getPrimaryQuote(inq.id);
                 const due = formatRelativeDue(inq.next_followup_at);
                 const waUrl = buildWhatsAppUrl(
                   inq.phone_whatsapp,

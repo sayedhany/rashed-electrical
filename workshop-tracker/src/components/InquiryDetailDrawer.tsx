@@ -649,12 +649,23 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
                             هامش: <span className="ltr-num">{margin.pct.toFixed(1)}%</span>
                           </span>
                         )}
-                        {q.pdf_url && (
-                          <span className="inline-flex items-center gap-1 font-latin text-slate-700">
-                            <Paperclip className="h-3 w-3" />
-                            {q.pdf_url}
-                          </span>
-                        )}
+                        {q.pdf_url &&
+                          (/^(\/|https?:\/\/)/.test(q.pdf_url) ? (
+                            <a
+                              href={q.pdf_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-latin text-[#0F233C] hover:text-[#F26522] hover:underline"
+                            >
+                              <Paperclip className="h-3 w-3" />
+                              {q.pdf_url.split("/").pop() || q.pdf_url}
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 font-latin text-slate-700">
+                              <Paperclip className="h-3 w-3" />
+                              {q.pdf_url}
+                            </span>
+                          ))}
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2">
@@ -674,6 +685,17 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
                               </option>
                             ))}
                           </select>
+                          {q.pdf_url && /^(\/|https?:\/\/)/.test(q.pdf_url) && (
+                            <a
+                              href={q.pdf_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#F26522] px-2 py-1 text-[11px] font-bold text-white hover:bg-[#D95516]"
+                            >
+                              <FileText className="h-3 w-3" />
+                              PDF الأصلي
+                            </a>
+                          )}
                           <button
                             type="button"
                             onClick={() => printQuotationPdf(inquiry, q)}
