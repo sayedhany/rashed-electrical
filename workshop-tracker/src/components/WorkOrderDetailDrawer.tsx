@@ -1,16 +1,20 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import {
+  AlertTriangle,
   Camera,
   CheckCircle2,
   MessageCircle,
   Package,
   Plus,
+  Printer,
   ShieldCheck,
+  ShoppingCart,
   Trash2,
   Wallet,
   X,
 } from "lucide-react";
 import { useAppData } from "@/context/AppDataContext";
+import { printWorkOrderJobCard } from "@/lib/printDocs";
 import {
   buildWhatsAppUrl,
   calcMargin,
@@ -43,17 +47,23 @@ interface Props {
 export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
   const {
     suppliers,
+    components,
+    teamMembers,
     payments,
     expenses,
     activities,
     updateWorkOrder,
     moveWorkOrderStage,
     deleteWorkOrder,
+    issueBomItemFromStock,
+    addPurchaseOrder,
     addPayment,
     addExpense,
     logActivity,
     uploadAttachment,
   } = useAppData();
+
+  const [bomFeedback, setBomFeedback] = useState<string | null>(null);
 
   const [procName, setProcName] = useState("");
   const [procSupplier, setProcSupplier] = useState("");
@@ -81,7 +91,58 @@ export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
   const totalExpenses = woExpenses.reduce((s, e) => s + Number(e.amount_egp || 0), 0);
   const margin = calcMargin(Number(workOrder.contract_value_egp || 0), totalExpenses);
   const qc = countQcDone(workOrder.qc_checklist);
+  const pendingProcCount = (workOrder.procurement_items ?? []).filter(
+    (p) => p.status !== "received",
+  ).length;
+  const estCost = Number(workOrder.estimated_cost_egp || 0);
   const readyWaUrl = buildWhatsAppUrl(workOrder.phone_whatsapp, panelReadyMsg(workOrder));
+  const stageGateWarning =
+    (workOrder.stage === "ready_delivery" || workOrder.stage === "delivered") &&
+    (qc.done < qc.total || pendingProcCount > 0);
+
+  async function handleCreateShortagePo() {
+    if (!workOrder) return;
+    const needed = (workOrder.procurement_items ?? []).filter(
+      (p) => p.status === "needed",
+    );
+    if (needed.length === 0) {
+      setBomFeedback("لا توجد نواقص بحالة «مطلوب» لإنشاء أمر شراء.");
+      return;
+    }
+    const items = needed.map((n) => {
+      const comp = n.component_id
+        ? components.find((c) => c.id === n.component_id)
+        : undefined;
+      return {
+        id: genId(),
+        component_id: n.component_id ?? null,
+        name: n.name,
+        unit: comp?.unit || "قطعة",
+        qty: n.qty || 1,
+        unit_price_egp: comp?.typical_price_egp || 0,
+      };
+    });
+    const total = items.reduce((s, i) => s + i.qty * i.unit_price_egp, 0);
+    await addPurchaseOrder({
+      supplier_id: null,
+      supplier_name: needed[0].supplier_name || "مورد عام — يرجى التحديد",
+      supplier_phone: needed[0].supplier_phone || "",
+      work_order_id: workOrder.id,
+      status: "draft",
+      items,
+      total_egp: total,
+      paid_egp: 0,
+      expected_date: workOrder.due_date || todayIso(),
+      received_at: null,
+      notes: `أمر شراء تلقائي لنواقص أمر شغل ${workOrder.wo_number}`,
+    });
+    await updateWorkOrder(workOrder.id, {
+      procurement_items: (workOrder.procurement_items ?? []).map((p) =>
+        p.status === "needed" ? { ...p, status: "ordered" } : p,
+      ),
+    });
+    setBomFeedback("تم إنشاء أمر شراء مسودة في شاشة المخزن والمشتريات ✓");
+  }
 
   async function toggleQc(key: keyof QcChecklist) {
     if (!workOrder) return;
@@ -223,18 +284,40 @@ export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
             ))}
           </select>
 
-          {readyWaUrl && (
-            <a
-              href={readyWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => printWorkOrderJobCard(workOrder)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F233C] px-3 py-2 text-xs font-bold text-white hover:bg-[#193456] cursor-pointer"
             >
-              <MessageCircle className="h-4 w-4" />
-              إبلاغ العميل على واتساب
-            </a>
-          )}
+              <Printer className="h-4 w-4 text-[#F26522]" />
+              بطاقة تشغيل
+            </button>
+            {readyWaUrl && (
+              <a
+                href={readyWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+                إبلاغ العميل
+              </a>
+            )}
+          </div>
         </div>
+
+        {stageGateWarning && (
+          <div className="flex items-center gap-2 border-b border-amber-300 bg-amber-50 px-5 py-2 text-xs font-semibold text-amber-900">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#F26522]" />
+            <span>
+              تنبيه إدارة الجودة: اللوحة في مرحلة التسليم ولكن{" "}
+              {qc.done < qc.total ? `فحص QC غير مكتمل (${qc.done}/${qc.total})` : ""}
+              {qc.done < qc.total && pendingProcCount > 0 ? " و" : ""}
+              {pendingProcCount > 0 ? `يوجد ${pendingProcCount} بنود مشتريات لم تستلم بعد` : ""}.
+            </span>
+          </div>
+        )}
 
         {/* Scrollable Content */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
@@ -257,14 +340,22 @@ export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
               <label className="mb-1 block text-[11px] font-semibold text-[#5A6B7D]">
                 المسؤول / الفني
               </label>
-              <input
-                type="text"
+              <select
                 value={workOrder.assigned_to}
                 onChange={(e) =>
                   void updateWorkOrder(workOrder.id, { assigned_to: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs"
-              />
+                className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              >
+                <option value="السيد هاني">السيد هاني</option>
+                {teamMembers
+                  .filter((m) => m.active && m.name !== "السيد هاني")
+                  .map((m) => (
+                    <option key={m.id} value={m.name}>
+                      {m.name}
+                    </option>
+                  ))}
+              </select>
             </div>
             <div>
               <label className="mb-1 block text-[11px] font-semibold text-[#5A6B7D]">
@@ -285,12 +376,87 @@ export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
             </div>
           </section>
 
+          {/* BOM Stock Issuance */}
+          {(workOrder.bom_items?.length ?? 0) > 0 && (
+            <section className="space-y-2.5 rounded-2xl border border-slate-200 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-sm font-bold text-[#0F233C]">
+                  <Package className="h-4 w-4 text-[#F26522]" />
+                  صرف خامات اللوحة (BOM) من المخزن
+                </h3>
+                {bomFeedback && (
+                  <span className="text-[11px] font-semibold text-emerald-700">
+                    {bomFeedback}
+                  </span>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                {workOrder.bom_items!.map((b) => {
+                  const comp = b.component_id
+                    ? components.find((c) => c.id === b.component_id)
+                    : undefined;
+                  const issued = Number(b.issued_qty ?? 0);
+                  const done = issued >= b.qty;
+                  return (
+                    <div
+                      key={b.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[#0F233C]">{b.name}</div>
+                        <div className="text-[10px] text-[#5A6B7D]">
+                          المطلوب: <strong className="ltr-num">{b.qty}</strong> • المصروف:{" "}
+                          <strong className="ltr-num">{issued}</strong>
+                          {comp && (
+                            <> • متاح بالمخزن: <strong className="ltr-num">{comp.stock_qty}</strong></>
+                          )}
+                        </div>
+                      </div>
+                      {done ? (
+                        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                          تم الصرف ✓
+                        </span>
+                      ) : comp && comp.stock_qty > 0 ? (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const res = await issueBomItemFromStock(workOrder.id, b.id);
+                            setBomFeedback(res.message);
+                          }}
+                          className="rounded-lg bg-[#0F233C] px-2.5 py-1 text-[10px] font-bold text-white cursor-pointer"
+                        >
+                          صرف من المخزن
+                        </button>
+                      ) : (
+                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">
+                          غير متاح بالمخزن
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
           {/* Procurement Tracking */}
           <section className="space-y-3 rounded-2xl border border-slate-200 p-4">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-[#0F233C]">
-              <Package className="h-4 w-4 text-[#F26522]" />
-              المشتريات والنواقص ({workOrder.procurement_items?.length ?? 0})
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-sm font-bold text-[#0F233C]">
+                <Package className="h-4 w-4 text-[#F26522]" />
+                المشتريات والنواقص ({workOrder.procurement_items?.length ?? 0})
+              </h3>
+              {(workOrder.procurement_items ?? []).some((p) => p.status === "needed") && (
+                <button
+                  type="button"
+                  onClick={() => void handleCreateShortagePo()}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#F26522] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#D95516] cursor-pointer"
+                >
+                  <ShoppingCart className="h-3.5 w-3.5" />
+                  إنشاء أمر شراء للنواقص
+                </button>
+              )}
+            </div>
             <form onSubmit={handleAddProcurement} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
               <input
                 required
@@ -460,6 +626,22 @@ export function WorkOrderDetailDrawer({ workOrder, onClose }: Props) {
               <Wallet className="h-4 w-4 text-[#F26522]" />
               الماليات وصافي ربح اللوحة
             </h3>
+            {estCost > 0 && (
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-200 text-xs">
+                <div className="flex justify-between font-semibold">
+                  <span>التكلفة الفعلية vs التقديرية</span>
+                  <span className={totalExpenses > estCost ? "text-rose-700 ltr-num" : "text-emerald-700 ltr-num"}>
+                    {formatEgp(totalExpenses)} / {formatEgp(estCost)}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full ${totalExpenses > estCost ? "bg-rose-500" : "bg-emerald-500"}`}
+                    style={{ width: `${Math.min(100, (totalExpenses / estCost) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-xl bg-slate-50 p-2.5">
                 <div className="text-[10px] text-[#5A6B7D]">التعاقد</div>

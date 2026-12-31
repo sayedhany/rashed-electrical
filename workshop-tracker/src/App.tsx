@@ -6,6 +6,7 @@ import { TodayPage } from "@/pages/TodayPage";
 import { PipelinePage } from "@/pages/PipelinePage";
 import { WorkshopPage } from "@/pages/WorkshopPage";
 import { FinancePage } from "@/pages/FinancePage";
+import { InventoryPage } from "@/pages/InventoryPage";
 import { ContactsPage } from "@/pages/ContactsPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="/" element={<TodayPage />} />
             <Route path="/pipeline" element={<PipelinePage />} />
             <Route path="/workshop" element={<WorkshopPage />} />
+            <Route path="/inventory" element={<InventoryPage />} />
             <Route path="/finance" element={<FinancePage />} />
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

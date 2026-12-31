@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Database,
   LogOut,
+  Package,
   Plus,
   Settings,
   Users,
@@ -17,11 +18,12 @@ import { ROLE_LABELS } from "@/types/domain";
 import { QuickInquiryModal } from "@/components/QuickInquiryModal";
 
 const NAV_ITEMS = [
-  { to: "/", label: "اليوم", icon: CalendarCheck2, end: true },
-  { to: "/pipeline", label: "الطلبات والعروض", icon: ClipboardList },
-  { to: "/workshop", label: "الورشة", icon: Wrench },
-  { to: "/finance", label: "المالية", icon: Wallet },
-  { to: "/contacts", label: "العملاء والموردين", icon: Users },
+  { to: "/", label: "لوحة الإدارة", mobileLabel: "الإدارة", icon: CalendarCheck2, end: true },
+  { to: "/pipeline", label: "المبيعات والتسعير", mobileLabel: "المبيعات", icon: ClipboardList },
+  { to: "/workshop", label: "تشغيل الورشة", mobileLabel: "الورشة", icon: Wrench },
+  { to: "/inventory", label: "المخزن والمشتريات", mobileLabel: "المخزن", icon: Package },
+  { to: "/finance", label: "المالية والخزينة", mobileLabel: "المالية", icon: Wallet },
+  { to: "/contacts", label: "العملاء والفريق", mobileLabel: "العملاء", icon: Users },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -39,7 +41,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div className="min-w-0">
             <div className="truncate text-base font-bold leading-tight">
-              تتبع الورشة
+              إدارة الورشة
             </div>
             <div className="truncate text-[11px] text-white/65">
               SH للأنظمة الكهربائية والتحكم
@@ -124,7 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
               SH
             </div>
             <div>
-              <div className="text-sm font-bold leading-tight">تتبع الورشة</div>
+              <div className="text-sm font-bold leading-tight">إدارة الورشة</div>
               <div className="text-[10px] text-white/70">
                 {mode === "supabase" ? "متصل بـ Supabase" : "وضع محلي"}
               </div>
@@ -182,19 +184,19 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Mobile Bottom Navigation */}
       <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white px-1 py-1.5 shadow-[0_-4px_16px_rgba(15,35,60,0.06)] lg:hidden">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+        {NAV_ITEMS.map(({ to, mobileLabel, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition ${
+              `flex flex-col items-center gap-0.5 rounded-lg px-1.5 py-1 text-[10px] font-semibold transition ${
                 isActive ? "text-[#F26522]" : "text-[#5A6B7D]"
               }`
             }
           >
             <Icon className="h-5 w-5" />
-            <span className="max-w-[64px] truncate">{label.replace("والعروض", "").replace("والموردين", "")}</span>
+            <span className="truncate">{mobileLabel}</span>
           </NavLink>
         ))}
       </nav>

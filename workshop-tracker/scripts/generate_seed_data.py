@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate deterministic seedData.ts and supabase/seed.sql from SH's CSV files."""
+"""Generate deterministic seedData.ts, supabase/seed.sql, and supabase/seed_components.sql from SH CSV files."""
 
 from __future__ import annotations
 
@@ -14,8 +14,10 @@ REPO_ROOT = ROOT.parent
 
 LEADS_CSV = REPO_ROOT / "branding" / "sales" / "sh_b2b_leads_tracker.csv"
 SUPPLIERS_CSV = REPO_ROOT / "docs" / "sh_suppliers_directory.csv"
+COMPONENTS_CSV = REPO_ROOT / "docs" / "sh_components_pricing.csv"
 OUT_TS = ROOT / "src" / "data" / "seedData.ts"
 OUT_SQL = ROOT / "supabase" / "seed.sql"
+OUT_COMPONENTS_SQL = ROOT / "supabase" / "seed_components.sql"
 
 NAMESPACE = uuid.UUID("7f3b9c12-4a8e-4d5e-b2c1-8a9e6f0d1234")
 
@@ -26,6 +28,16 @@ def det_uuid(prefix: str, key: str) -> str:
 
 def clean(val: str | None) -> str:
     return (val or "").strip()
+
+
+def to_num(val: str | None) -> float:
+    s = clean(val).replace(",", "")
+    if not s:
+        return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
 
 
 def sql_str(val: str | None) -> str:
@@ -83,6 +95,62 @@ def load_suppliers() -> list[dict]:
                     "website": clean(r.get("Website")),
                     "address": clean(r.get("Address")),
                     "used_for_products": clean(r.get("Used_For_Products")),
+                    "notes": clean(r.get("Notes")),
+                }
+            )
+    return rows
+
+
+def default_min_stock(name_en: str, name_ar: str) -> int:
+    key = f"{name_en} {name_ar}".lower()
+    if any(
+        token in key
+        for token in [
+            "mcb 1p",
+            "din terminal",
+            "slotted pvc duct",
+            "din rail",
+            "pushbutton",
+            "consumables kit",
+        ]
+    ):
+        return 5
+    return 0
+
+
+def load_components() -> list[dict]:
+    rows: list[dict] = []
+    with COMPONENTS_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for idx, r in enumerate(reader, start=1):
+            name_ar = clean(r.get("Component_AR"))
+            name_en = clean(r.get("Component_EN"))
+            if not name_ar and not name_en:
+                continue
+            brand = clean(r.get("Brand_Series"))
+            spec = clean(r.get("Rating_Spec"))
+            p_min = to_num(r.get("Price_Min_EGP"))
+            p_max = to_num(r.get("Price_Max_EGP"))
+            p_mid = to_num(r.get("Typical_Mid_EGP")) or (
+                round((p_min + p_max) / 2, 2) if (p_min or p_max) else 0
+            )
+            rows.append(
+                {
+                    "id": det_uuid("component", f"{idx}:{name_en}:{brand}:{spec}"),
+                    "category": clean(r.get("Category")),
+                    "name_ar": name_ar,
+                    "name_en": name_en,
+                    "rating_spec": spec,
+                    "tier": clean(r.get("Tier")) or "مشترك (Shared)",
+                    "brand_series": brand,
+                    "unit": clean(r.get("Unit")) or "قطعة",
+                    "price_min_egp": p_min,
+                    "price_max_egp": p_max,
+                    "typical_price_egp": p_mid,
+                    "stock_qty": 0,
+                    "min_stock_qty": default_min_stock(name_en, name_ar),
+                    "location_bin": "",
+                    "used_for_panels": clean(r.get("Used_For_Panels")),
                     "notes": clean(r.get("Notes")),
                 }
             )
@@ -238,6 +306,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "superseded",
             "pdf_url": "SH-QT-2026-HP-HTR-01.pdf",
             "notes": "العميل طلب تعديل دوائر السخانات وإضافة تحكم حرارة.",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 0,
+            "consumables_pct": 6,
+            "labor_cost_egp": 0,
             "created_at": ts(-8),
         },
         {
@@ -256,6 +329,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "accepted",
             "pdf_url": "SH-QT-2026-HP-HTR-01-R2.pdf",
             "notes": "موافقة نهائية على الفئة الثانية (اقتصادية صناعية).",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 11500,
+            "consumables_pct": 6,
+            "labor_cost_egp": 5000,
             "created_at": ts(-5),
         },
         {
@@ -274,6 +352,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "accepted",
             "pdf_url": "SH-QT-2026-ATS25-InfraTech.pdf",
             "notes": "شاملة مخطط As-Built ودليل الورشة.",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 2100,
+            "consumables_pct": 6,
+            "labor_cost_egp": 2500,
             "created_at": ts(-12),
         },
         {
@@ -292,6 +375,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "sent",
             "pdf_url": "SH-QT-2026-MDB250-ABB.pdf",
             "notes": "ساري لمدة 5 أيام لتقلب أسعار النحاس والقواطع.",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 18500,
+            "consumables_pct": 6,
+            "labor_cost_egp": 6000,
             "created_at": ts(-3),
         },
         {
@@ -310,6 +398,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "sent",
             "pdf_url": "SH-QT-2026-HRC400-Eco.pdf",
             "notes": "يشمل بارات نحاس معزولة وطبات كابلات.",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 4500,
+            "consumables_pct": 6,
+            "labor_cost_egp": 3500,
             "created_at": ts(-2),
         },
         {
@@ -328,6 +421,11 @@ def build_sample_records(today: dt.date) -> dict:
             "status": "draft",
             "pdf_url": "SH-QT-2026-MDB2000-ABB-49Panels.pdf",
             "notes": "بانتظار تأكيد عرض السعر الرسمي من موزع ABB.",
+            "bom_items": [],
+            "copper_spec": None,
+            "enclosure_cost_egp": 0,
+            "consumables_pct": 6,
+            "labor_cost_egp": 0,
             "created_at": ts(-1),
         },
     ]
@@ -350,7 +448,9 @@ def build_sample_records(today: dt.date) -> dict:
             "delivered_at": None,
             "warranty_end_date": None,
             "contract_value_egp": 78500,
+            "estimated_cost_egp": 63500,
             "assigned_to": "السيد هاني",
+            "bom_items": [],
             "qc_checklist": {
                 "continuity": False,
                 "megger": False,
@@ -408,7 +508,9 @@ def build_sample_records(today: dt.date) -> dict:
             "delivered_at": None,
             "warranty_end_date": None,
             "contract_value_egp": 24500,
+            "estimated_cost_egp": 19200,
             "assigned_to": "السيد هاني",
+            "bom_items": [],
             "qc_checklist": {
                 "continuity": True,
                 "megger": True,
@@ -544,6 +646,19 @@ def build_sample_records(today: dt.date) -> dict:
         },
     ]
 
+    team_members = [
+        {
+            "id": "e41b9d20-5c7e-4b3a-9f1a-123456789001",
+            "name": "السيد هاني",
+            "role": "owner",
+            "phone": "0115 580 4733",
+            "specialty": "تصميم وإشراف وتجميع لوحات",
+            "daily_rate_egp": 0,
+            "active": True,
+            "created_at": ts(-30),
+        }
+    ]
+
     return {
         "inquiries": inquiries,
         "quotations": quotations,
@@ -551,26 +666,42 @@ def build_sample_records(today: dt.date) -> dict:
         "payments": payments,
         "expenses": expenses,
         "activities": activities,
+        "teamMembers": team_members,
+        "purchaseOrders": [],
+        "overheadExpenses": [],
+        "stockMovements": [],
     }
 
 
-def write_ts(customers: list[dict], suppliers: list[dict], samples: dict) -> None:
+def write_ts(
+    customers: list[dict],
+    suppliers: list[dict],
+    components: list[dict],
+    samples: dict,
+) -> None:
     OUT_TS.parent.mkdir(parents=True, exist_ok=True)
     content = f"""// Auto-generated by scripts/generate_seed_data.py — do not edit manually.
 import type {{
   Activity,
+  ComponentItem,
   Customer,
   Inquiry,
   JobExpense,
+  OverheadExpense,
   Payment,
+  PurchaseOrder,
   Quotation,
+  StockMovement,
   Supplier,
+  TeamMember,
   WorkOrder,
 }} from "@/types/domain";
 
 export const SEED_CUSTOMERS: Customer[] = {json.dumps(customers, ensure_ascii=False, indent=2)};
 
 export const SEED_SUPPLIERS: Supplier[] = {json.dumps(suppliers, ensure_ascii=False, indent=2)};
+
+export const SEED_COMPONENTS: ComponentItem[] = {json.dumps(components, ensure_ascii=False, indent=2)};
 
 export const SEED_INQUIRIES: Inquiry[] = {json.dumps(samples["inquiries"], ensure_ascii=False, indent=2)};
 
@@ -583,6 +714,14 @@ export const SEED_PAYMENTS: Payment[] = {json.dumps(samples["payments"], ensure_
 export const SEED_EXPENSES: JobExpense[] = {json.dumps(samples["expenses"], ensure_ascii=False, indent=2)};
 
 export const SEED_ACTIVITIES: Activity[] = {json.dumps(samples["activities"], ensure_ascii=False, indent=2)};
+
+export const SEED_TEAM_MEMBERS: TeamMember[] = {json.dumps(samples["teamMembers"], ensure_ascii=False, indent=2)};
+
+export const SEED_PURCHASE_ORDERS: PurchaseOrder[] = {json.dumps(samples["purchaseOrders"], ensure_ascii=False, indent=2)};
+
+export const SEED_OVERHEAD_EXPENSES: OverheadExpense[] = {json.dumps(samples["overheadExpenses"], ensure_ascii=False, indent=2)};
+
+export const SEED_STOCK_MOVEMENTS: StockMovement[] = {json.dumps(samples["stockMovements"], ensure_ascii=False, indent=2)};
 """
     OUT_TS.write_text(content, encoding="utf-8")
 
@@ -591,7 +730,7 @@ def write_sql(customers: list[dict], suppliers: list[dict]) -> None:
     OUT_SQL.parent.mkdir(parents=True, exist_ok=True)
     lines: list[str] = [
         "-- ============================================================================",
-        "-- SH Workshop Tracker — Idempotent Seed Data (Customers + Suppliers)",
+        "-- SH Workshop Management System — Idempotent Seed Data (Customers + Suppliers)",
         f"-- Generated from SH CSV files: {len(customers)} customers, {len(suppliers)} suppliers",
         "-- Run AFTER schema.sql in Supabase SQL Editor",
         "-- ============================================================================",
@@ -628,14 +767,48 @@ def write_sql(customers: list[dict], suppliers: list[dict]) -> None:
     OUT_SQL.write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_components_sql(components: list[dict]) -> None:
+    OUT_COMPONENTS_SQL.parent.mkdir(parents=True, exist_ok=True)
+    lines: list[str] = [
+        "-- ============================================================================",
+        "-- SH Workshop Management System — Idempotent Components Catalog Seed",
+        f"-- Generated from docs/sh_components_pricing.csv: {len(components)} components",
+        "-- Run AFTER migration_v2_management.sql in Supabase SQL Editor",
+        "-- ============================================================================",
+        "",
+        "begin;",
+        "",
+    ]
+
+    for c in components:
+        lines.append(
+            "insert into public.components "
+            "(id, category, name_ar, name_en, rating_spec, tier, brand_series, unit, price_min_egp, price_max_egp, typical_price_egp, stock_qty, min_stock_qty, location_bin, used_for_panels, notes) "
+            f"values ({sql_str(c['id'])}, {sql_str(c['category'])}, {sql_str(c['name_ar'])}, {sql_str(c['name_en'])}, "
+            f"{sql_str(c['rating_spec'])}, {sql_str(c['tier'])}, {sql_str(c['brand_series'])}, {sql_str(c['unit'])}, "
+            f"{c['price_min_egp']}, {c['price_max_egp']}, {c['typical_price_egp']}, {c['stock_qty']}, {c['min_stock_qty']}, "
+            f"{sql_str(c['location_bin'])}, {sql_str(c['used_for_panels'])}, {sql_str(c['notes'])}) "
+            "on conflict (id) do nothing;"
+        )
+
+    lines.extend(["", "commit;", ""])
+    OUT_COMPONENTS_SQL.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> None:
     customers = load_customers()
     suppliers = load_suppliers()
+    components = load_components()
     today = dt.date.today()
     samples = build_sample_records(today)
-    write_ts(customers, suppliers, samples)
+    write_ts(customers, suppliers, components, samples)
     write_sql(customers, suppliers)
-    print(f"Generated seed data: {len(customers)} customers, {len(suppliers)} suppliers, {len(samples['inquiries'])} sample inquiries, {len(samples['workOrders'])} sample work orders.")
+    write_components_sql(components)
+    print(
+        f"Generated seed data: {len(customers)} customers, {len(suppliers)} suppliers, "
+        f"{len(components)} components, {len(samples['inquiries'])} sample inquiries, "
+        f"{len(samples['workOrders'])} sample work orders."
+    )
 
 
 if __name__ == "__main__":

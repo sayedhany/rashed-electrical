@@ -10,12 +10,17 @@ import {
 import type { Session } from "@supabase/supabase-js";
 import {
   SEED_ACTIVITIES,
+  SEED_COMPONENTS,
   SEED_CUSTOMERS,
   SEED_EXPENSES,
   SEED_INQUIRIES,
+  SEED_OVERHEAD_EXPENSES,
   SEED_PAYMENTS,
+  SEED_PURCHASE_ORDERS,
   SEED_QUOTATIONS,
+  SEED_STOCK_MOVEMENTS,
   SEED_SUPPLIERS,
+  SEED_TEAM_MEMBERS,
   SEED_WORK_ORDERS,
 } from "@/data/seedData";
 import {
@@ -36,47 +41,66 @@ import {
   type Activity,
   type ActivityKind,
   type AttachmentItem,
+  type ComponentItem,
   type Customer,
   type Inquiry,
   type InquiryStage,
   type JobExpense,
+  type OverheadExpense,
   type Payment,
+  type ProcurementItem,
+  type PurchaseOrder,
   type Quotation,
+  type StockMovement,
+  type StockMovementType,
   type Supplier,
+  type TeamMember,
   type UserRole,
   type WorkOrder,
   type WorkOrderStage,
 } from "@/types/domain";
 
-const LOCAL_STORAGE_KEY = "sh_workshop_tracker_v1";
+const LOCAL_STORAGE_KEY = "sh_workshop_management_v2";
 
 interface LocalStoreState {
   customers: Customer[];
   suppliers: Supplier[];
+  components: ComponentItem[];
   inquiries: Inquiry[];
   quotations: Quotation[];
   workOrders: WorkOrder[];
   payments: Payment[];
   expenses: JobExpense[];
   activities: Activity[];
+  purchaseOrders: PurchaseOrder[];
+  stockMovements: StockMovement[];
+  overheadExpenses: OverheadExpense[];
+  teamMembers: TeamMember[];
 }
 
 function buildSeedState(): LocalStoreState {
   return {
     customers: SEED_CUSTOMERS,
     suppliers: SEED_SUPPLIERS,
+    components: SEED_COMPONENTS,
     inquiries: SEED_INQUIRIES,
     quotations: SEED_QUOTATIONS,
     workOrders: SEED_WORK_ORDERS,
     payments: SEED_PAYMENTS,
     expenses: SEED_EXPENSES,
     activities: SEED_ACTIVITIES,
+    purchaseOrders: SEED_PURCHASE_ORDERS,
+    stockMovements: SEED_STOCK_MOVEMENTS,
+    overheadExpenses: SEED_OVERHEAD_EXPENSES,
+    teamMembers: SEED_TEAM_MEMBERS,
   };
 }
 
 function loadLocalState(): LocalStoreState {
   try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(LOCAL_STORAGE_KEY) ??
+      localStorage.getItem("sh_workshop_tracker_v1");
     if (!raw) {
       const seed = buildSeedState();
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(seed));
@@ -86,12 +110,29 @@ function loadLocalState(): LocalStoreState {
     return {
       customers: Array.isArray(parsed.customers) ? parsed.customers : SEED_CUSTOMERS,
       suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : SEED_SUPPLIERS,
+      components:
+        Array.isArray(parsed.components) && parsed.components.length > 0
+          ? parsed.components
+          : SEED_COMPONENTS,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
       quotations: Array.isArray(parsed.quotations) ? parsed.quotations : [],
       workOrders: Array.isArray(parsed.workOrders) ? parsed.workOrders : [],
       payments: Array.isArray(parsed.payments) ? parsed.payments : [],
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
       activities: Array.isArray(parsed.activities) ? parsed.activities : [],
+      purchaseOrders: Array.isArray(parsed.purchaseOrders)
+        ? parsed.purchaseOrders
+        : [],
+      stockMovements: Array.isArray(parsed.stockMovements)
+        ? parsed.stockMovements
+        : [],
+      overheadExpenses: Array.isArray(parsed.overheadExpenses)
+        ? parsed.overheadExpenses
+        : [],
+      teamMembers:
+        Array.isArray(parsed.teamMembers) && parsed.teamMembers.length > 0
+          ? parsed.teamMembers
+          : SEED_TEAM_MEMBERS,
     };
   } catch {
     return buildSeedState();
@@ -107,12 +148,17 @@ interface AppDataContextValue {
   userName: string;
   customers: Customer[];
   suppliers: Supplier[];
+  components: ComponentItem[];
   inquiries: Inquiry[];
   quotations: Quotation[];
   workOrders: WorkOrder[];
   payments: Payment[];
   expenses: JobExpense[];
   activities: Activity[];
+  purchaseOrders: PurchaseOrder[];
+  stockMovements: StockMovement[];
+  overheadExpenses: OverheadExpense[];
+  teamMembers: TeamMember[];
   // Auth
   signIn: (email: string, password: string) => Promise<string | null>;
   signUp: (email: string, password: string, fullName: string) => Promise<string | null>;
@@ -133,16 +179,40 @@ interface AppDataContextValue {
   updateWorkOrder: (id: string, patch: Partial<WorkOrder>) => Promise<void>;
   moveWorkOrderStage: (id: string, stage: WorkOrderStage) => Promise<void>;
   deleteWorkOrder: (id: string) => Promise<void>;
+  issueBomItemFromStock: (workOrderId: string, bomItemId: string) => Promise<{ ok: boolean; message: string }>;
+  // Components & Inventory
+  addComponent: (input: Omit<ComponentItem, "id">) => Promise<ComponentItem>;
+  updateComponent: (id: string, patch: Partial<ComponentItem>) => Promise<void>;
+  adjustComponentStock: (
+    componentId: string,
+    movementType: StockMovementType,
+    qty: number,
+    unitCostEgp: number,
+    notes: string,
+    workOrderId?: string | null,
+    purchaseOrderId?: string | null,
+  ) => Promise<void>;
+  // Purchase Orders
+  addPurchaseOrder: (input: Omit<PurchaseOrder, "id" | "po_number" | "created_at" | "updated_at">) => Promise<PurchaseOrder>;
+  updatePurchaseOrder: (id: string, patch: Partial<PurchaseOrder>) => Promise<void>;
+  receivePurchaseOrder: (poId: string, recordJobExpense: boolean) => Promise<void>;
+  markPoPayment: (poId: string, addAmountEgp: number) => Promise<void>;
+  deletePurchaseOrder: (id: string) => Promise<void>;
   // Finance
   addPayment: (input: Omit<Payment, "id" | "created_at">) => Promise<void>;
   deletePayment: (id: string) => Promise<void>;
   addExpense: (input: Omit<JobExpense, "id" | "created_at">) => Promise<void>;
   deleteExpense: (id: string) => Promise<void>;
-  // Contacts
+  addOverheadExpense: (input: Omit<OverheadExpense, "id" | "created_at">) => Promise<void>;
+  deleteOverheadExpense: (id: string) => Promise<void>;
+  // Contacts & Team
   addCustomer: (input: Omit<Customer, "id">) => Promise<Customer>;
   updateCustomer: (id: string, patch: Partial<Customer>) => Promise<void>;
   addSupplier: (input: Omit<Supplier, "id">) => Promise<Supplier>;
   updateSupplier: (id: string, patch: Partial<Supplier>) => Promise<void>;
+  addTeamMember: (input: Omit<TeamMember, "id" | "created_at">) => Promise<TeamMember>;
+  updateTeamMember: (id: string, patch: Partial<TeamMember>) => Promise<void>;
+  deleteTeamMember: (id: string) => Promise<void>;
   // Activities & Attachments
   logActivity: (entityType: Activity["entity_type"], entityId: string, kind: ActivityKind, summary: string) => Promise<void>;
   uploadAttachment: (file: File, folder: string) => Promise<AttachmentItem>;
@@ -170,12 +240,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       : {
           customers: [],
           suppliers: [],
+          components: [],
           inquiries: [],
           quotations: [],
           workOrders: [],
           payments: [],
           expenses: [],
           activities: [],
+          purchaseOrders: [],
+          stockMovements: [],
+          overheadExpenses: [],
+          teamMembers: [],
         },
   );
 
@@ -201,22 +276,32 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         profileRes,
         customersRes,
         suppliersRes,
+        componentsRes,
         inquiriesRes,
         quotationsRes,
         workOrdersRes,
         paymentsRes,
         expensesRes,
         activitiesRes,
+        posRes,
+        movementsRes,
+        overheadRes,
+        teamRes,
       ] = await Promise.all([
         supabase.from("profiles").select("full_name, role").eq("id", activeSession.user.id).maybeSingle(),
         supabase.from("customers").select("*").order("company_name"),
         supabase.from("suppliers").select("*").order("name"),
+        supabase.from("components").select("*").order("category").order("name_ar"),
         supabase.from("inquiries").select("*").order("created_at", { ascending: false }),
         supabase.from("quotations").select("*").order("created_at", { ascending: false }),
         supabase.from("work_orders").select("*").order("created_at", { ascending: false }),
         supabase.from("payments").select("*").order("paid_at", { ascending: false }),
         supabase.from("job_expenses").select("*").order("spent_at", { ascending: false }),
         supabase.from("activities").select("*").order("created_at", { ascending: false }).limit(400),
+        supabase.from("purchase_orders").select("*").order("created_at", { ascending: false }),
+        supabase.from("stock_movements").select("*").order("created_at", { ascending: false }).limit(400),
+        supabase.from("overhead_expenses").select("*").order("spent_at", { ascending: false }),
+        supabase.from("team_members").select("*").order("created_at", { ascending: true }),
       ]);
 
       if (profileRes.data) {
@@ -224,7 +309,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setUserName(profileRes.data.full_name || activeSession.user.email || "مستخدم");
       }
 
-      const firstErr =
+      const coreErr =
         customersRes.error ||
         suppliersRes.error ||
         inquiriesRes.error ||
@@ -234,18 +319,31 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         expensesRes.error ||
         activitiesRes.error;
 
-      if (firstErr) {
-        setError(`خطأ في تحميل البيانات من Supabase: ${firstErr.message}`);
+      if (coreErr) {
+        setError(`خطأ في تحميل البيانات من Supabase: ${coreErr.message}`);
       } else {
         setState({
           customers: (customersRes.data ?? []) as Customer[],
           suppliers: (suppliersRes.data ?? []) as Supplier[],
+          components: componentsRes.error
+            ? SEED_COMPONENTS
+            : ((componentsRes.data ?? []) as ComponentItem[]),
           inquiries: (inquiriesRes.data ?? []) as Inquiry[],
           quotations: (quotationsRes.data ?? []) as Quotation[],
           workOrders: (workOrdersRes.data ?? []) as WorkOrder[],
           payments: (paymentsRes.data ?? []) as Payment[],
           expenses: (expensesRes.data ?? []) as JobExpense[],
           activities: (activitiesRes.data ?? []) as Activity[],
+          purchaseOrders: posRes.error ? [] : ((posRes.data ?? []) as PurchaseOrder[]),
+          stockMovements: movementsRes.error
+            ? []
+            : ((movementsRes.data ?? []) as StockMovement[]),
+          overheadExpenses: overheadRes.error
+            ? []
+            : ((overheadRes.data ?? []) as OverheadExpense[]),
+          teamMembers: teamRes.error
+            ? SEED_TEAM_MEMBERS
+            : ((teamRes.data ?? []) as TeamMember[]),
         });
       }
     } catch (err) {
@@ -408,7 +506,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       if (mode === "supabase" && supabase) {
         await supabase.from("quotations").insert(item);
       }
-      // Keep inquiry estimated_value synced
       if (item.selected_price_egp > 0) {
         await updateInquiry(item.inquiry_id, {
           estimated_value_egp: item.selected_price_egp,
@@ -461,6 +558,94 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [mode],
   );
 
+  // ---------- Components & Stock ----------
+  const addComponent = useCallback(
+    async (input: Omit<ComponentItem, "id">) => {
+      const item: ComponentItem = {
+        ...input,
+        id: genId(),
+        updated_at: new Date().toISOString(),
+      };
+      setState((prev) => ({ ...prev, components: [item, ...prev.components] }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("components").insert(item);
+      }
+      return item;
+    },
+    [mode],
+  );
+
+  const updateComponent = useCallback(
+    async (id: string, patch: Partial<ComponentItem>) => {
+      const fullPatch = { ...patch, updated_at: new Date().toISOString() };
+      setState((prev) => ({
+        ...prev,
+        components: prev.components.map((c) =>
+          c.id === id ? { ...c, ...fullPatch } : c,
+        ),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("components").update(fullPatch).eq("id", id);
+      }
+    },
+    [mode],
+  );
+
+  const adjustComponentStock = useCallback(
+    async (
+      componentId: string,
+      movementType: StockMovementType,
+      qty: number,
+      unitCostEgp: number,
+      notes: string,
+      workOrderId: string | null = null,
+      purchaseOrderId: string | null = null,
+    ) => {
+      const comp = state.components.find((c) => c.id === componentId);
+      if (!comp || qty <= 0) return;
+      const nextStock =
+        movementType === "in"
+          ? Number(comp.stock_qty || 0) + qty
+          : movementType === "out"
+            ? Math.max(0, Number(comp.stock_qty || 0) - qty)
+            : qty;
+
+      const movement: StockMovement = {
+        id: genId(),
+        component_id: componentId,
+        work_order_id: workOrderId,
+        purchase_order_id: purchaseOrderId,
+        movement_type: movementType,
+        qty,
+        unit_cost_egp: unitCostEgp || comp.typical_price_egp,
+        notes,
+        created_at: new Date().toISOString(),
+      };
+
+      const compPatch: Partial<ComponentItem> = {
+        stock_qty: nextStock,
+        updated_at: movement.created_at,
+        ...(movementType === "in" && unitCostEgp > 0
+          ? { typical_price_egp: unitCostEgp }
+          : {}),
+      };
+
+      setState((prev) => ({
+        ...prev,
+        components: prev.components.map((c) =>
+          c.id === componentId ? { ...c, ...compPatch } : c,
+        ),
+        stockMovements: [movement, ...prev.stockMovements],
+      }));
+
+      if (mode === "supabase" && supabase) {
+        await supabase.from("components").update(compPatch).eq("id", componentId);
+        await supabase.from("stock_movements").insert(movement);
+      }
+    },
+    [mode, state.components],
+  );
+
   // ---------- Work Orders ----------
   const convertInquiryToWorkOrder = useCallback(
     async (inquiryId: string, quotationId?: string) => {
@@ -471,6 +656,44 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         (quotationId ? relatedQuotes.find((q) => q.id === quotationId) : undefined) ??
         relatedQuotes.find((q) => q.status === "accepted") ??
         relatedQuotes[0];
+
+      const woBom = (quote?.bom_items ?? []).map((item) => ({
+        ...item,
+        issued_qty: 0,
+      }));
+
+      // Auto-check warehouse stock and generate procurement items for shortages
+      const autoProcurement: ProcurementItem[] = [];
+      for (const b of woBom) {
+        if (!b.component_id) {
+          autoProcurement.push({
+            id: genId(),
+            name: b.name,
+            supplier_name: "",
+            supplier_phone: "",
+            status: "needed",
+            notes: b.spec || "",
+            component_id: null,
+            qty: b.qty,
+          });
+          continue;
+        }
+        const comp = state.components.find((c) => c.id === b.component_id);
+        const available = Number(comp?.stock_qty ?? 0);
+        if (available < b.qty) {
+          const shortage = Math.max(1, b.qty - available);
+          autoProcurement.push({
+            id: genId(),
+            name: `${b.name} (نقص: ${shortage} ${b.unit})`,
+            supplier_name: "",
+            supplier_phone: "",
+            status: "needed",
+            notes: `متاح بالمخزن: ${available} من ${b.qty}`,
+            component_id: b.component_id,
+            qty: shortage,
+          });
+        }
+      }
 
       const now = new Date().toISOString();
       const wo: WorkOrder = {
@@ -490,9 +713,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         delivered_at: null,
         warranty_end_date: null,
         contract_value_egp: quote?.selected_price_egp || inq.estimated_value_egp || 0,
+        estimated_cost_egp: quote?.estimated_cost_egp || 0,
         assigned_to: inq.assigned_to || "السيد هاني",
+        bom_items: woBom,
         qc_checklist: { ...DEFAULT_QC_CHECKLIST },
-        procurement_items: [],
+        procurement_items: autoProcurement,
         photos: [],
         notes: inq.notes,
         created_at: now,
@@ -523,11 +748,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      await logActivity("inquiry", inquiryId, "stage_change", `تم تعميد الطلب وتحويله إلى أمر شغل ${wo.wo_number}.`);
-      await logActivity("work_order", wo.id, "stage_change", `تم فتح أمر شغل ${wo.wo_number} من الطلب ${inq.code}.`);
+      const shortageMsg =
+        autoProcurement.length > 0
+          ? ` وتم رصد ${autoProcurement.length} بنود نواقص أوتوماتيك للمشتريات.`
+          : "";
+      await logActivity("inquiry", inquiryId, "stage_change", `تم تعميد الطلب وتحويله إلى أمر شغل ${wo.wo_number}.${shortageMsg}`);
+      await logActivity("work_order", wo.id, "stage_change", `تم فتح أمر شغل ${wo.wo_number} من الطلب ${inq.code}.${shortageMsg}`);
       return wo;
     },
-    [mode, state.inquiries, state.quotations, state.workOrders, logActivity],
+    [mode, state.inquiries, state.quotations, state.workOrders, state.components, logActivity],
   );
 
   const addManualWorkOrder = useCallback(
@@ -673,7 +902,231 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [mode],
   );
 
-  // ---------- Customers & Suppliers ----------
+  const issueBomItemFromStock = useCallback(
+    async (workOrderId: string, bomItemId: string) => {
+      const wo = state.workOrders.find((w) => w.id === workOrderId);
+      const bomItem = wo?.bom_items?.find((b) => b.id === bomItemId);
+      if (!wo || !bomItem) return { ok: false, message: "البند غير موجود." };
+      if (!bomItem.component_id) {
+        return { ok: false, message: "هذا البند غير مربوط بكتالوج المخزن." };
+      }
+      const comp = state.components.find((c) => c.id === bomItem.component_id);
+      if (!comp) return { ok: false, message: "المكون غير موجود بالمخزن." };
+
+      const alreadyIssued = Number(bomItem.issued_qty ?? 0);
+      const needed = Math.max(0, Number(bomItem.qty) - alreadyIssued);
+      if (needed <= 0) return { ok: true, message: "تم صرف الكمية بالكامل مسبقاً." };
+
+      const issueQty = Math.min(needed, Number(comp.stock_qty || 0));
+      if (issueQty <= 0) {
+        return { ok: false, message: "الرصيد صفر في المخزن — اعمل أمر شراء أولاً." };
+      }
+
+      await adjustComponentStock(
+        comp.id,
+        "out",
+        issueQty,
+        bomItem.unit_cost_egp || comp.typical_price_egp,
+        `صرف لأمر شغل ${wo.wo_number}`,
+        wo.id,
+      );
+
+      const updatedBom = (wo.bom_items ?? []).map((b) =>
+        b.id === bomItemId ? { ...b, issued_qty: alreadyIssued + issueQty } : b,
+      );
+      await updateWorkOrder(wo.id, { bom_items: updatedBom });
+
+      const cost = issueQty * (bomItem.unit_cost_egp || comp.typical_price_egp);
+      if (cost > 0) {
+        await addExpense({
+          work_order_id: wo.id,
+          category: "components",
+          supplier_name: "المخزن الداخلي",
+          description: `صرف مخزن: ${bomItem.name} (×${issueQty})`,
+          amount_egp: cost,
+          spent_at: todayIso(),
+        });
+      }
+
+      await logActivity(
+        "work_order",
+        wo.id,
+        "stock",
+        `تم صرف ${issueQty} ${bomItem.unit} من (${bomItem.name}) من المخزن.`,
+      );
+      return {
+        ok: true,
+        message: `تم صرف ${issueQty} ${bomItem.unit} من المخزن وتسجيل تكلفتها على اللوحة.`,
+      };
+    },
+    [state.workOrders, state.components, adjustComponentStock, updateWorkOrder, addExpense, logActivity],
+  );
+
+  // ---------- Purchase Orders ----------
+  const addPurchaseOrder = useCallback(
+    async (input: Omit<PurchaseOrder, "id" | "po_number" | "created_at" | "updated_at">) => {
+      const now = new Date().toISOString();
+      const po: PurchaseOrder = {
+        ...input,
+        id: genId(),
+        po_number: nextCode("SH-PO", state.purchaseOrders.map((p) => p.po_number)),
+        created_at: now,
+        updated_at: now,
+      };
+      setState((prev) => ({ ...prev, purchaseOrders: [po, ...prev.purchaseOrders] }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("purchase_orders").insert(po);
+      }
+      if (po.work_order_id) {
+        await logActivity(
+          "work_order",
+          po.work_order_id,
+          "po",
+          `تم إنشاء أمر شراء ${po.po_number} لدى ${po.supplier_name}.`,
+        );
+      }
+      return po;
+    },
+    [mode, state.purchaseOrders, logActivity],
+  );
+
+  const updatePurchaseOrder = useCallback(
+    async (id: string, patch: Partial<PurchaseOrder>) => {
+      const fullPatch = { ...patch, updated_at: new Date().toISOString() };
+      setState((prev) => ({
+        ...prev,
+        purchaseOrders: prev.purchaseOrders.map((p) =>
+          p.id === id ? { ...p, ...fullPatch } : p,
+        ),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("purchase_orders").update(fullPatch).eq("id", id);
+      }
+    },
+    [mode],
+  );
+
+  const receivePurchaseOrder = useCallback(
+    async (poId: string, recordJobExpense: boolean) => {
+      const po = state.purchaseOrders.find((p) => p.id === poId);
+      if (!po || po.status === "received") return;
+      const receivedAt = todayIso();
+
+      await updatePurchaseOrder(po.id, { status: "received", received_at: receivedAt });
+
+      // Update warehouse stock for linked catalog items
+      for (const item of po.items ?? []) {
+        if (item.component_id && item.qty > 0) {
+          await adjustComponentStock(
+            item.component_id,
+            "in",
+            item.qty,
+            item.unit_price_egp,
+            `توريد من أمر شراء ${po.po_number} — ${po.supplier_name}`,
+            po.work_order_id,
+            po.id,
+          );
+        }
+      }
+
+      // Sync linked work order procurement items + optionally log job expense
+      if (po.work_order_id) {
+        const wo = state.workOrders.find((w) => w.id === po.work_order_id);
+        if (wo) {
+          const itemCompIds = new Set(
+            (po.items ?? []).map((i) => i.component_id).filter(Boolean),
+          );
+          const itemNames = (po.items ?? []).map((i) => i.name.toLowerCase());
+          const updatedProc = (wo.procurement_items ?? []).map((p) => {
+            if (
+              (p.component_id && itemCompIds.has(p.component_id)) ||
+              itemNames.some((n) => p.name.toLowerCase().includes(n))
+            ) {
+              return { ...p, status: "received" as const };
+            }
+            return p;
+          });
+          await updateWorkOrder(wo.id, { procurement_items: updatedProc });
+        }
+
+        if (recordJobExpense && po.total_egp > 0) {
+          await addExpense({
+            work_order_id: po.work_order_id,
+            category: "components",
+            supplier_name: po.supplier_name,
+            description: `توريد أمر شراء ${po.po_number}`,
+            amount_egp: po.total_egp,
+            spent_at: receivedAt,
+          });
+        }
+
+        await logActivity(
+          "work_order",
+          po.work_order_id,
+          "po",
+          `تم استلام أمر الشراء ${po.po_number} وتحديث المخزن.`,
+        );
+      }
+    },
+    [state.purchaseOrders, state.workOrders, updatePurchaseOrder, adjustComponentStock, updateWorkOrder, addExpense, logActivity],
+  );
+
+  const markPoPayment = useCallback(
+    async (poId: string, addAmountEgp: number) => {
+      const po = state.purchaseOrders.find((p) => p.id === poId);
+      if (!po || addAmountEgp <= 0) return;
+      const nextPaid = Math.min(po.total_egp, Number(po.paid_egp || 0) + addAmountEgp);
+      await updatePurchaseOrder(poId, { paid_egp: nextPaid });
+    },
+    [state.purchaseOrders, updatePurchaseOrder],
+  );
+
+  const deletePurchaseOrder = useCallback(
+    async (id: string) => {
+      setState((prev) => ({
+        ...prev,
+        purchaseOrders: prev.purchaseOrders.filter((p) => p.id !== id),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("purchase_orders").delete().eq("id", id);
+      }
+    },
+    [mode],
+  );
+
+  // ---------- Overhead Expenses ----------
+  const addOverheadExpense = useCallback(
+    async (input: Omit<OverheadExpense, "id" | "created_at">) => {
+      const item: OverheadExpense = {
+        ...input,
+        id: genId(),
+        created_at: new Date().toISOString(),
+      };
+      setState((prev) => ({
+        ...prev,
+        overheadExpenses: [item, ...prev.overheadExpenses],
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("overhead_expenses").insert(item);
+      }
+    },
+    [mode],
+  );
+
+  const deleteOverheadExpense = useCallback(
+    async (id: string) => {
+      setState((prev) => ({
+        ...prev,
+        overheadExpenses: prev.overheadExpenses.filter((o) => o.id !== id),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("overhead_expenses").delete().eq("id", id);
+      }
+    },
+    [mode],
+  );
+
+  // ---------- Customers, Suppliers & Team ----------
   const addCustomer = useCallback(
     async (input: Omit<Customer, "id">) => {
       const item: Customer = { ...input, id: genId() };
@@ -724,6 +1177,50 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [mode],
   );
 
+  const addTeamMember = useCallback(
+    async (input: Omit<TeamMember, "id" | "created_at">) => {
+      const item: TeamMember = {
+        ...input,
+        id: genId(),
+        created_at: new Date().toISOString(),
+      };
+      setState((prev) => ({ ...prev, teamMembers: [...prev.teamMembers, item] }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("team_members").insert(item);
+      }
+      return item;
+    },
+    [mode],
+  );
+
+  const updateTeamMember = useCallback(
+    async (id: string, patch: Partial<TeamMember>) => {
+      setState((prev) => ({
+        ...prev,
+        teamMembers: prev.teamMembers.map((m) =>
+          m.id === id ? { ...m, ...patch } : m,
+        ),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("team_members").update(patch).eq("id", id);
+      }
+    },
+    [mode],
+  );
+
+  const deleteTeamMember = useCallback(
+    async (id: string) => {
+      setState((prev) => ({
+        ...prev,
+        teamMembers: prev.teamMembers.filter((m) => m.id !== id),
+      }));
+      if (mode === "supabase" && supabase) {
+        await supabase.from("team_members").delete().eq("id", id);
+      }
+    },
+    [mode],
+  );
+
   // ---------- Attachments ----------
   const uploadAttachment = useCallback(
     async (file: File, folder: string): Promise<AttachmentItem> => {
@@ -746,7 +1243,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           };
         }
       }
-      // Fallback for local mode (small images/notes stored as data URL; large PDFs store filename only)
       if (file.size <= 1_200_000) {
         const dataUrl = await new Promise<string>((resolve) => {
           const reader = new FileReader();
@@ -777,8 +1273,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const exportJsonBackup = useCallback(() => {
     const payload = {
       exported_at: new Date().toISOString(),
-      app: "sh-workshop-tracker",
-      version: 1,
+      app: "sh-workshop-management",
+      version: 2,
       ...state,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -802,12 +1298,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setState({
         customers: Array.isArray(parsed.customers) ? parsed.customers : SEED_CUSTOMERS,
         suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : SEED_SUPPLIERS,
+        components: Array.isArray(parsed.components) ? parsed.components : SEED_COMPONENTS,
         inquiries: parsed.inquiries,
         quotations: Array.isArray(parsed.quotations) ? parsed.quotations : [],
         workOrders: parsed.workOrders,
         payments: Array.isArray(parsed.payments) ? parsed.payments : [],
         expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
         activities: Array.isArray(parsed.activities) ? parsed.activities : [],
+        purchaseOrders: Array.isArray(parsed.purchaseOrders) ? parsed.purchaseOrders : [],
+        stockMovements: Array.isArray(parsed.stockMovements) ? parsed.stockMovements : [],
+        overheadExpenses: Array.isArray(parsed.overheadExpenses) ? parsed.overheadExpenses : [],
+        teamMembers: Array.isArray(parsed.teamMembers) ? parsed.teamMembers : SEED_TEAM_MEMBERS,
       });
       return { ok: true, message: "تم استعادة النسخة الاحتياطية بنجاح." };
     } catch {
@@ -833,12 +1334,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       userName,
       customers: state.customers,
       suppliers: state.suppliers,
+      components: state.components,
       inquiries: state.inquiries,
       quotations: state.quotations,
       workOrders: state.workOrders,
       payments: state.payments,
       expenses: state.expenses,
       activities: state.activities,
+      purchaseOrders: state.purchaseOrders,
+      stockMovements: state.stockMovements,
+      overheadExpenses: state.overheadExpenses,
+      teamMembers: state.teamMembers,
       signIn,
       signUp,
       signOut,
@@ -855,14 +1361,28 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       updateWorkOrder,
       moveWorkOrderStage,
       deleteWorkOrder,
+      issueBomItemFromStock,
+      addComponent,
+      updateComponent,
+      adjustComponentStock,
+      addPurchaseOrder,
+      updatePurchaseOrder,
+      receivePurchaseOrder,
+      markPoPayment,
+      deletePurchaseOrder,
       addPayment,
       deletePayment,
       addExpense,
       deleteExpense,
+      addOverheadExpense,
+      deleteOverheadExpense,
       addCustomer,
       updateCustomer,
       addSupplier,
       updateSupplier,
+      addTeamMember,
+      updateTeamMember,
+      deleteTeamMember,
       logActivity,
       uploadAttachment,
       exportJsonBackup,
@@ -894,14 +1414,28 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       updateWorkOrder,
       moveWorkOrderStage,
       deleteWorkOrder,
+      issueBomItemFromStock,
+      addComponent,
+      updateComponent,
+      adjustComponentStock,
+      addPurchaseOrder,
+      updatePurchaseOrder,
+      receivePurchaseOrder,
+      markPoPayment,
+      deletePurchaseOrder,
       addPayment,
       deletePayment,
       addExpense,
       deleteExpense,
+      addOverheadExpense,
+      deleteOverheadExpense,
       addCustomer,
       updateCustomer,
       addSupplier,
       updateSupplier,
+      addTeamMember,
+      updateTeamMember,
+      deleteTeamMember,
       logActivity,
       uploadAttachment,
       exportJsonBackup,

@@ -1,6 +1,7 @@
 import {
   PANEL_TYPES,
   type PanelType,
+  type PurchaseOrder,
   type QcChecklist,
   type WorkOrder,
 } from "@/types/domain";
@@ -238,4 +239,38 @@ export function genId(): string {
     const v = c === "x" ? r : (r & 0x3) | 0x8;
     return v.toString(16);
   });
+}
+
+/** SH standard C110 copper busbar weight formula: W(mm) × T(mm) × L(m) × 0.00896 × qty × (1 + scrap%) */
+export function calcCopperWeightKg(
+  widthMm: number,
+  thicknessMm: number,
+  lengthM: number,
+  qty: number,
+  scrapPct: number,
+): number {
+  const base =
+    Number(widthMm || 0) *
+    Number(thicknessMm || 0) *
+    Number(lengthM || 0) *
+    0.00896 *
+    Number(qty || 1);
+  return Math.round(base * (1 + Number(scrapPct || 0) / 100) * 100) / 100;
+}
+
+export function purchaseOrderWhatsAppMsg(po: PurchaseOrder): string {
+  const itemsText = (po.items ?? [])
+    .map((item, idx) => `${idx + 1}. ${item.name} — الكمية: ${item.qty} ${item.unit}`)
+    .join("\n");
+  return [
+    `السلام عليكم، تحياتي لشركة ${po.supplier_name}.`,
+    `معاك السيد هاني — ورشة SH للأنظمة الكهربائية والتحكم (جسر السويس).`,
+    `أمر شراء رقم: ${po.po_number}`,
+    itemsText,
+    po.expected_date ? `مطلوب التوريد قبل: ${po.expected_date}` : "",
+    po.notes ? `ملاحظات: ${po.notes}` : "",
+    `يرجى تأكيد التوفر والأسعار النهائية (شامل/غير شامل الضريبة). شكراً لحضرتك.`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }

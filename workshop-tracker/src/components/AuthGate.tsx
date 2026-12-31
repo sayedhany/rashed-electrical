@@ -22,7 +22,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F26522] text-2xl font-bold font-latin">
             SH
           </div>
-          <p className="text-sm text-white/80">جاري تحميل نظام تتبع الورشة...</p>
+          <p className="text-sm text-white/80">جاري تحميل نظام إدارة الورشة...</p>
         </div>
       </div>
     );
@@ -62,7 +62,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
             SH
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#0F233C]">نظام تتبع الورشة</h1>
+            <h1 className="text-xl font-bold text-[#0F233C]">نظام إدارة الورشة</h1>
             <p className="text-xs text-[#5A6B7D]">
               SH للأنظمة الكهربائية والتحكم
             </p>

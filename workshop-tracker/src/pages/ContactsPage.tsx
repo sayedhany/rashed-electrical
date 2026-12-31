@@ -4,17 +4,35 @@ import {
   MessageCircle,
   Plus,
   Search,
+  Trash2,
   X,
 } from "lucide-react";
 import { useAppData } from "@/context/AppDataContext";
 import { QuickInquiryModal } from "@/components/QuickInquiryModal";
-import { buildWhatsAppUrl } from "@/lib/format";
-import { OUTREACH_STATUSES, type Customer } from "@/types/domain";
+import { buildWhatsAppUrl, formatEgp } from "@/lib/format";
+import {
+  OUTREACH_STATUSES,
+  TEAM_ROLE_LABELS,
+  type Customer,
+  type TeamRole,
+} from "@/types/domain";
 
 export function ContactsPage() {
-  const { customers, suppliers, updateCustomer, addCustomer, addSupplier } =
-    useAppData();
-  const [tab, setTab] = useState<"customers" | "suppliers">("customers");
+  const {
+    customers,
+    suppliers,
+    teamMembers,
+    workOrders,
+    updateCustomer,
+    addCustomer,
+    addSupplier,
+    addTeamMember,
+    updateTeamMember,
+    deleteTeamMember,
+  } = useAppData();
+  const [tab, setTab] = useState<"customers" | "suppliers" | "team">("customers");
+  const [tRole, setTRole] = useState<TeamRole>("technician");
+  const [tRate, setTRate] = useState("");
   const [search, setSearch] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -88,7 +106,7 @@ export function ContactsPage() {
         next_followup_at: null,
         notes: "",
       });
-    } else {
+    } else if (tab === "suppliers") {
       await addSupplier({
         name: fName.trim(),
         category: fGroup.trim() || "مكونات عامة",
@@ -102,12 +120,22 @@ export function ContactsPage() {
         used_for_products: "",
         notes: "",
       });
+    } else {
+      await addTeamMember({
+        name: fName.trim(),
+        role: tRole,
+        phone: fPhone.trim(),
+        specialty: fGroup.trim(),
+        daily_rate_egp: Number(tRate || 0),
+        active: true,
+      });
     }
     setFName("");
     setFPhone("");
     setFArea("");
     setFGroup("");
     setFNotes("");
+    setTRate("");
     setAddOpen(false);
   }
 
@@ -115,9 +143,9 @@ export function ContactsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F233C]">العملاء والموردين</h1>
+          <h1 className="text-2xl font-bold text-[#0F233C]">العملاء والموردين والفريق</h1>
           <p className="text-sm text-[#5A6B7D]">
-            قاعدة بيانات SH المستوردة: {customers.length} عميل B2B و {suppliers.length} مورد في مصر.
+            قاعدة بيانات SH: {customers.length} عميل B2B • {suppliers.length} مورد • {teamMembers.length} أعضاء فريق.
           </p>
         </div>
         <button
@@ -126,7 +154,7 @@ export function ContactsPage() {
           className="inline-flex items-center gap-1.5 rounded-xl bg-[#F26522] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D95516] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
-          {tab === "customers" ? "إضافة عميل" : "إضافة مورد"}
+          {tab === "customers" ? "إضافة عميل" : tab === "suppliers" ? "إضافة مورد" : "إضافة عضو فريق"}
         </button>
       </div>
 
@@ -157,6 +185,18 @@ export function ContactsPage() {
           >
             الموردين ({suppliers.length})
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTab("team");
+              setSearch("");
+            }}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
+              tab === "team" ? "bg-[#0F233C] text-white" : "text-[#5A6B7D]"
+            }`}
+          >
+            الفريق ({teamMembers.length})
+          </button>
         </div>
 
         <div className="relative flex-1 min-w-[200px]">
@@ -173,7 +213,79 @@ export function ContactsPage() {
           />
         </div>
 
-        {tab === "customers" ? (
+        {tab === "team" ? (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {teamMembers.map((m) => {
+            const activeJobs = workOrders.filter(
+              (w) => w.stage !== "delivered" && w.assigned_to === m.name,
+            ).length;
+            const waUrl = buildWhatsAppUrl(
+              m.phone,
+              `أهلاً يا ${m.name}، بخصوص شغل الورشة اليوم.`,
+            );
+            return (
+              <div
+                key={m.id}
+                className={`rounded-2xl border p-4 bg-white space-y-2 ${
+                  m.active ? "border-slate-200" : "border-slate-200 opacity-60"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#0F233C]">
+                      {TEAM_ROLE_LABELS[m.role]}
+                    </span>
+                    <h3 className="mt-1 text-base font-bold text-[#0F233C]">{m.name}</h3>
+                    {m.specialty && (
+                      <p className="text-xs text-[#5A6B7D]">{m.specialty}</p>
+                    )}
+                  </div>
+                  <div className="flex gap-1.5">
+                    {waUrl && (
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg bg-emerald-600 p-1.5 text-white"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                      </a>
+                    )}
+                    {m.role !== "owner" && (
+                      <button
+                        type="button"
+                        onClick={() => void deleteTeamMember(m.id)}
+                        className="rounded-lg p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
+                  <span>
+                    اللوحات النشطة: <strong className="ltr-num text-[#F26522]">{activeJobs}</strong>
+                  </span>
+                  {m.daily_rate_egp > 0 && (
+                    <span className="ltr-num text-[#5A6B7D]">
+                      {formatEgp(m.daily_rate_egp)}/يوم
+                    </span>
+                  )}
+                  {m.role !== "owner" && (
+                    <button
+                      type="button"
+                      onClick={() => void updateTeamMember(m.id, { active: !m.active })}
+                      className="text-[11px] font-bold text-[#0F233C] underline cursor-pointer"
+                    >
+                      {m.active ? "إيقاف مؤقت" : "تفعيل"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : tab === "customers" ? (
           <>
             <select
               value={priorityFilter}
@@ -216,7 +328,79 @@ export function ContactsPage() {
         )}
       </div>
 
-      {tab === "customers" ? (
+      {tab === "team" ? (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {teamMembers.map((m) => {
+            const activeJobs = workOrders.filter(
+              (w) => w.stage !== "delivered" && w.assigned_to === m.name,
+            ).length;
+            const waUrl = buildWhatsAppUrl(
+              m.phone,
+              `أهلاً يا ${m.name}، بخصوص شغل الورشة اليوم.`,
+            );
+            return (
+              <div
+                key={m.id}
+                className={`rounded-2xl border p-4 bg-white space-y-2 ${
+                  m.active ? "border-slate-200" : "border-slate-200 opacity-60"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#0F233C]">
+                      {TEAM_ROLE_LABELS[m.role]}
+                    </span>
+                    <h3 className="mt-1 text-base font-bold text-[#0F233C]">{m.name}</h3>
+                    {m.specialty && (
+                      <p className="text-xs text-[#5A6B7D]">{m.specialty}</p>
+                    )}
+                  </div>
+                  <div className="flex gap-1.5">
+                    {waUrl && (
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg bg-emerald-600 p-1.5 text-white"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                      </a>
+                    )}
+                    {m.role !== "owner" && (
+                      <button
+                        type="button"
+                        onClick={() => void deleteTeamMember(m.id)}
+                        className="rounded-lg p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
+                  <span>
+                    اللوحات النشطة: <strong className="ltr-num text-[#F26522]">{activeJobs}</strong>
+                  </span>
+                  {m.daily_rate_egp > 0 && (
+                    <span className="ltr-num text-[#5A6B7D]">
+                      {formatEgp(m.daily_rate_egp)}/يوم
+                    </span>
+                  )}
+                  {m.role !== "owner" && (
+                    <button
+                      type="button"
+                      onClick={() => void updateTeamMember(m.id, { active: !m.active })}
+                      className="text-[11px] font-bold text-[#0F233C] underline cursor-pointer"
+                    >
+                      {m.active ? "إيقاف مؤقت" : "تفعيل"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : tab === "customers" ? (
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
           <table className="w-full min-w-[820px] text-right text-xs">
             <thead className="border-b border-slate-200 bg-[#F4F6F9] text-[#5A6B7D]">
@@ -356,7 +540,7 @@ export function ContactsPage() {
           <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <h2 className="text-base font-bold text-[#0F233C]">
-                {tab === "customers" ? "إضافة عميل جديد" : "إضافة مورد جديد"}
+                {tab === "customers" ? "إضافة عميل جديد" : tab === "suppliers" ? "إضافة مورد جديد" : "إضافة عضو فريق / فني"}
               </h2>
               <button
                 type="button"
@@ -369,7 +553,7 @@ export function ContactsPage() {
             <form onSubmit={handleAddSubmit} className="space-y-3 p-5">
               <input
                 required
-                placeholder={tab === "customers" ? "اسم الشركة / العميل" : "اسم المورد / الموزع"}
+                placeholder={tab === "customers" ? "اسم الشركة / العميل" : tab === "suppliers" ? "اسم المورد / الموزع" : "اسم الفني / المهندس"}
                 value={fName}
                 onChange={(e) => setFName(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -381,24 +565,57 @@ export function ContactsPage() {
                 onChange={(e) => setFPhone(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-left text-sm"
               />
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  placeholder="المنطقة"
-                  value={fArea}
-                  onChange={(e) => setFArea(e.target.value)}
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-                <input
-                  placeholder={tab === "customers" ? "القطاع" : "التصنيف"}
-                  value={fGroup}
-                  onChange={(e) => setFGroup(e.target.value)}
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
+              {tab === "team" ? (
+                <div className="grid grid-cols-2 gap-2">
+                  <select
+                    value={tRole}
+                    onChange={(e) => setTRole(e.target.value as TeamRole)}
+                    className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                  >
+                    {Object.entries(TEAM_ROLE_LABELS).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="number"
+                    min="0"
+                    dir="ltr"
+                    placeholder="اليومية ج.م"
+                    value={tRate}
+                    onChange={(e) => setTRate(e.target.value)}
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-left text-xs ltr-num"
+                  />
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    placeholder="المنطقة"
+                    value={fArea}
+                    onChange={(e) => setFArea(e.target.value)}
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                  <input
+                    placeholder={tab === "customers" ? "القطاع" : "التصنيف"}
+                    value={fGroup}
+                    onChange={(e) => setFGroup(e.target.value)}
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              )}
               <input
-                placeholder={tab === "customers" ? "المنتج المستهدف" : "الماركات أو الأصناف"}
-                value={fNotes}
-                onChange={(e) => setFNotes(e.target.value)}
+                placeholder={
+                  tab === "customers"
+                    ? "المنتج المستهدف"
+                    : tab === "suppliers"
+                      ? "الماركات أو الأصناف"
+                      : "التخصص (تجميع، كنترول، فحص، نحاس...)"
+                }
+                value={tab === "team" ? fGroup : fNotes}
+                onChange={(e) =>
+                  tab === "team" ? setFGroup(e.target.value) : setFNotes(e.target.value)
+                }
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
               <div className="flex justify-end gap-2 pt-2">

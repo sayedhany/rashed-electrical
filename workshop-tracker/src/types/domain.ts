@@ -1,4 +1,5 @@
 export type UserRole = "owner" | "engineer" | "technician" | "accountant";
+export type TeamRole = "owner" | "engineer" | "technician" | "helper" | "accountant";
 
 export type PanelType =
   | "distribution"
@@ -46,6 +47,15 @@ export type WorkOrderStage =
 
 export type ProcurementStatus = "needed" | "ordered" | "received";
 
+export type PurchaseOrderStatus =
+  | "draft"
+  | "sent"
+  | "partial"
+  | "received"
+  | "cancelled";
+
+export type StockMovementType = "in" | "out" | "adjustment";
+
 export type PaymentMethod =
   | "cash"
   | "instapay"
@@ -62,6 +72,15 @@ export type ExpenseCategory =
   | "transport"
   | "other";
 
+export type OverheadCategory =
+  | "rent"
+  | "electricity"
+  | "salaries"
+  | "tools"
+  | "maintenance"
+  | "marketing"
+  | "other";
+
 export type ActivityKind =
   | "whatsapp"
   | "call"
@@ -70,7 +89,9 @@ export type ActivityKind =
   | "quote"
   | "payment"
   | "expense"
-  | "qc";
+  | "qc"
+  | "stock"
+  | "po";
 
 export interface AttachmentItem {
   id: string;
@@ -87,6 +108,32 @@ export interface ProcurementItem {
   supplier_phone: string;
   status: ProcurementStatus;
   notes: string;
+  component_id?: string | null;
+  qty?: number;
+}
+
+export interface BomLineItem {
+  id: string;
+  component_id: string | null;
+  name: string;
+  brand_series: string;
+  spec: string;
+  unit: string;
+  qty: number;
+  unit_cost_egp: number;
+  issued_qty?: number;
+  notes?: string;
+}
+
+export interface CopperSpec {
+  width_mm: number;
+  thickness_mm: number;
+  length_m: number;
+  qty: number;
+  scrap_pct: number;
+  rate_per_kg: number;
+  weight_kg: number;
+  total_cost_egp: number;
 }
 
 export interface QcChecklist {
@@ -134,6 +181,86 @@ export interface Supplier {
   created_at?: string;
 }
 
+export interface ComponentItem {
+  id: string;
+  category: string;
+  name_ar: string;
+  name_en: string;
+  rating_spec: string;
+  tier: string;
+  brand_series: string;
+  unit: string;
+  price_min_egp: number;
+  price_max_egp: number;
+  typical_price_egp: number;
+  stock_qty: number;
+  min_stock_qty: number;
+  location_bin: string;
+  used_for_panels: string;
+  notes: string;
+  updated_at?: string;
+}
+
+export interface StockMovement {
+  id: string;
+  component_id: string;
+  work_order_id: string | null;
+  purchase_order_id: string | null;
+  movement_type: StockMovementType;
+  qty: number;
+  unit_cost_egp: number;
+  notes: string;
+  created_at: string;
+}
+
+export interface PurchaseOrderItem {
+  id: string;
+  component_id: string | null;
+  name: string;
+  unit: string;
+  qty: number;
+  unit_price_egp: number;
+}
+
+export interface PurchaseOrder {
+  id: string;
+  po_number: string;
+  supplier_id: string | null;
+  supplier_name: string;
+  supplier_phone: string;
+  work_order_id: string | null;
+  status: PurchaseOrderStatus;
+  items: PurchaseOrderItem[];
+  total_egp: number;
+  paid_egp: number;
+  expected_date: string | null;
+  received_at: string | null;
+  notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OverheadExpense {
+  id: string;
+  category: OverheadCategory;
+  description: string;
+  amount_egp: number;
+  spent_at: string;
+  notes: string;
+  created_at: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: TeamRole;
+  phone: string;
+  specialty: string;
+  daily_rate_egp: number;
+  active: boolean;
+  created_at: string;
+}
+
 export interface Inquiry {
   id: string;
   code: string;
@@ -172,6 +299,11 @@ export interface Quotation {
   status: QuotationStatus;
   pdf_url: string;
   notes: string;
+  bom_items?: BomLineItem[];
+  copper_spec?: CopperSpec | null;
+  enclosure_cost_egp?: number;
+  consumables_pct?: number;
+  labor_cost_egp?: number;
   created_at: string;
 }
 
@@ -192,7 +324,9 @@ export interface WorkOrder {
   delivered_at: string | null;
   warranty_end_date: string | null;
   contract_value_egp: number;
+  estimated_cost_egp?: number;
   assigned_to: string;
+  bom_items?: BomLineItem[];
   qc_checklist: QcChecklist;
   procurement_items: ProcurementItem[];
   photos: AttachmentItem[];
@@ -419,6 +553,26 @@ export const PROCUREMENT_STATUS_META: Record<
   },
 };
 
+export const PO_STATUS_META: Record<
+  PurchaseOrderStatus,
+  { label: string; className: string }
+> = {
+  draft: { label: "مسودة", className: "bg-slate-100 text-slate-700 border-slate-200" },
+  sent: { label: "تم الإرسال للمورد", className: "bg-indigo-100 text-indigo-800 border-indigo-200" },
+  partial: { label: "استلام جزئي", className: "bg-amber-100 text-amber-800 border-amber-200" },
+  received: { label: "تم الاستلام", className: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+  cancelled: { label: "ملغي", className: "bg-rose-100 text-rose-800 border-rose-200" },
+};
+
+export const MOVEMENT_TYPE_META: Record<
+  StockMovementType,
+  { label: string; className: string }
+> = {
+  in: { label: "وارد / توريد", className: "bg-emerald-100 text-emerald-800" },
+  out: { label: "صرف لتشغيل", className: "bg-amber-100 text-amber-800" },
+  adjustment: { label: "تسوية جرد", className: "bg-sky-100 text-sky-800" },
+};
+
 export const PAYMENT_METHODS: Record<PaymentMethod, string> = {
   instapay: "إنستاباي (InstaPay)",
   cash: "نقدي (كاش)",
@@ -437,6 +591,16 @@ export const EXPENSE_CATEGORIES: Record<ExpenseCategory, string> = {
   other: "أخرى",
 };
 
+export const OVERHEAD_CATEGORIES: Record<OverheadCategory, string> = {
+  rent: "إيجار الورشة",
+  electricity: "كهرباء ومياه ومرافق",
+  salaries: "رواتب ثابتة",
+  tools: "عدد وأجهزة قياس",
+  maintenance: "صيانة الورشة",
+  marketing: "تسويق وإعلانات",
+  other: "مصاريف عامة أخرى",
+};
+
 export const OUTREACH_STATUSES = [
   "لم يبدأ",
   "تم التواصل",
@@ -450,5 +614,13 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   owner: "مالك / مدير",
   engineer: "مهندس تسعير",
   technician: "فني ورشة",
+  accountant: "محاسب",
+};
+
+export const TEAM_ROLE_LABELS: Record<TeamRole, string> = {
+  owner: "مالك / مدير",
+  engineer: "مهندس تصميم / تسعير",
+  technician: "فني تجميع وكهرباء",
+  helper: "مساعد فني",
   accountant: "محاسب",
 };

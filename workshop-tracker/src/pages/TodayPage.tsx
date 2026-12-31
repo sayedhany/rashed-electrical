@@ -5,6 +5,9 @@ import {
   CalendarClock,
   ClipboardList,
   MessageCircle,
+  Package,
+  ShoppingCart,
+  TrendingUp,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -29,8 +32,17 @@ import {
 } from "@/types/domain";
 
 export function TodayPage() {
-  const { inquiries, quotations, workOrders, payments, snoozeInquiryFollowup } =
-    useAppData();
+  const {
+    inquiries,
+    quotations,
+    workOrders,
+    payments,
+    expenses,
+    overheadExpenses,
+    components,
+    purchaseOrders,
+    snoozeInquiryFollowup,
+  } = useAppData();
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
   const [selectedWo, setSelectedWo] = useState<WorkOrder | null>(null);
 
@@ -48,7 +60,20 @@ export function TodayPage() {
     0,
   );
   const totalPaid = payments.reduce((s, p) => s + Number(p.amount_egp || 0), 0);
+  const totalJobExpenses = expenses.reduce((s, e) => s + Number(e.amount_egp || 0), 0);
+  const totalOverhead = overheadExpenses.reduce(
+    (s, o) => s + Number(o.amount_egp || 0),
+    0,
+  );
+  const netCashflow = totalPaid - totalJobExpenses - totalOverhead;
   const remainingReceivable = Math.max(0, totalContract - totalPaid);
+
+  const lowStockItems = components.filter(
+    (c) => c.min_stock_qty > 0 && c.stock_qty <= c.min_stock_qty,
+  );
+  const openPos = purchaseOrders.filter(
+    (p) => p.status !== "received" && p.status !== "cancelled",
+  );
 
   const dueFollowups = openInquiries
     .filter((i) => {
@@ -68,34 +93,54 @@ export function TodayPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F233C]">ملخص اليوم</h1>
+          <h1 className="text-2xl font-bold text-[#0F233C]">لوحة إدارة الورشة</h1>
           <p className="text-sm text-[#5A6B7D]">
-            متابعات العملاء، حالة اللوحات في الورشة، والتحصيل في شاشة واحدة.
+            صافي الخزينة، المبيعات، التشغيل، نواقص المخزن، والإجراءات العاجلة في مكان واحد.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link
             to="/pipeline"
             className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-[#0F233C] hover:border-[#F26522]"
           >
-            الطلبات والعروض
+            المبيعات والتسعير
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            to="/inventory"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-[#0F233C] hover:border-[#F26522]"
+          >
+            المخزن والمشتريات
             <ArrowLeft className="h-3.5 w-3.5" />
           </Link>
           <Link
             to="/workshop"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F233C] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#193456]"
           >
-            لوحة الورشة
+            تشغيل الورشة
             <ArrowLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* KPI Strip */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* Management KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className="col-span-2 rounded-2xl bg-[#0F233C] p-4 text-white lg:col-span-1">
+          <div className="flex items-center justify-between text-xs text-white/75">
+            <span>صافي الخزينة</span>
+            <TrendingUp className="h-4 w-4 text-[#F26522]" />
+          </div>
+          <div className="mt-2 ltr-num text-xl font-bold text-white">
+            {formatEgp(netCashflow)}
+          </div>
+          <div className="mt-1 text-[10px] text-white/65">
+            المحصّل − اللوحات − الثابتة
+          </div>
+        </div>
+
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-[#5A6B7D]">
-            <span>عروض مفتوحة</span>
+            <span>خط المبيعات المفتوح</span>
             <ClipboardList className="h-4 w-4 text-indigo-600" />
           </div>
           <div className="mt-2 ltr-num text-2xl font-bold text-[#0F233C]">
@@ -108,30 +153,32 @@ export function TodayPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs text-[#5A6B7D]">
-            <span>متابعات مستحقة</span>
-            <CalendarClock className="h-4 w-4 text-[#F26522]" />
-          </div>
-          <div
-            className={`mt-2 ltr-num text-2xl font-bold ${
-              dueFollowups.length > 0 ? "text-[#F26522]" : "text-emerald-700"
-            }`}
-          >
-            {dueFollowups.length}
-          </div>
-          <div className="mt-1 text-xs text-[#5A6B7D]">
-            {dueFollowups.length > 0 ? "تحتاج تواصل اليوم" : "كله متابع تمام"}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-[#5A6B7D]">
-            <span>لوحات بالورشة</span>
+            <span>لوحات بالتشغيل</span>
             <Wrench className="h-4 w-4 text-[#0F233C]" />
           </div>
           <div className="mt-2 ltr-num text-2xl font-bold text-[#0F233C]">
             {activeWorkOrders.length}
           </div>
-          <div className="mt-1 text-xs text-[#5A6B7D]">قيد التصنيع والفحص</div>
+          <div className="mt-1 text-xs text-[#5A6B7D]">
+            متابعات اليوم: <strong className="ltr-num text-[#F26522]">{dueFollowups.length}</strong>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-[#5A6B7D]">
+            <span>نواقص المخزن</span>
+            <Package className="h-4 w-4 text-rose-600" />
+          </div>
+          <div
+            className={`mt-2 ltr-num text-2xl font-bold ${
+              lowStockItems.length > 0 ? "text-rose-700" : "text-emerald-700"
+            }`}
+          >
+            {lowStockItems.length}
+          </div>
+          <div className="mt-1 text-xs text-[#5A6B7D]">
+            أوامر شراء مفتوحة: <strong className="ltr-num">{openPos.length}</strong>
+          </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
@@ -139,7 +186,7 @@ export function TodayPage() {
             <span>متبقي عند العملاء</span>
             <Wallet className="h-4 w-4 text-emerald-700" />
           </div>
-          <div className="mt-2 ltr-num text-xl font-bold text-[#0F233C] sm:text-2xl">
+          <div className="mt-2 ltr-num text-xl font-bold text-[#0F233C]">
             {formatEgp(remainingReceivable)}
           </div>
           <div className="mt-1 ltr-num text-xs text-emerald-700">
@@ -148,13 +195,69 @@ export function TodayPage() {
         </div>
       </div>
 
+      {/* Action Alerts: Low Stock & Open POs */}
+      {(lowStockItems.length > 0 || openPos.length > 0) && (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {lowStockItems.length > 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+                <div>
+                  <div className="text-sm font-bold text-rose-900">
+                    تنبيه نواقص المخزن ({lowStockItems.length} صنف تحت الحد الأدنى)
+                  </div>
+                  <div className="text-xs text-rose-800">
+                    {lowStockItems
+                      .slice(0, 3)
+                      .map((c) => c.name_ar)
+                      .join(" • ")}
+                    {lowStockItems.length > 3 ? "..." : ""}
+                  </div>
+                </div>
+              </div>
+              <Link
+                to="/inventory"
+                className="shrink-0 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+              >
+                فتح المخزن
+              </Link>
+            </div>
+          )}
+
+          {openPos.length > 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+              <div className="flex items-start gap-2.5">
+                <ShoppingCart className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700" />
+                <div>
+                  <div className="text-sm font-bold text-indigo-950">
+                    {openPos.length} أوامر شراء قيد التوريد
+                  </div>
+                  <div className="text-xs text-indigo-800">
+                    إجمالي قيمة التوريدات المفتوحة:{" "}
+                    <strong className="ltr-num">
+                      {formatEgp(openPos.reduce((s, p) => s + Number(p.total_egp || 0), 0))}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+              <Link
+                to="/inventory"
+                className="shrink-0 rounded-xl bg-indigo-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-800"
+              >
+                متابعة التوريد
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Follow-ups due */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-[#0F233C]">
-              <AlertTriangle className="h-4 w-4 text-[#F26522]" />
-              متابعات اليوم والمتأخرة
+              <CalendarClock className="h-4 w-4 text-[#F26522]" />
+              متابعات العملاء المستحقة
             </h2>
             <span className="ltr-num rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-[#F26522]">
               {dueFollowups.length}
@@ -256,7 +359,7 @@ export function TodayPage() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-[#0F233C]">
               <Wrench className="h-4 w-4 text-[#0F233C]" />
-              اللوحات الشغالة في الورشة
+              تشغيل الورشة الآن
             </h2>
             <span className="ltr-num rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-[#0F233C]">
               {activeWorkOrders.length}
@@ -295,7 +398,7 @@ export function TodayPage() {
                           </span>
                         </div>
                         <div className="mt-0.5 text-xs text-[#5A6B7D]">
-                          {wo.customer_name}
+                          {wo.customer_name} • المسؤول: {wo.assigned_to || "—"}
                         </div>
                       </div>
                       <span

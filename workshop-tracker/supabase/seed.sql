@@ -1,5 +1,5 @@
 -- ============================================================================
--- SH Workshop Tracker — Idempotent Seed Data (Customers + Suppliers)
+-- SH Workshop Management System — Idempotent Seed Data (Customers + Suppliers)
 -- Generated from SH CSV files: 113 customers, 46 suppliers
 -- Run AFTER schema.sql in Supabase SQL Editor
 -- ============================================================================

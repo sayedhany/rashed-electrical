@@ -1,10 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import {
+  Calculator,
   CheckCircle2,
   FileText,
   MessageCircle,
   Paperclip,
   Plus,
+  Printer,
   Trash2,
   Upload,
   Wrench,
@@ -12,6 +14,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAppData } from "@/context/AppDataContext";
+import { BomBuilderModal } from "@/components/BomBuilderModal";
+import { printQuotationPdf } from "@/lib/printDocs";
 import {
   buildWhatsAppUrl,
   calcMargin,
@@ -70,6 +74,8 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
   const [qPdfUrl, setQPdfUrl] = useState("");
   const [qNotes, setQNotes] = useState("");
   const [converting, setConverting] = useState(false);
+  const [bomOpen, setBomOpen] = useState(false);
+  const [bomBaseQuote, setBomBaseQuote] = useState<typeof quotations[number] | null>(null);
 
   const [actKind, setActKind] = useState<ActivityKind>("whatsapp");
   const [actText, setActText] = useState("");
@@ -242,11 +248,22 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
           )}
           <button
             type="button"
-            onClick={() => openNewQuoteForm()}
+            onClick={() => {
+              setBomBaseQuote(latestQuote ?? null);
+              setBomOpen(true);
+            }}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F233C] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#193456] cursor-pointer"
           >
+            <Calculator className="h-4 w-4 text-[#F26522]" />
+            بناء مقايسة BOM وتسعير
+          </button>
+          <button
+            type="button"
+            onClick={() => openNewQuoteForm()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#0F233C] hover:bg-slate-50 cursor-pointer"
+          >
             <Plus className="h-4 w-4" />
-            تسجيل عرض سعر
+            عرض سريع
           </button>
           {linkedWo ? (
             <button
@@ -659,20 +676,22 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
                           </select>
                           <button
                             type="button"
-                            onClick={() =>
-                              openNewQuoteForm({
-                                quote_number: q.quote_number,
-                                revision: q.revision,
-                                title: q.title,
-                                tier1: q.tier1_price_egp,
-                                tier2: q.tier2_price_egp,
-                                selected: q.selected_price_egp,
-                                cost: q.estimated_cost_egp,
-                              })
-                            }
-                            className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-[#0F233C] hover:bg-slate-100 cursor-pointer"
+                            onClick={() => printQuotationPdf(inquiry, q)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#0F233C] px-2 py-1 text-[11px] font-bold text-white hover:bg-[#193456] cursor-pointer"
                           >
-                            + إصدار R+1
+                            <Printer className="h-3 w-3" />
+                            PDF
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setBomBaseQuote(q);
+                              setBomOpen(true);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-[#0F233C] hover:bg-slate-100 cursor-pointer"
+                          >
+                            <Calculator className="h-3 w-3" />
+                            BOM R+1
                           </button>
                           {sendWa && (
                             <a
@@ -797,6 +816,15 @@ export function InquiryDetailDrawer({ inquiry, onClose }: Props) {
           </div>
         </div>
       </div>
+
+      {bomOpen && (
+        <BomBuilderModal
+          open={bomOpen}
+          inquiry={inquiry}
+          baseQuotation={bomBaseQuote}
+          onClose={() => setBomOpen(false)}
+        />
+      )}
     </div>
   );
 }
